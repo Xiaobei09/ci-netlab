@@ -275,12 +275,12 @@ window is now 900 seconds and the workflow code budget 1800 seconds
 (`34f3f91`), so the next scheduled run can finish both passes.
 
 The `8n9qi6t-owl…workers.dev` deployment shows why the worker-host count is
-the stable metric.  Its nine UUID credentials had all been verified alive at
-13:35Z, but a 14:40Z re-probe through the same healthy key returned `000` for
-every one while other workers on that key still answered.  A multi-UUID
-deployment can lose all of its credentials within an hour, so the seven new
-UUID rows from run `47651116607` are not seven independent finds; 40 distinct
-worker hosts is the honest count.
+the stable metric.  Its nine UUID credentials were all in the active
+inventory, seven of them verified at 13:35Z, but a 14:40Z re-probe through the
+same healthy key returned `000` for every one while other workers on that key
+still answered.  A multi-UUID deployment can lose all of its credentials
+within an hour, so the seven new UUID rows from run `47651116607` are not
+seven independent finds; 40 distinct worker hosts is the honest count.
 
 ## Pipeline
 
