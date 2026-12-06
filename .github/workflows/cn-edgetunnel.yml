@@ -44,7 +44,9 @@ permissions:
   contents: read
 
 concurrency:
-  group: cn-edgetunnel
+  # per-run group: a queued run stuck in GitHub's cancel queue must never
+  # block the next dispatch (observed 2026-12-06).
+  group: cn-edgetunnel-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
