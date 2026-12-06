@@ -37,6 +37,16 @@ def short_name(server: str, uuid: str) -> str:
     return f"{(base or 'cf')[:18]}-{uuid[:4]}"
 
 
+#: A dead row still has to carry the Worker identity (host/sni/path), otherwise
+#: the next discovery run cannot match a front-IP variant against ``seen``.
+DEAD_FIELDS = ("id", "server", "port", "uuid", "name", "path", "sni", "host",
+               "src")
+
+
+def dead_record(c: dict) -> dict:
+    return {k: c.get(k) for k in DEAD_FIELDS}
+
+
 def load_keys(path: str, count: int, salt: int = 0) -> list[str]:
     keys, seen = [], set()
     for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
@@ -136,9 +146,7 @@ def main() -> int:
                       f"g={rec['g']} loc={rec.get('trace', {}).get('loc', '')}",
                       flush=True)
             else:
-                row = {"id": c["id"], "server": c["server"],
-                       "port": c["port"], "uuid": c["uuid"],
-                       "name": c["name"]}
+                row = dead_record(c)
                 if err:
                     row["error"] = err
                 dead.append(row)

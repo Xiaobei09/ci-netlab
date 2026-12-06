@@ -2,6 +2,8 @@
 """Tests for edgetunnel candidate discovery and verification helpers."""
 from __future__ import annotations
 
+import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -268,6 +270,49 @@ class TestVerifyKeys(unittest.TestCase):
             self.assertEqual(err, "")
         finally:
             V.probe = old
+
+
+class TestMergeSeen(unittest.TestCase):
+    def test_dead_candidate_keeps_endpoint_for_next_run(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "verified-0.json").write_text(json.dumps({
+                "ok": [],
+                "dead": [{"id": "x", "server": "104.16.0.1", "port": 443,
+                          "uuid": UUID, "name": "n", "path": "/sub",
+                          "sni": "a.workers.dev", "host": "a.workers.dev"}],
+            }))
+            (root / "instances.json").write_text(json.dumps({"instances": []}))
+            (root / "seen.json").write_text(json.dumps({"seen": {}}))
+            cmd = [sys.executable, str(Path(M.__file__)),
+                   "--verified", str(root / "verified-*.json"),
+                   "--instances", str(root / "instances.json"),
+                   "--seen", str(root / "seen.json"),
+                   "--out-instances", str(root / "out-instances.json"),
+                   "--out-validated", str(root / "out-validated.json"),
+                   "--out-seen", str(root / "out-seen.json")]
+            subprocess.run(cmd, check=True, capture_output=True, text=True)
+            seen = json.loads((root / "out-seen.json").read_text())["seen"]
+            entry = next(iter(seen.values()))
+            self.assertEqual(entry["host"], "a.workers.dev")
+            self.assertEqual(entry["sni"], "a.workers.dev")
+
+
+class TestDeadRecord(unittest.TestCase):
+    def test_dead_row_keeps_worker_identity(self):
+        c = {"id": "x", "server": "104.16.0.1", "port": 443, "uuid": UUID,
+             "name": "n", "path": "/sub", "sni": "a.workers.dev",
+             "host": "a.workers.dev", "src": "test"}
+        rec = V.dead_record(c)
+        self.assertEqual(rec["host"], "a.workers.dev")
+        self.assertEqual(rec["sni"], "a.workers.dev")
+        self.assertEqual(rec["path"], "/sub")
+        self.assertEqual(rec["src"], "test")
+
+    def test_dead_row_ignores_unknown_fields(self):
+        rec = V.dead_record({"server": "a.workers.dev", "uuid": UUID,
+                             "junk": "drop me"})
+        self.assertNotIn("junk", rec)
 
 
 if __name__ == "__main__":
