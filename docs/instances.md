@@ -141,15 +141,17 @@ are verified with a 600-per-source cap;
 deferred rows stay unseen and are ranked again on a later run, so one stale
 aggregator cannot consume the whole probe budget.  The scheduled run tries two
 pool keys per candidate; a manual dispatch defaults to three.  Pass `-f keys=N`
-to override.  Identity is the VLESS
+to override.  Verification identity is the VLESS
 request actually dialled: `(host/sni endpoint, uuid, path)`.  A Worker published
 behind several front IPs or edge ports is verified once, and a direct
-`*.workers.dev` name is preferred over a random front IP.  The same endpoint is
-also used to match the inventory and `seen-candidates.json`, so a front-IP row
-cannot re-test a Worker already stored under its direct name.  Failed shard
-rows keep `host`/`sni`/`path` as well, so a dead Worker is skipped by endpoint
-on the next run instead of being retried under another front IP.  Candidates
-present in the inventory or tested within 14 days are skipped, so each run
+`*.workers.dev` name is preferred over a random front IP.  Inventory and
+`seen-candidates.json` matching is coarser: every `server`/`host`/`sni` alias of
+the same UUID is skipped, so a front-IP row cannot re-test a Worker already
+stored under its direct name, and a failed row is skipped under every alias.
+The inventory key is `(server, port, uuid)`; path variants are verified
+separately but collapse to one stored row, and the seen list also ignores the
+path.  Candidates present in the inventory or tested within 14 days are
+skipped, so each run
 spends its probe budget on genuinely new nodes.  The merge keeps at most 5000
 `seen` rows and evicts the oldest first, so at the current discovery volume the
 effective retention is a few runs rather than the full 14 days; evicted rows
