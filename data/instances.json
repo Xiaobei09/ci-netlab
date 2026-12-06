@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T12:06:05Z",
+ "updated_at": "2026-12-06T12:19:02Z",
  "source": "discovery+subscription",
  "instances": [
   {
@@ -12,8 +12,8 @@
    "host": "razk50e1uvss.amirhoseyn-meshki.workers.dev",
    "src": "github:Hidashimora/free-vpn-anti-rkn",
    "status": "active",
-   "last_ok": "2026-12-06T12:06:05Z",
-   "last_test": "2026-12-06T12:06:05Z",
+   "last_ok": "2026-12-06T12:19:02Z",
+   "last_test": "2026-12-06T12:19:02Z",
    "verified_via": "discovery",
    "trace": {
     "ip": "104.28.160.46",
@@ -31,8 +31,8 @@
    "host": "farsnewsir.pages.dev",
    "src": "aggregator:All_Configs_Sub.txt",
    "status": "active",
-   "last_ok": "2026-12-06T12:06:05Z",
-   "last_test": "2026-12-06T12:06:05Z",
+   "last_ok": "2026-12-06T12:19:02Z",
+   "last_test": "2026-12-06T12:19:02Z",
    "verified_via": "discovery",
    "trace": {
     "ip": "104.28.167.64",
@@ -50,8 +50,8 @@
    "host": "wallweb-boi.pages.dev",
    "src": "github:Hidashimora/free-vpn-anti-rkn",
    "status": "active",
-   "last_ok": "2026-12-06T12:06:05Z",
-   "last_test": "2026-12-06T12:06:05Z",
+   "last_ok": "2026-12-06T12:19:02Z",
+   "last_test": "2026-12-06T12:19:02Z",
    "verified_via": "discovery",
    "trace": {
     "ip": "104.28.155.210",
@@ -69,8 +69,8 @@
    "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
    "src": "github:kort0881/sbornik-vless",
    "status": "active",
-   "last_ok": "2026-12-06T12:06:05Z",
-   "last_test": "2026-12-06T12:06:05Z",
+   "last_ok": "2026-12-06T12:19:02Z",
+   "last_test": "2026-12-06T12:19:02Z",
    "verified_via": "discovery",
    "trace": {
     "ip": "167.179.95.242",
@@ -88,8 +88,8 @@
    "host": "farsnewsir.pages.dev",
    "src": "aggregator:All_Configs_Sub.txt",
    "status": "active",
-   "last_ok": "2026-12-06T12:06:05Z",
-   "last_test": "2026-12-06T12:06:05Z",
+   "last_ok": "2026-12-06T12:19:02Z",
+   "last_test": "2026-12-06T12:19:02Z",
    "verified_via": "discovery",
    "trace": {
     "ip": "104.28.160.7",
@@ -107,8 +107,8 @@
    "host": "o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev",
    "src": "github:kort0881/sbornik-vless",
    "status": "active",
-   "last_ok": "2026-12-06T12:06:05Z",
-   "last_test": "2026-12-06T12:06:05Z",
+   "last_ok": "2026-12-06T12:19:02Z",
+   "last_test": "2026-12-06T12:19:02Z",
    "verified_via": "discovery",
    "trace": {
     "ip": "64.110.104.30",
@@ -126,8 +126,8 @@
    "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
    "src": "github:kort0881/sbornik-vless",
    "status": "active",
-   "last_ok": "2026-12-06T12:06:05Z",
-   "last_test": "2026-12-06T12:06:05Z",
+   "last_ok": "2026-12-06T12:19:02Z",
+   "last_test": "2026-12-06T12:19:02Z",
    "verified_via": "discovery",
    "trace": {
     "ip": "167.179.95.242",
