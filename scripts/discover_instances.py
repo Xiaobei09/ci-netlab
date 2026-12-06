@@ -45,13 +45,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 # R2283: the first round showed that GitHub code search is the only source that
-# produces fresh Worker links; the quoted ``vless://`` forms returned 0 files in
-# CI (GitHub tokenizes the scheme away), while the plain-term forms returned
-# hundreds.  Keep only the productive forms and paginate them.
+# produces fresh Worker links.  Broad plain-term queries and narrow quoted
+# fingerprints both help; the latter were briefly dropped after one run where
+# every query returned 0, then restored when an earlier run showed 56-100 files
+# each.  A zero page is retried before it is treated as a zero-yield run.
 CODE_QUERIES = [
     '"workers.dev" "vless" "ws"',
     '"pages.dev" "vless" "ws"',
     '"proxyip" "workers.dev"',
+    # Narrow quoted fingerprints were restored after a re-audit: run
+    # 47602396614 returned 56-100 files for each of these four, while run
+    # 47605492581 returned 0 for every query that minute.  A zero page is
+    # transient search-API behaviour, not proof the scheme is tokenized away.
+    '"vless://" "cfnew"',
+    '"vless://" "edgetunnel"',
+    '"vless://" "ed=2560"',
+    '"vless://" "proxyip"',
     '"cfnew"',
     'vless workers.dev',
     'vless pages.dev',
@@ -115,19 +124,32 @@ def gh(args: list[str], retries: int = 3) -> str:
 
 
 def code_search(query: str, pages: int) -> list[tuple[str, str, str]]:
-    """Return ``(repo, path, pushed_at)`` for each code-search hit."""
+    """Return ``(repo, path, pushed_at)`` for each code-search hit.
+
+    GitHub sometimes answers with an empty page (secondary limit or search
+    timeout).  One retry tells that apart from a genuinely empty result, so a
+    single flaky run cannot retire a query.
+    """
     items: list[tuple[str, str, str]] = []
     for page in range(1, pages + 1):
-        out = gh(["api", "-X", "GET", "search/code", "-f", f"q={query}",
-                  "-f", "per_page=100", "-f", f"page={page}",
-                  "--jq", '.items[]|.repository.full_name+"\t"+.path+"\t"'
-                          '+(.repository.pushed_at // "")'])
-        got = []
-        for x in out.splitlines():
-            parts = x.split("\t", 2)
-            if len(parts) >= 2 and "/" in parts[0]:
-                got.append((parts[0], parts[1],
-                            parts[2] if len(parts) > 2 else ""))
+        got: list[tuple[str, str, str]] = []
+        for attempt in range(2):
+            out = gh(["api", "-X", "GET", "search/code", "-f", f"q={query}",
+                      "-f", "per_page=100", "-f", f"page={page}",
+                      "--jq", '.items[]|.repository.full_name+"\t"+.path+"\t"'
+                              '+(.repository.pushed_at // "")'])
+            got = []
+            for x in out.splitlines():
+                parts = x.split("\t", 2)
+                if len(parts) >= 2 and "/" in parts[0]:
+                    got.append((parts[0], parts[1],
+                                parts[2] if len(parts) > 2 else ""))
+            if got:
+                break
+            if attempt == 0:
+                print(f"code {query!r} page {page}: empty, retrying",
+                      flush=True)
+                time.sleep(15)
         items += got
         if len(got) < 100:
             break

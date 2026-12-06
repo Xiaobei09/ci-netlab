@@ -301,6 +301,20 @@ class TestSearchParsing(unittest.TestCase):
         self.assertEqual(rows, [("a/b", "2026-12-01T00:00:00Z"),
                                 ("c/d", "")])
 
+    def test_empty_search_page_is_retried(self):
+        out = "owner/repo\tsubs/a.txt\t2026-12-01T00:00:00Z\n"
+        with patch.object(D, "gh", side_effect=["", out]), \
+             patch.object(D.time, "sleep"):
+            rows = D.code_search("q", 1)
+        self.assertEqual(len(rows), 1)
+
+    def test_two_empty_pages_mean_zero(self):
+        with patch.object(D, "gh", return_value="") as m, \
+             patch.object(D.time, "sleep"):
+            rows = D.code_search("q", 1)
+        self.assertEqual(rows, [])
+        self.assertEqual(m.call_count, 2)
+
 
 class TestPushDates(unittest.TestCase):
     def test_fills_missing_dates_from_repo_api(self):

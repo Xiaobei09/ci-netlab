@@ -76,7 +76,8 @@ better for coverage.  Such nodes stay `active` but carry a `note` in
 `scripts/discover_instances.py` runs daily at `21:23Z` and combines three
 sources:
 
-- GitHub code search: 8 productive fingerprint queries, up to 5 pages each.
+- GitHub code search: 12 fingerprint queries (8 broad + 4 quoted narrow), up to
+  5 pages each; an empty page is retried once.
 - GitHub repository search: 4 queries, first 120 repos; each tree is enumerated
   and the best 20 files per repo are fetched, plus `README.md`.
 - Six live public aggregators (the other six in the old list returned `0B`).
@@ -89,7 +90,7 @@ three experiments was 509 rows / 423 distinct workers / 420 not in inventory.
 Three active nodes use custom domains, which the old suffix-only filter could
 not see at all.
 
-The current budget is up to 5 code-search pages per query (8 queries), 120
+The current budget is up to 5 code-search pages per query (12 queries), 120
 repository trees at 20 files each, 2000 code-search files plus 1200 tree files,
 and four verification shards.  Fresh candidates are ranked before verification
 by direct Worker name, cross-source/front-IP repetition, edgetunnel path hints,
@@ -114,15 +115,20 @@ spends its probe budget on genuinely new nodes.
 
 | source | change | evidence | decision |
 |---|---|---|---|
-| Code search, quoted `vless://` forms | removed 7 queries | 0 files in CI; GitHub tokenizes the scheme away | don't retry |
-| Code search, plain forms (`"cfnew"`, `vless workers.dev`, `vless pages.dev`, `"edgetunnel"`, `"ed=2560"`) | added/replaced 5 queries | `vless pages.dev` returned 200 files in run `47643918140`; the others returned 0 in that run | keep for now, review after repeat runs |
+| Code search, quoted `vless://` forms | restored 4, removed 3 | run `47602396614` returned 56-100 files for `"cfnew"`, `"edgetunnel"`, `"ed=2560"` and `"proxyip"`; run `47605492581` returned 0 for every query that minute (transient empty pages). `workers.dev`, `pages.dev` and `edgetunnel 订阅` were 0 in both runs | keep the four productive forms; empty pages are retried once |
+| Code search, plain forms (`"cfnew"`, `vless workers.dev`, `vless pages.dev`, `"edgetunnel"`, `"ed=2560"`) | added/replaced 5 queries | `vless pages.dev` returned 200 files in run `47643918140`; zeros in that run were the same transient empty-page pattern | keep |
 | Repository tree enumeration | added | 60 repos produced 145 candidate files in run `47643918140`; replaces 7 hard-coded paths | keep |
-| Aggregators `Epodonios`, `mfuu`, `aiboboxx`, `soroushmirzaei`, `Mahdi0024`, `vveg26` | removed 6 URLs | `0B` response (deleted/renamed repos) | dead, don't retry |
-| Aggregators `barry-far`, `Pawdroid`, `ripaojiedian`, `ALIILAPRO`, `ermaozi`, `ts-sf` | kept 6 URLs | non-zero response; mostly IP entries, few Worker links | keep as cheap breadth check |
+| Aggregators `Epodonios`, `mfuu`, `aiboboxx`, `soroushmirzaei`, `Mahdi0024`, `vveg26` | removed 6 URLs | `0B`/404 response on 2026-12-06 (deleted/renamed repos) | dead, don't retry |
+| Aggregators `barry-far`, `Pawdroid`, `ripaojiedian`, `ALIILAPRO`, `ermaozi`, `ts-sf` | kept 6 URLs | all HTTP 200 on 2026-12-06; mostly IP entries, few Worker links | keep as cheap breadth check |
 | Custom-domain frontends | added | 3 active nodes use custom domains with a CF `sni`/`host` | keep |
 
 A single zero-result code-search run is not enough to retire a query: GitHub
-search results vary between runs.  Removal requires repeated zero yield or a
+search results vary between runs.  Run `47605492581` is the cautionary
+example — every query returned 0 that minute, yet run `47602396614` had
+returned 56-100 files for four quoted forms.  The first audit treated that
+single zero as proof the scheme was tokenized away and removed productive
+queries.  The four are restored, and a zero page is now retried once before it
+counts.  Removal still requires repeated zero yield or a
 hard failure (dead URL, `0B`, invalid scheme).
 
 #### Measured yield
