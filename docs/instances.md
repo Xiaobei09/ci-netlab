@@ -77,7 +77,7 @@ better for coverage.  Such nodes stay `active` but carry a `note` in
 sources:
 
 - GitHub code search: 12 fingerprint queries (8 broad + 4 quoted narrow), up to
-  5 pages each; an empty page is retried once.
+  5 pages each; an empty page is retried twice (15s/30s).
 - GitHub repository search: 4 queries, first 120 repos; each tree is enumerated
   and the best 20 files per repo are fetched, plus `README.md`.
 - Six live public aggregators (the other six in the old list returned `0B`).
@@ -119,7 +119,7 @@ file totals, so query yield can be audited across runs without reading CI logs.
 
 | source | change | evidence | decision |
 |---|---|---|---|
-| Code search, quoted `vless://` forms | restored 4, removed 3 | run `47602396614` returned 56-100 files for `"cfnew"`, `"edgetunnel"`, `"ed=2560"` and `"proxyip"`; run `47605492581` returned 0 for every query that minute (transient empty pages). `workers.dev`, `pages.dev` and `edgetunnel 订阅` were 0 in both runs | keep the four productive forms; empty pages are retried once |
+| Code search, quoted `vless://` forms | restored 4, removed 3 | run `47602396614` returned 56-100 files for `"cfnew"`, `"edgetunnel"`, `"ed=2560"` and `"proxyip"`; run `47605492581` returned 0 for every query that minute (transient empty pages). `workers.dev`, `pages.dev` and `edgetunnel 订阅` were 0 in both runs | keep the four productive forms; empty pages are retried twice |
 | Code search, plain forms (`"cfnew"`, `vless workers.dev`, `vless pages.dev`, `"edgetunnel"`, `"ed=2560"`) | added/replaced 5 queries | `vless pages.dev` returned 200 files in run `47643918140`; zeros in that run were the same transient empty-page pattern | keep |
 | Repository tree enumeration | added | 60 repos produced 145 candidate files in run `47643918140`; replaces 7 hard-coded paths | keep |
 | Aggregators `Epodonios`, `mfuu`, `aiboboxx`, `soroushmirzaei`, `Mahdi0024`, `vveg26` | removed 6 URLs | `0B`/404 response on 2026-12-06 (deleted/renamed repos) | dead, don't retry |
@@ -132,7 +132,7 @@ search results vary between runs.  Run `47605492581` is the cautionary
 example — every query returned 0 that minute, yet run `47602396614` had
 returned 56-100 files for four quoted forms.  The first audit treated that
 single zero as proof the scheme was tokenized away and removed productive
-queries.  The four are restored, and a zero page is now retried once before it
+queries.  The four are restored, and a zero page is now retried twice before it
 counts.  Removal still requires repeated zero yield or a
 hard failure (dead URL, `0B`, invalid scheme).
 

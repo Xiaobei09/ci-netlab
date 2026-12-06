@@ -321,12 +321,12 @@ class TestSearchParsing(unittest.TestCase):
             rows = D.code_search("q", 1)
         self.assertEqual(len(rows), 1)
 
-    def test_two_empty_pages_mean_zero(self):
+    def test_three_empty_pages_mean_zero(self):
         with patch.object(D, "gh", return_value="") as m, \
              patch.object(D.time, "sleep"):
             rows = D.code_search("q", 1)
         self.assertEqual(rows, [])
-        self.assertEqual(m.call_count, 2)
+        self.assertEqual(m.call_count, 3)
 
 
 class TestSeenKeys(unittest.TestCase):

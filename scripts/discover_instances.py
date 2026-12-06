@@ -133,7 +133,7 @@ def code_search(query: str, pages: int) -> list[tuple[str, str, str]]:
     items: list[tuple[str, str, str]] = []
     for page in range(1, pages + 1):
         got: list[tuple[str, str, str]] = []
-        for attempt in range(2):
+        for attempt in range(3):
             out = gh(["api", "-X", "GET", "search/code", "-f", f"q={query}",
                       "-f", "per_page=100", "-f", f"page={page}",
                       "--jq", '.items[]|.repository.full_name+"\t"+.path+"\t"'
@@ -146,10 +146,11 @@ def code_search(query: str, pages: int) -> list[tuple[str, str, str]]:
                                 parts[2] if len(parts) > 2 else ""))
             if got:
                 break
-            if attempt == 0:
-                print(f"code {query!r} page {page}: empty, retrying",
+            if attempt < 2:
+                wait = 15 * (attempt + 1)
+                print(f"code {query!r} page {page}: empty, retry in {wait}s",
                       flush=True)
-                time.sleep(15)
+                time.sleep(wait)
         items += got
         if len(got) < 100:
             break
