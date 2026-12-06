@@ -52,6 +52,17 @@ Snapshot: **40 active nodes on 35 distinct workers**
 | yongge | `yongge-6io.pages.dev:443` | history | active |
 | yunlw | `yunlw.kicklw.ccwu.cc:443` | history | active |
 
+## Quality annotations
+
+Poor tunnel quality is not grounds for removal: more independent sources are
+better for coverage.  Such nodes stay `active` but carry a `note` in
+`data/instances.json` so weighting code can deprioritize them.
+
+| name | signal (Google tunnel run 47605490953) | stance |
+|---|---|---|
+| c7zq8 | send_cn 362/1277 = 28.35%; local recheck 2026-12-06: worker HTTP 429, 4/4 VLESS keys `000` | keep, deprioritize |
+| broad-haze | clean 48.08%, dead 43.30% (553/1277) — highest probe failure in the inventory | keep, deprioritize |
+
 ## Pipeline
 
 1. `scripts/discover_instances.py` collects Worker/Pages VLESS links, skipping

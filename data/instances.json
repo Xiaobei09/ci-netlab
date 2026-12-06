@@ -32,7 +32,8 @@
    "src": "history+sub",
    "status": "active",
    "last_ok": "2026-12-06T03:06:17Z",
-   "verified_via": "subscription"
+   "verified_via": "subscription",
+   "note": "Google tunnel: clean 48.08%, dead 43.30% (553/1277, run 47605490953) — highest probe failure in the inventory. Kept as an independent source; deprioritize when weighting."
   },
   {
    "name": "c7zq8",
@@ -45,7 +46,8 @@
    "src": "history",
    "status": "active",
    "last_ok": "2026-12-06T03:06:17Z",
-   "verified_via": "subscription"
+   "verified_via": "subscription",
+   "note": "Google tunnel: 362/1277 keys send_cn (28.35%, run 47605490953). Local recheck 2026-12-06: worker returned HTTP 429 and 4/4 VLESS keys failed. Kept as an independent source; deprioritize when weighting."
   },
   {
    "name": "ccbduel",
