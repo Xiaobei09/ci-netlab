@@ -8,9 +8,10 @@ relay's egress IP.
 
 ## Usage
 
-Most runs are triggered manually (`workflow_dispatch`); `cn-e2e.yml` also has
-a daily schedule so the full-pool tunnel sidecar stays inside its 24h TTL.
-Nothing runs on push.
+Most runs are triggered manually (`workflow_dispatch`); only
+`discover-edgetunnel.yml` has a daily schedule (`21:23Z`).  The daily
+full-pool production sweep lives in PCB's public `cn-e2e.yml`; this repo's
+`cn-e2e.yml` is a manual lab workflow.  Nothing runs on push.
 
 ```bash
 # 1) probe relays: connectivity + real egress IP (entry -> exit mapping)
@@ -54,7 +55,7 @@ State files:
 
 - `data/instances.json` — full inventory (`active` / `dead`), never loses known workers
 - `data/validated-instances.json` — active subset, what probes actually consume
-- `data/seen-candidates.json` — recently tested candidates (discovery skips 14 days; entries retained 30 days)
+- `data/seen-candidates.json` — recently tested candidates (discovery skips 14 days; entries are pruned after the same 14 days, capped at 5000)
 - `data/quality/google.tunnel.json` — latest e2e tunnel verdict sidecar
   (`cn-e2e.yml` merge writes it; `scripts/export_google_tunnel.py` rebuilds it
   from shard JSONL). Import it into PCB with `scripts/import_google_tunnel.py`
