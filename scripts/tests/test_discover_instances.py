@@ -548,10 +548,12 @@ class TestMergeHelpers(unittest.TestCase):
 
 
 class TestMergeSeen(unittest.TestCase):
-    def _run(self, td: str, verified: dict, seen: dict, *extra: str):
+    def _run(self, td: str, verified: dict, seen: dict, *extra: str,
+             instances: list | None = None):
         root = Path(td)
         (root / "verified-0.json").write_text(json.dumps(verified))
-        (root / "instances.json").write_text(json.dumps({"instances": []}))
+        (root / "instances.json").write_text(
+            json.dumps({"instances": instances or []}))
         (root / "seen.json").write_text(json.dumps({"seen": seen}))
         cmd = [sys.executable, str(Path(M.__file__)),
                "--verified", str(root / "verified-*.json"),
@@ -617,6 +619,23 @@ class TestMergeSeen(unittest.TestCase):
                 "dead": [],
             }, {})
         self.assertIn("active 2 nodes / 1 distinct workers", proc.stdout)
+
+    def test_retry_recomputes_from_fresh_state(self):
+        # A concurrent run may push between our merge and push.  The retry
+        # re-runs the merge against that fresh state, so both runs' rows stay.
+        a = {"server": "a.workers.dev", "port": 443, "uuid": UUID,
+             "name": "a", "path": "/"}
+        b = {"server": "b.workers.dev", "port": 443,
+             "uuid": "87654321-4321-4321-4321-210987654321",
+             "name": "b", "path": "/"}
+        with tempfile.TemporaryDirectory() as td:
+            self._run(td, {"ok": [a], "dead": []}, {})
+            first = json.loads(
+                (Path(td) / "out-instances.json").read_text())["instances"]
+            self._run(td, {"ok": [b], "dead": []}, {}, instances=first)
+            merged = json.loads(
+                (Path(td) / "out-instances.json").read_text())["instances"]
+        self.assertEqual({x["name"] for x in merged}, {"a", "b"})
 
 
 class TestDeadRecord(unittest.TestCase):

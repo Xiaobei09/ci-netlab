@@ -223,6 +223,17 @@ jobs:
               git reset -q --hard FETCH_HEAD
             fi
             mkdir -p data
+            # A concurrent run may have pushed between our first merge and
+            # this attempt.  Recompute from the freshly fetched state so a
+            # retry keeps both runs' rows instead of overwriting the other
+            # run with our stale output.
+            python3 "$GITHUB_WORKSPACE/scripts/merge_instances.py" \
+              --verified "$GITHUB_WORKSPACE/dist/verified-*.json" \
+              --instances "$tmp/data/instances.json" \
+              --seen "$tmp/data/seen-candidates.json" \
+              --out-instances "$GITHUB_WORKSPACE/out/data/instances.json" \
+              --out-validated "$GITHUB_WORKSPACE/out/data/validated-instances.json" \
+              --out-seen "$GITHUB_WORKSPACE/out/data/seen-candidates.json"
             cp "$GITHUB_WORKSPACE"/out/data/*.json data/
             git add data
             if git diff --cached --quiet; then

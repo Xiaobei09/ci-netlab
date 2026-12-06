@@ -290,7 +290,10 @@ worker hosts is the honest count.
    parallel shards; a non-`000` Google code marks it alive.
 3. `scripts/merge_instances.py` persists `data/instances.json`,
    `data/validated-instances.json` and `data/seen-candidates.json` to the
-   `state` branch.  The next CN-pool run restores the validated subset.
+   `state` branch.  If another run pushed state between the merge and the
+   push, the retry re-runs the merge against the freshly fetched state, so
+   both runs' rows survive.  The next CN-pool run restores the validated
+   subset.
 4. `scripts/build_subscription.py` + `scripts/verify_subscription.py` do the
    base64 send -> receive -> probe round-trip and demote nodes that stopped
    carrying traffic.
