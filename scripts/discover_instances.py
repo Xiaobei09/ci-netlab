@@ -517,9 +517,11 @@ def main() -> int:
             note(c)
 
     code_batches: list[list[tuple]] = []
+    code_query_files: dict[str, int] = {}
     for q in CODE_QUERIES:
         got = code_search(q, max(1, args.pages))
         print(f"code {q!r}: {len(got)} files", flush=True)
+        code_query_files[q] = len(got)
         code_batches.append(got)
         time.sleep(7)
     code_files = interleave(code_batches)
@@ -610,6 +612,12 @@ def main() -> int:
             "raw": dict(raw_by_src.most_common()),
             "fresh_total": dict(Counter(c["src"] for c in fresh).most_common()),
             "selected": dict(fresh_by_src.most_common()),
+            "code_query_files": code_query_files,
+            "files": {
+                "code_hits": len(code_files),
+                "tree_hits": len(tree_files),
+                "fetched": len(files),
+            },
         },
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

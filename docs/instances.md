@@ -111,7 +111,9 @@ cannot re-test a Worker already stored under its direct name.  Failed shard
 rows keep `host`/`sni`/`path` as well, so a dead Worker is skipped by endpoint
 on the next run instead of being retried under another front IP.  Candidates
 present in the inventory or tested within 14 days are skipped, so each run
-spends its probe budget on genuinely new nodes.
+spends its probe budget on genuinely new nodes.  `candidates.json` records
+`source_stats.code_query_files` (per-query hit counts) and the code/tree/fetched
+file totals, so query yield can be audited across runs without reading CI logs.
 
 ### Source audit (R2283)
 
