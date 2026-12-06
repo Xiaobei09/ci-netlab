@@ -92,7 +92,9 @@ not see at all.
 
 The current budget is up to 5 code-search pages per query (12 queries), 120
 repository trees at 20 files each, 2000 code-search files plus 1200 tree files,
-and four verification shards.  Fresh candidates are ranked before verification
+and four verification shards.  Per-query hits are round-robined before the
+2000-row cap, so a broad query cannot starve the later fingerprints.  Fresh
+candidates are ranked before verification
 by direct Worker name, cross-source/front-IP repetition, edgetunnel path hints,
 and repository push age.  Code-search hits carry no push date, so the repos
 behind the fetched files get one metadata lookup each (at most 300), which

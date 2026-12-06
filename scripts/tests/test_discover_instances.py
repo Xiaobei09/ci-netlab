@@ -187,6 +187,19 @@ class TestSelectFiles(unittest.TestCase):
                          [("r", "a.txt"), ("r", "b.txt")])
 
 
+class TestInterleave(unittest.TestCase):
+    def test_each_query_gets_a_first_slot_before_any_second(self):
+        a = [("r", "a1", ""), ("r", "a2", "")]
+        b = [("r", "b1", "")]
+        self.assertEqual(D.interleave([a, b]),
+                         [a[0], b[0], a[1]])
+
+    def test_empty_batches_are_ignored(self):
+        a = [("r", "a1", "")]
+        self.assertEqual(D.interleave([a, [], a]), [a[0], a[0]])
+        self.assertEqual(D.interleave([]), [])
+
+
 class TestRepoTree(unittest.TestCase):
     def test_readme_is_kept_alongside_high_score_files(self):
         tree = "\n".join(["README.md", "subs/vless_001.txt",

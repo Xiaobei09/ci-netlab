@@ -61,8 +61,8 @@ State files:
   so `all.json` can join the `tunnel` layer into `send_cn`.
 
 ```bash
-# discover + verify + persist (defaults: 3 search pages, 3 keys, custom domains on)
-gh workflow run discover-edgetunnel.yml -R Xiaobei09/ci-netlab --ref main -f pages=3 -f threads=6 -f keys=3
+# discover + verify + persist (defaults: 5 search pages, 3 keys, custom domains on)
+gh workflow run discover-edgetunnel.yml -R Xiaobei09/ci-netlab --ref main -f pages=5 -f threads=6 -f keys=3
 
 # full pool e2e (uses state/data/validated-instances.json automatically)
 gh workflow run cn-e2e.yml -R Xiaobei09/ci-netlab --ref main \

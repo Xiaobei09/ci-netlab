@@ -421,6 +421,22 @@ def select_candidates(rows: list[dict], max_total: int,
     return picked
 
 
+def interleave(batches: list[list[tuple]]) -> list[tuple]:
+    """Round-robin the per-query hits so one broad query cannot starve others.
+
+    ``select_files`` keeps only the first 2000 code-search rows.  Concatenating
+    queries in order lets the first three broad queries consume that budget and
+    drop every later fingerprint, so take each query's best row before any
+    query's second row.
+    """
+    out: list[tuple] = []
+    for i in range(max((len(b) for b in batches), default=0)):
+        for batch in batches:
+            if i < len(batch):
+                out.append(batch[i])
+    return out
+
+
 def select_files(code_files: list[tuple],
                  tree_files: list[tuple],
                  max_code: int, max_tree: int) -> list[tuple]:
@@ -500,12 +516,13 @@ def main() -> int:
             found.setdefault(key, c)
             note(c)
 
-    code_files: list[tuple] = []
+    code_batches: list[list[tuple]] = []
     for q in CODE_QUERIES:
         got = code_search(q, max(1, args.pages))
         print(f"code {q!r}: {len(got)} files", flush=True)
-        code_files += got
+        code_batches.append(got)
         time.sleep(7)
+    code_files = interleave(code_batches)
 
     repo_meta: dict[str, str] = {}
     for q in REPO_QUERIES:
