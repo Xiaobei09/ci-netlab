@@ -131,8 +131,11 @@ def main() -> int:
         if parse_seen_time(v.get("last_test")) >= cutoff:
             kept[k] = v
     if len(kept) > args.seen_cap:
+        # ``last_test`` can be ISO-8601 or a numeric epoch in older state;
+        # sorting the raw values would raise TypeError on a mixed dict.
         kept = dict(sorted(kept.items(),
-                           key=lambda kv: kv[1].get("last_test", ""),
+                           key=lambda kv: parse_seen_time(
+                               kv[1].get("last_test", 0)),
                            reverse=True)[: args.seen_cap])
     seen = kept
 

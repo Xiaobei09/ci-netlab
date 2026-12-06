@@ -609,6 +609,30 @@ class TestMergeSeen(unittest.TestCase):
                 (Path(td) / "out-seen.json").read_text())["seen"]
         self.assertEqual(set(kept), {"one-day", "two-days"})
 
+    def test_seen_cap_sorts_mixed_iso_and_epoch(self):
+        now = datetime.now(timezone.utc).timestamp()
+        seen = {
+            "old-iso": {"last_test": self._iso(3)},
+            "new-epoch": {"last_test": now - 3600},
+        }
+        with tempfile.TemporaryDirectory() as td:
+            self._run(td, {"ok": [], "dead": []}, seen, "--seen-cap", "1")
+            kept = json.loads(
+                (Path(td) / "out-seen.json").read_text())["seen"]
+        self.assertEqual(set(kept), {"new-epoch"})
+
+    def test_seen_cap_sorts_epoch_against_iso(self):
+        now = datetime.now(timezone.utc).timestamp()
+        seen = {
+            "old-epoch": {"last_test": now - 3 * 86400},
+            "new-iso": {"last_test": self._iso(1)},
+        }
+        with tempfile.TemporaryDirectory() as td:
+            self._run(td, {"ok": [], "dead": []}, seen, "--seen-cap", "1")
+            kept = json.loads(
+                (Path(td) / "out-seen.json").read_text())["seen"]
+        self.assertEqual(set(kept), {"new-iso"})
+
     def test_distinct_worker_count_uses_host_not_front_ip(self):
         row = {"port": 443, "uuid": UUID, "path": "/", "name": "n",
                "sni": "a.workers.dev", "host": "a.workers.dev"}
