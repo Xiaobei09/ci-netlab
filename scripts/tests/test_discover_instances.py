@@ -809,6 +809,62 @@ class TestDiscoverMainRecovery(unittest.TestCase):
         self.assertLess(output.index("page 2 second pass"),
                         output.index("'q1' second pass"))
 
+    def test_page_retry_keeps_recovered_pages_when_budget_ends(self):
+        # The page budget can run out between two pages of the same query.
+        # Pages already recovered must still reach ``code_batches`` instead of
+        # being dropped with the early return.
+        query = '"workers.dev" "vless" "ws"'
+        first = [("o/r", f"f{i}.txt", "") for i in range(100)]
+        recovered = ("o/r", "recovered.txt", "")
+        captured = {}
+
+        def fake_code_search(q, pages, deadline=None):
+            return D.CodeSearch(items=first, total=300, missed=[2, 3])
+
+        def fake_code_page(q, page, deadline=None):
+            self.assertEqual(page, 2)
+            return [recovered], 300
+
+        real_interleave = D.interleave
+
+        def spy_interleave(batches):
+            captured["batches"] = [list(b) for b in batches]
+            return real_interleave(batches)
+
+        link = (f"vless://{UUID}@a.workers.dev:443"
+                "?type=ws&security=tls&path=%2F&sni=a.workers.dev")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "instances.json").write_text('{"instances": []}')
+            (root / "seen.json").write_text('{"seen": {}}')
+            argv = [
+                "discover", "--out", str(root / "out.json"),
+                "--instances", str(root / "instances.json"),
+                "--seen", str(root / "seen.json"),
+                "--pages", "3", "--repos", "0", "--files-per-repo", "1",
+                "--max-code-files", "10", "--max-tree-files", "0",
+                "--max-candidates", "10", "--max-per-source", "10",
+                "--code-budget", "60", "--retry-pages", "1",
+                "--workers", "2",
+            ]
+            buf = io.StringIO()
+            with patch.object(D, "CODE_QUERIES", [query]), \
+                 patch.object(D, "code_search", side_effect=fake_code_search), \
+                 patch.object(D, "code_page", side_effect=fake_code_page), \
+                 patch.object(D, "interleave", side_effect=spy_interleave), \
+                 patch.object(D.time, "sleep"), \
+                 patch.object(D, "fetch", return_value=link), \
+                 patch.object(D, "repo_search", return_value=[]), \
+                 patch.object(sys, "argv", argv), \
+                 redirect_stdout(buf):
+                rc = D.main()
+        self.assertEqual(rc, 0)
+        output = buf.getvalue()
+        self.assertIn("page 2 second pass: 1 files", output)
+        self.assertNotIn("page 3 second pass", output)
+        self.assertIn(recovered, [row for batch in captured["batches"]
+                                  for row in batch])
+
     def test_second_pass_keeps_going_after_480s(self):
         # Run 47660009229 stopped the re-run pass after 480s even though the
         # 1800s code budget still had room, so later empty queries were never
