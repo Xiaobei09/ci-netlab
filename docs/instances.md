@@ -153,8 +153,9 @@ present in the inventory or tested within 14 days are skipped, so each run
 spends its probe budget on genuinely new nodes.  The merge keeps at most 5000
 `seen` rows and evicts the oldest first, so at the current discovery volume the
 effective retention is a few runs rather than the full 14 days; evicted rows
-are retested on a later run.  A larger cap trades `state`-branch size for fewer
-repeat probes.  `candidates.json` records
+are retested on a later run.  After run `47666023108` the 4853 rows span only
+03:22-15:56Z, so retention is under a day.  A larger cap trades
+`state`-branch size for fewer repeat probes.  `candidates.json` records
 `source_stats.code_query_files` (per-query hit counts) and the code/tree/fetched
 file totals, so query yield can be audited across runs without reading CI logs.
 
@@ -279,7 +280,7 @@ zero even after the two inline retries.  `"proxyip" "workers.dev"` returned
 from `vless pages.dev`.  The 480-second retry cap then stopped the second pass
 after eight of ten re-runs, so the per-page retry pass never ran.  The retry
 window is now 900 seconds and the workflow code budget 1800 seconds
-(`34f3f91`), so the next scheduled run can finish both passes.
+(`34f3f91`), so a later run can at least reach the page pass.
 
 Run `47666023108` (15:17Z, manual, `keys=2`) validated that window
 (`443087e`).  It scanned 13062 links into 4023 distinct workers; 49 were in
