@@ -258,6 +258,25 @@ def probe_one(xray: str, key: str, mode: str, worker_name: str, do_trace: bool):
     return rec
 
 
+def probe_one_safe(xray: str, key: str, mode: str, worker_name: str,
+                   do_trace: bool) -> dict:
+    """Always return a row, even when Xray/setup fails for one key.
+
+    The full-pool coverage gate counts one row per key; an uncaught exception
+    in a worker thread would otherwise abort the shard and silently shrink
+    coverage.
+    """
+    try:
+        return probe_one(xray, key, mode, worker_name, do_trace)
+    except Exception as exc:  # noqa: BLE001
+        return {
+            "key": key,
+            "worker": worker_name,
+            "mode": mode,
+            "error": f"{type(exc).__name__}: {exc}",
+        }
+
+
 def shard_of(key: str, index: int, count: int) -> bool:
     h = int(hashlib.sha1(key.encode()).hexdigest(), 16)
     return h % count == index
@@ -315,7 +334,9 @@ def main() -> int:
         futs = {}
         for i, key in enumerate(keys):
             worker = workers[i % len(workers)]
-            futs[ex.submit(probe_one, args.xray, key, args.mode, worker[0], args.trace)] = key
+            futs[ex.submit(
+                probe_one_safe, args.xray, key, args.mode, worker[0],
+                args.trace)] = key
         for fut in as_completed(futs):
             rec = fut.result()
             done += 1
