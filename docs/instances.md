@@ -150,8 +150,9 @@ the same UUID is skipped, so a front-IP row cannot re-test a Worker already
 stored under its direct name, and a failed row is skipped under every alias.
 The inventory key is `(server, port, uuid)`; path variants are verified
 separately but collapse to one stored row, and the seen list also ignores the
-path.  Candidates present in the inventory or tested within 14 days are
-skipped, so each run
+path.  Each distinct path still gets its own `candidates.json` id, so shard
+assignment and the verified artifacts can tell the routes apart.  Candidates
+present in the inventory or tested within 14 days are skipped, so each run
 spends its probe budget on genuinely new nodes.  The merge keeps at most 5000
 `seen` rows and evicts the oldest first, so at the current discovery volume the
 effective retention is a few runs rather than the full 14 days; evicted rows

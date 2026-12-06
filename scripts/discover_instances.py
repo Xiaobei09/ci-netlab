@@ -106,7 +106,12 @@ PORT_PREF = (443, 8443, 2053, 2083, 2087, 2096)
 
 
 def candidate_id(c: dict) -> str:
-    raw = f"{c['server']}|{int(c['port'])}|{c['uuid']}"
+    # ``path`` is part of the VLESS request, so two routes that differ only
+    # by path are distinct probes and need distinct ids.  Without it, all path
+    # variants of one worker hash to the same shard and are indistinguishable
+    # in the verified artifacts.
+    raw = (f"{c['server']}|{int(c['port'])}|{c['uuid']}|"
+           f"{c.get('path') or '/'}")
     return hashlib.sha1(raw.encode()).hexdigest()[:16]
 
 

@@ -157,6 +157,26 @@ class TestPortCollapse(unittest.TestCase):
         ]
         self.assertEqual(len(D.one_per_worker(rows)), 2)
 
+
+class TestCandidateId(unittest.TestCase):
+    def _row(self, path):
+        return {"server": "edge.workers.dev", "port": 443, "uuid": UUID,
+                "path": path}
+
+    def test_path_variants_get_distinct_ids(self):
+        # ``one_per_worker`` keeps one probe per path, so the ids must not
+        # collapse them into one shard identity.
+        self.assertNotEqual(D.candidate_id(self._row("/a")),
+                            D.candidate_id(self._row("/b")))
+
+    def test_missing_path_equals_root(self):
+        self.assertEqual(D.candidate_id(self._row("")),
+                         D.candidate_id(self._row("/")))
+
+    def test_same_request_keeps_the_same_id(self):
+        self.assertEqual(D.candidate_id(self._row("/a")),
+                         D.candidate_id(self._row("/a")))
+
     def test_identity_uses_worker_name_not_front_ip(self):
         row = {"server": "1.2.3.4", "port": 443, "uuid": UUID,
                "host": "Edge.Workers.dev", "sni": "1.2.3.4"}
