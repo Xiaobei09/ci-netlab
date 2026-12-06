@@ -35,6 +35,27 @@ def key_of(c: dict) -> tuple:
     return (c["server"].lower(), int(c["port"]), c["uuid"].lower())
 
 
+def worker_host(c: dict) -> str:
+    """The Worker name a front IP or custom domain ultimately dials."""
+    return ((c.get("sni") or c.get("host") or c.get("server") or "")
+            .lower())
+
+
+def parse_seen_time(value) -> float:
+    """Parse a ``seen`` timestamp, accepting ISO-8601 and epoch numbers.
+
+    Older state files mixed both forms.  A value that cannot be parsed is
+    treated as expired so it cannot pin a dead candidate forever.
+    """
+    if isinstance(value, (int, float)):
+        return float(value)
+    try:
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(
+            tzinfo=timezone.utc).timestamp()
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--verified", default="dist/verified-*.json")
@@ -43,7 +64,7 @@ def main() -> int:
     ap.add_argument("--out-instances", default="out/data/instances.json")
     ap.add_argument("--out-validated", default="out/data/validated-instances.json")
     ap.add_argument("--out-seen", default="out/data/seen-candidates.json")
-    ap.add_argument("--seen-ttl-days", type=int, default=30)
+    ap.add_argument("--seen-ttl-days", type=int, default=14)
     ap.add_argument("--seen-cap", type=int, default=5000)
     args = ap.parse_args()
 
@@ -107,12 +128,7 @@ def main() -> int:
     cutoff = time.time() - args.seen_ttl_days * 86400
     kept = {}
     for k, v in seen.items():
-        try:
-            ts = v.get("last_test", "")
-            epoch = time.mktime(time.strptime(ts, "%Y-%m-%dT%H:%M:%SZ"))
-        except Exception:  # noqa: BLE001
-            epoch = 0
-        if epoch >= cutoff:
+        if parse_seen_time(v.get("last_test")) >= cutoff:
             kept[k] = v
     if len(kept) > args.seen_cap:
         kept = dict(sorted(kept.items(),
@@ -158,9 +174,9 @@ def main() -> int:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(doc, indent=1, ensure_ascii=False), encoding="utf-8")
 
-    hosts = {c["server"] for c in active}
+    workers = {worker_host(c) for c in active}
     print(f"verified {refreshed} (new {added}), dead {failed}, "
-          f"active {len(active)} nodes / {len(hosts)} distinct workers, "
+          f"active {len(active)} nodes / {len(workers)} distinct workers, "
           f"inventory {len(all_inst)}, seen {len(seen)}")
     return 0
 

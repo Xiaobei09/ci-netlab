@@ -515,30 +515,94 @@ class TestSelectCandidates(unittest.TestCase):
         self.assertEqual([c["path"] for c in picked], ["/a", "/z"])
 
 
+class TestMergeHelpers(unittest.TestCase):
+    def test_iso_and_numeric_timestamps_are_accepted(self):
+        now = datetime.now(timezone.utc).timestamp()
+        iso = datetime.fromtimestamp(now, timezone.utc).strftime(
+            "%Y-%m-%dT%H:%M:%SZ")
+        self.assertAlmostEqual(M.parse_seen_time(iso), int(now), delta=1)
+        self.assertEqual(M.parse_seen_time(now), now)
+        self.assertEqual(M.parse_seen_time("not a date"), 0.0)
+
+    def test_worker_host_prefers_sni_then_host_then_server(self):
+        self.assertEqual(M.worker_host({
+            "sni": "A.workers.dev", "host": "b.pages.dev",
+            "server": "1.2.3.4"}), "a.workers.dev")
+        self.assertEqual(M.worker_host({
+            "host": "B.pages.dev", "server": "1.2.3.4"}), "b.pages.dev")
+        self.assertEqual(M.worker_host({"server": "1.2.3.4"}), "1.2.3.4")
+
+
 class TestMergeSeen(unittest.TestCase):
+    def _run(self, td: str, verified: dict, seen: dict, *extra: str):
+        root = Path(td)
+        (root / "verified-0.json").write_text(json.dumps(verified))
+        (root / "instances.json").write_text(json.dumps({"instances": []}))
+        (root / "seen.json").write_text(json.dumps({"seen": seen}))
+        cmd = [sys.executable, str(Path(M.__file__)),
+               "--verified", str(root / "verified-*.json"),
+               "--instances", str(root / "instances.json"),
+               "--seen", str(root / "seen.json"),
+               "--out-instances", str(root / "out-instances.json"),
+               "--out-validated", str(root / "out-validated.json"),
+               "--out-seen", str(root / "out-seen.json"), *extra]
+        return subprocess.run(cmd, check=True, capture_output=True, text=True)
+
+    @staticmethod
+    def _iso(days: float) -> str:
+        ts = datetime.now(timezone.utc) - timedelta(days=days)
+        return ts.strftime("%Y-%m-%dT%H:%M:%SZ")
+
     def test_dead_candidate_keeps_endpoint_for_next_run(self):
         with tempfile.TemporaryDirectory() as td:
-            root = Path(td)
-            (root / "verified-0.json").write_text(json.dumps({
+            self._run(td, {
                 "ok": [],
                 "dead": [{"id": "x", "server": "104.16.0.1", "port": 443,
                           "uuid": UUID, "name": "n", "path": "/sub",
                           "sni": "a.workers.dev", "host": "a.workers.dev"}],
-            }))
-            (root / "instances.json").write_text(json.dumps({"instances": []}))
-            (root / "seen.json").write_text(json.dumps({"seen": {}}))
-            cmd = [sys.executable, str(Path(M.__file__)),
-                   "--verified", str(root / "verified-*.json"),
-                   "--instances", str(root / "instances.json"),
-                   "--seen", str(root / "seen.json"),
-                   "--out-instances", str(root / "out-instances.json"),
-                   "--out-validated", str(root / "out-validated.json"),
-                   "--out-seen", str(root / "out-seen.json")]
-            subprocess.run(cmd, check=True, capture_output=True, text=True)
-            seen = json.loads((root / "out-seen.json").read_text())["seen"]
+            }, {})
+            seen = json.loads(
+                (Path(td) / "out-seen.json").read_text())["seen"]
             entry = next(iter(seen.values()))
             self.assertEqual(entry["host"], "a.workers.dev")
             self.assertEqual(entry["sni"], "a.workers.dev")
+
+    def test_stale_iso_and_numeric_timestamps_are_pruned(self):
+        now = datetime.now(timezone.utc).timestamp()
+        seen = {
+            "recent-iso": {"last_test": self._iso(1)},
+            "stale-iso": {"last_test": self._iso(20)},
+            "recent-epoch": {"last_test": now - 3600},
+            "stale-epoch": {"last_test": now - 20 * 86400},
+        }
+        with tempfile.TemporaryDirectory() as td:
+            self._run(td, {"ok": [], "dead": []}, seen)
+            kept = json.loads(
+                (Path(td) / "out-seen.json").read_text())["seen"]
+        self.assertEqual(set(kept), {"recent-iso", "recent-epoch"})
+
+    def test_seen_cap_keeps_the_newest(self):
+        seen = {
+            "three-days": {"last_test": self._iso(3)},
+            "two-days": {"last_test": self._iso(2)},
+            "one-day": {"last_test": self._iso(1)},
+        }
+        with tempfile.TemporaryDirectory() as td:
+            self._run(td, {"ok": [], "dead": []}, seen, "--seen-cap", "2")
+            kept = json.loads(
+                (Path(td) / "out-seen.json").read_text())["seen"]
+        self.assertEqual(set(kept), {"one-day", "two-days"})
+
+    def test_distinct_worker_count_uses_host_not_front_ip(self):
+        row = {"port": 443, "uuid": UUID, "path": "/", "name": "n",
+               "sni": "a.workers.dev", "host": "a.workers.dev"}
+        with tempfile.TemporaryDirectory() as td:
+            proc = self._run(td, {
+                "ok": [dict(row, server="104.16.0.1"),
+                       dict(row, server="104.16.0.2")],
+                "dead": [],
+            }, {})
+        self.assertIn("active 2 nodes / 1 distinct workers", proc.stdout)
 
 
 class TestDeadRecord(unittest.TestCase):
