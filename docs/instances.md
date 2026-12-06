@@ -241,6 +241,47 @@ and is capped if the next run repeats.  The broad aggregators that dominate
 row counts are mostly dead configs; the finds again came from smaller, more
 focused repositories.
 
+Run `47660009229` (14:18Z) was the first to use the `total_count` paging loop
+(`706399d`); the last-page and re-run recovery fixes (`a909aba`, `7b6f14d`)
+landed after the run was dispatched.  It scanned 11045 links into 3376 distinct
+workers; 45 were already in the inventory and 2903 were skipped as recently
+tested, leaving 428 fresh rows.  All 428 were verified and none survived, so
+the inventory stayed at 59 rows / 52 active / 40 worker hosts while `seen`
+grew from 4318 to 4724.
+
+```text
+scanned       11045
+unique workers 3376
+skipped_known    45
+skipped_seen   2903
+fresh           428
+selected        428
+```
+
+The zero result was dominated by candidate quality rather than verification
+failure: the four shards tested 117/100/110/101 rows, and each shard's key
+list contained at least one key that had answered for a known-alive worker
+earlier that day (shards 0-2 had two).  The fresh pool was mostly sources that
+had already produced zero alive rows (`kofukuDESU/IPextract` 91, `vpnineh/v1`
+47, `vpnineh/v2` 25, `dimensionconnex` 19, `Supprise0901` 12), while the
+historically productive `Argh73`/`Hidashimora`/`hee1310` supplied only 28 rows.
+
+GitHub code search was heavily throttled that hour: 10 of 12 queries returned
+zero even after the two inline retries.  `"proxyip" "workers.dev"` returned
+200 files and `"cfnew"` returned 500; the second pass recovered another 500
+from `vless pages.dev`.  The 480-second retry cap then stopped the second pass
+after eight of ten re-runs, so the per-page retry pass never ran.  The retry
+window is now 900 seconds and the workflow code budget 1800 seconds
+(`34f3f91`), so the next scheduled run can finish both passes.
+
+The `8n9qi6t-owl…workers.dev` deployment shows why the worker-host count is
+the stable metric.  Its nine UUID credentials had all been verified alive at
+13:35Z, but a 14:40Z re-probe through the same healthy key returned `000` for
+every one while other workers on that key still answered.  A multi-UUID
+deployment can lose all of its credentials within an hour, so the seven new
+UUID rows from run `47651116607` are not seven independent finds; 40 distinct
+worker hosts is the honest count.
+
 ## Pipeline
 
 1. `scripts/discover_instances.py` collects Worker/Pages VLESS links, skipping
