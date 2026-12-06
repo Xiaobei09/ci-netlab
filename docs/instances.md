@@ -4,12 +4,19 @@ Inventory for the e2e probe and for the subscription send-validate pipeline.
 A node is `active` only after a real Xray VLESS/WS session reached Google;
 the subscription round-trip is the removal authority.
 
-Snapshot: **40 active nodes on 35 distinct workers**
-(plus 1 known-dead).  Built from session history, published
+Snapshot: **42 active nodes on 37 distinct workers**
+(plus 7 known-dead).  Built from session history, published
 `vless://` links, public subscriptions and daily GitHub/aggregator discovery.
 
 | name | server | source | status |
 |---|---|---|---|
+| 104-5041 | `104.20.45.141:443` → `razk50e1uvss.amirhoseyn-meshki.workers.dev` | github:Hidashimora/free-vpn-anti-rkn | active |
+| 104-5f4e | `104.20.0.89:2053` → `farsnewsir.pages.dev` | aggregator:All_Configs_Sub.txt | active |
+| 104-8895 | `104.18.40.171:443` → `wallweb-boi.pages.dev` | github:Hidashimora/free-vpn-anti-rkn | active |
+| 116-0bae | `116.204.164.17:7443` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:kort0881/sbornik-vless | active |
+| 188-5f4e | `188.114.98.0:443` → `farsnewsir.pages.dev` | aggregator:All_Configs_Sub.txt | active |
+| 193-573b | `193.29.225.249:4443` → `o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev` | github:kort0881/sbornik-vless | active |
+| 2-4872 | `2.26.91.98:1443` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:kort0881/sbornik-vless | active |
 | 6izx53eiuuzs-5041 | `6izx53eiuuzs.sandy-canyon-9143.workers.dev:443` | github:kort0881/sbornik-vless | active |
 | broad-haze | `broad-haze-ac0b.papeto1615.workers.dev:443` | history+sub | active |
 | c7zq8 | `c7zq8neuuycs.shahincrow05.workers.dev:443` | history | active |
@@ -34,18 +41,19 @@ Snapshot: **40 active nodes on 35 distinct workers**
 | mrbl69 | `14f7f5f0.mrbl69black.pages.dev:443` | github-code-search | active |
 | mzm468gc | `sdf23g-billowing-moon-348e.mzm468gc.workers.dev:443` | history+sub | active |
 | ooyxrsr | `ooyxrsr.pages.dev:443` | history | active |
-| panel-silence-f32f | `panel-silence.oosadra09.workers.dev:8443` | github:kort0881/sbornik-vless | active |
+| panel-silence-f32f | `panel-silence.oosadra09.workers.dev:8443` | github:kort0881/sbornik-vless | **dead** |
+| panel-silence-f815 | `panel-silence.snqko10.workers.dev:2053` | github:kort0881/sbornik-vless | active |
 | proxy-34l-40af | `proxy-34l.pages.dev:2087` | github:Barabama/FreeNodes | active |
 | rtre | `f4mld9lth15fjp.rtre7431.workers.dev:443` | history | active |
-| soki-pbvh-187e | `soki-pbvh.gizav-ya55m8.workers.dev:2053` | aggregator:All_Configs_Sub.txt | active |
-| soki-pbvh-187ex | `soki-pbvh.gizav-ya55m8.workers.dev:443` | aggregator:All_Configs_Sub.txt | active |
-| soki-pbvh-187exx | `soki-pbvh.gizav-ya55m8.workers.dev:2083` | aggregator:All_Configs_Sub.txt | active |
-| soki-pbvh-187exxx | `soki-pbvh.gizav-ya55m8.workers.dev:2087` | aggregator:All_Configs_Sub.txt | active |
+| soki-pbvh-187e | `soki-pbvh.gizav-ya55m8.workers.dev:2053` | aggregator:All_Configs_Sub.txt | **dead** |
+| soki-pbvh-187ex | `soki-pbvh.gizav-ya55m8.workers.dev:443` | aggregator:All_Configs_Sub.txt | **dead** |
+| soki-pbvh-187exx | `soki-pbvh.gizav-ya55m8.workers.dev:2083` | aggregator:All_Configs_Sub.txt | **dead** |
+| soki-pbvh-187exxx | `soki-pbvh.gizav-ya55m8.workers.dev:2087` | aggregator:All_Configs_Sub.txt | **dead** |
 | spsudu | `spsudu.pages.dev:443` | history | active |
 | stf839 | `stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev:443` | github-code-search | active |
 | v4-77j | `v4-77j.pages.dev:443` | history+sub | active |
 | web-tomcat | `web-tomcat.pages.dev:443` | github-code-search | active |
-| working-c9db | `working.betti1.workers.dev:2053` | github:kort0881/sbornik-vless | active |
+| working-c9db | `working.betti1.workers.dev:2053` | github:kort0881/sbornik-vless | **dead** |
 | woxoda | `woxoda.pages.dev:443` | history+sub | active |
 | xstack | `xstack.mahanfixe.workers.dev:443` | github-code-search | active |
 | yamali | `yamali.pages.dev:443` | history+sub | active |
