@@ -214,10 +214,11 @@ def code_search(query: str, pages: int,
             res.missed.append(page)
             break
         if res.total is not None:
-            if page >= expected_pages(res.total, pages):
-                break
-            if not got:
+            last = expected_pages(res.total, pages)
+            if not got and res.total > 0 and page <= last:
                 res.missed.append(page)
+            if page >= last:
+                break
         else:
             if not got:
                 res.missed.append(page)
