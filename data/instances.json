@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T02:45:00Z",
-  "source": "history+vless+public-subscriptions",
+  "updated_at": "2026-12-06T03:06:17Z",
+  "source": "history+vless+public-subscriptions; verified=subscription",
   "instances": [
     {
       "name": "yunlw",
@@ -12,7 +12,8 @@
       "host": "yunlw.kicklw.ccwu.cc",
       "src": "history",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "free001",
@@ -24,7 +25,8 @@
       "host": "free001.kicklw.ccwu.cc",
       "src": "history",
       "status": "dead",
-      "last_ok": null
+      "last_ok": null,
+      "verified_via": "subscription"
     },
     {
       "name": "daqianz",
@@ -36,7 +38,8 @@
       "host": "daqianz.liuwen.ccwu.cc",
       "src": "history",
       "status": "active",
-      "last_ok": "2026-12-06T02:41:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "farsnewsir",
@@ -48,7 +51,8 @@
       "host": "farsnewsir.pages.dev",
       "src": "history",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "yongge",
@@ -60,7 +64,8 @@
       "host": "yongge-6io.pages.dev",
       "src": "history",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "jamph",
@@ -72,7 +77,8 @@
       "host": "jamph131-1228.pages.dev",
       "src": "history",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "c7zq8",
@@ -84,7 +90,8 @@
       "host": "c7zq8neuuycs.shahincrow05.workers.dev",
       "src": "history",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "fetu",
@@ -96,7 +103,8 @@
       "host": "fetu-h75c.biso-8npjxp.workers.dev",
       "src": "history",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "rtre",
@@ -108,7 +116,8 @@
       "host": "f4mld9lth15fjp.rtre7431.workers.dev",
       "src": "history",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "spsudu",
@@ -120,7 +129,8 @@
       "host": "spsudu.pages.dev",
       "src": "history",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "ooyxrsr",
@@ -132,7 +142,8 @@
       "host": "ooyxrsr.pages.dev",
       "src": "history",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "yamali",
@@ -144,7 +155,8 @@
       "host": "yamali.pages.dev",
       "src": "history+sub",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "broad-haze",
@@ -156,7 +168,8 @@
       "host": "broad-haze-ac0b.papeto1615.workers.dev",
       "src": "history+sub",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "cf090227",
@@ -168,7 +181,8 @@
       "host": "oooyo.bi8bo.cyou",
       "src": "history+sub",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "k1zzty",
@@ -180,7 +194,8 @@
       "host": "k1zztyenuvbs.awzh8gevukos.workers.dev",
       "src": "history+sub",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "woxoda",
@@ -192,7 +207,8 @@
       "host": "woxoda.pages.dev",
       "src": "history+sub",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "v4-77j",
@@ -204,7 +220,8 @@
       "host": "v4-77j.pages.dev",
       "src": "history+sub",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "ccbduel",
@@ -216,7 +233,8 @@
       "host": "ccbduel.pages.dev",
       "src": "history+sub",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "ipauto-edge",
@@ -228,7 +246,8 @@
       "host": "ipauto-edge.pages.dev",
       "src": "history+sub",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "mzm468gc",
@@ -240,7 +259,8 @@
       "host": "sdf23g-billowing-moon-348e.mzm468gc.workers.dev",
       "src": "history+sub",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "cfnode",
@@ -252,7 +272,8 @@
       "host": "cfnode-11ivy8.pages.dev",
       "src": "github-code-search",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "web-tomcat",
@@ -264,7 +285,8 @@
       "host": "web-tomcat.pages.dev",
       "src": "github-code-search",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "edge-relay",
@@ -276,7 +298,8 @@
       "host": "edge-relay-c9db.edge-edge-relay-be8e.workers.dev",
       "src": "github-code-search",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "xstack",
@@ -288,7 +311,8 @@
       "host": "xstack.mahanfixe.workers.dev",
       "src": "github-code-search",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "stf839",
@@ -300,7 +324,8 @@
       "host": "stf839dvvyog9d2qa4-b8z6ahgn7b7qi.pages.dev",
       "src": "github-code-search",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "k9-85j",
@@ -312,7 +337,8 @@
       "host": "k9-85j.pages.dev",
       "src": "github-code-search",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "mrbl69",
@@ -324,7 +350,8 @@
       "host": "14f7f5f0.mrbl69black.pages.dev",
       "src": "github-code-search",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     },
     {
       "name": "floral-grass",
@@ -336,7 +363,8 @@
       "host": "floral-grass-aa1e.dianawpewpek1.workers.dev",
       "src": "github-code-search",
       "status": "active",
-      "last_ok": "2026-12-06T02:42:00Z"
+      "last_ok": "2026-12-06T03:06:17Z",
+      "verified_via": "subscription"
     }
   ]
 }
