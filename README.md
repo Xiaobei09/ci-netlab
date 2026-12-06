@@ -8,7 +8,9 @@ relay's egress IP.
 
 ## Usage
 
-All runs are triggered manually (`workflow_dispatch`), so this repo never runs on push.
+Most runs are triggered manually (`workflow_dispatch`); `cn-e2e.yml` also has
+a daily schedule so the full-pool tunnel sidecar stays inside its 24h TTL.
+Nothing runs on push.
 
 ```bash
 # 1) probe relays: connectivity + real egress IP (entry -> exit mapping)
@@ -46,7 +48,7 @@ Two workflows share one persisted inventory on the `state` branch:
 | workflow | role |
 |---|---|
 | `discover-edgetunnel.yml` | daily: GitHub code/repo search + public subscription aggregators → parallel Xray verify (4 shards) → merge |
-| `cn-e2e.yml` | full CN-pool probe; its subscription job builds/validates the inventory and reuses it |
+| `cn-e2e.yml` | full CN-pool probe (100% attempted coverage gate; partial sidecars are never published); its subscription job builds/validates the inventory and reuses it |
 
 State files:
 

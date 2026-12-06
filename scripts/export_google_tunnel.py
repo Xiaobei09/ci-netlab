@@ -70,6 +70,15 @@ def read_rows(paths: list[str], mode: str = "entry") -> list[dict]:
     return rows
 
 
+def coverage_ok(doc: dict, min_coverage: float = 1.0) -> bool:
+    """Whether a sidecar's attempted/pool ratio clears the publish floor."""
+    try:
+        coverage = float(doc.get("coverage", 0.0))
+    except (TypeError, ValueError):
+        return False
+    return coverage >= float(min_coverage)
+
+
 def pool_size(path: str | None) -> int:
     if not path:
         return 0
@@ -167,7 +176,21 @@ def main() -> int:
     ap.add_argument("--pool-size", type=int, default=0)
     ap.add_argument("--run-id", default="")
     ap.add_argument("--mode", default="entry")
+    ap.add_argument("--min-coverage", type=float, default=1.0,
+                    help="refuse to write a sidecar below attempted/pool "
+                         "(default 1.0 = every CN-reachable key probed)")
     args = ap.parse_args()
+
+    if (not isinstance(args.min_coverage, (int, float))
+            or isinstance(args.min_coverage, bool)
+            or not 0.0 <= float(args.min_coverage) <= 1.0):
+        print(f"--min-coverage must be 0..1: {args.min_coverage!r}",
+              file=sys.stderr)
+        return 2
+    if args.min_coverage > 0 and not (args.pool or args.pool_size):
+        print("--pool or --pool-size is required for the coverage gate",
+              file=sys.stderr)
+        return 2
 
     rows = read_rows(args.results, args.mode)
     if not rows:
@@ -175,6 +198,14 @@ def main() -> int:
         return 2
     pool = args.pool_size or pool_size(args.pool)
     doc = build_doc(rows, run_id=args.run_id, pool=pool, mode=args.mode)
+    if not coverage_ok(doc, args.min_coverage):
+        print(
+            f"coverage {doc['coverage']:.4%} < {args.min_coverage:.0%} "
+            f"(attempted={doc['attempted']} pool={doc['pool']}); "
+            f"refusing to write {args.out}",
+            file=sys.stderr,
+        )
+        return 3
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(doc, indent=1, ensure_ascii=False), encoding="utf-8")

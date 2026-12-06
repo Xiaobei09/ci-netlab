@@ -12,6 +12,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -55,6 +56,41 @@ class TestClassify(unittest.TestCase):
         self.assertEqual(E.classify(_row(google_code="000")), "dead")
         self.assertEqual(E.classify(_row(google_code="ERR")), "dead")
         self.assertEqual(E.classify(_row(google_code=None)), "dead")
+
+
+class TestCoverageGate(unittest.TestCase):
+    def test_coverage_ok_requires_full_pool_by_default(self):
+        self.assertTrue(E.coverage_ok({"coverage": 1.0}))
+        self.assertFalse(E.coverage_ok({"coverage": 0.999}))
+        self.assertFalse(E.coverage_ok({"coverage": None}))
+        self.assertTrue(E.coverage_ok({"coverage": 0.5}, 0.5))
+
+    def test_main_refuses_partial_and_does_not_write(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            results = d / "rows.jsonl"
+            results.write_text(
+                "\n".join(json.dumps(_row(key=f"10.0.0.{i}:443"))
+                          for i in range(2)) + "\n",
+                encoding="utf-8",
+            )
+            pool = d / "pool.txt"
+            pool.write_text("".join(f"10.0.0.{i}:443\n" for i in range(4)),
+                            encoding="utf-8")
+            out = d / "tunnel.json"
+            argv = [
+                "export_google_tunnel.py",
+                "--results", str(results),
+                "--pool", str(pool),
+                "--out", str(out),
+            ]
+            with mock.patch.object(sys, "argv", argv):
+                self.assertEqual(E.main(), 3)
+            self.assertFalse(out.exists())
+            argv += ["--min-coverage", "0.5"]
+            with mock.patch.object(sys, "argv", argv):
+                self.assertEqual(E.main(), 0)
+            self.assertTrue(out.exists())
 
 
 class TestBuildDoc(unittest.TestCase):
