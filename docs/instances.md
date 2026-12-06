@@ -125,6 +125,7 @@ file totals, so query yield can be audited across runs without reading CI logs.
 | Aggregators `Epodonios`, `mfuu`, `aiboboxx`, `soroushmirzaei`, `Mahdi0024`, `vveg26` | removed 6 URLs | `0B`/404 response on 2026-12-06 (deleted/renamed repos) | dead, don't retry |
 | Aggregators `barry-far`, `Pawdroid`, `ripaojiedian`, `ALIILAPRO`, `ermaozi`, `ts-sf` | kept 6 URLs | all HTTP 200 on 2026-12-06; mostly IP entries, few Worker links | keep as cheap breadth check |
 | Custom-domain frontends | added | 3 active nodes use custom domains with a CF `sni`/`host` | keep |
+| Seen-candidate TTL | fixed | `last_test` is ISO-8601, but the loader called `float()` on it, so "recently tested" was always 0 and every run re-probed known-dead candidates; parsing both ISO and numeric exposes 2742 skip identities on the current state | 14-day skip now works |
 
 A single zero-result code-search run is not enough to retire a query: GitHub
 search results vary between runs.  Run `47605492581` is the cautionary

@@ -355,14 +355,40 @@ def one_per_worker(rows: list[dict]) -> list[dict]:
     return picked
 
 
-def _age_days(pushed_at: str) -> float | None:
-    if not pushed_at:
-        return None
+def parse_epoch(value) -> float:
+    """Parse an ISO-8601 string or numeric epoch; 0.0 when unusable."""
+    if isinstance(value, (int, float)):
+        return float(value)
+    if not value:
+        return 0.0
     try:
-        ts = datetime.fromisoformat(pushed_at.replace("Z", "+00:00"))
-        return (datetime.now(timezone.utc) - ts).total_seconds() / 86400
-    except ValueError:
+        return datetime.fromisoformat(
+            str(value).replace("Z", "+00:00")).timestamp()
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _age_days(pushed_at: str) -> float | None:
+    ts = parse_epoch(pushed_at)
+    if not ts:
         return None
+    return (datetime.now(timezone.utc).timestamp() - ts) / 86400
+
+
+def seen_keys(seen: dict, ttl_days: int,
+              now: float) -> set[tuple[str, str]]:
+    """Identities tested within the TTL.
+
+    ``merge_instances.py`` writes ``last_test`` as ISO-8601, while older state
+    files used a numeric epoch.  Parsing both is what makes the skip rule real;
+    a bare ``float(last_test)`` silently dropped every ISO row.
+    """
+    skip: set[tuple[str, str]] = set()
+    for entry in seen.values():
+        tested = parse_epoch(entry.get("last_test", 0))
+        if tested and now - tested <= ttl_days * 86400 and entry.get("uuid"):
+            skip |= identity_keys(entry)
+    return skip
 
 
 def candidate_score(c: dict) -> int:
@@ -488,14 +514,7 @@ def main() -> int:
     now = time.time()
     seen_raw = load_json(Path(args.seen), {})
     seen: dict[str, dict] = seen_raw.get("seen", seen_raw)
-    skip: set[tuple[str, str]] = set()
-    for entry in seen.values():
-        try:
-            tested = float(entry.get("last_test", 0))
-        except (TypeError, ValueError):
-            tested = 0
-        if now - tested <= args.seen_ttl_days * 86400 and entry.get("uuid"):
-            skip |= identity_keys(entry)
+    skip = seen_keys(seen, args.seen_ttl_days, now)
     print(f"known inventory: {len(known)}, recently tested: {len(skip)}",
           flush=True)
 

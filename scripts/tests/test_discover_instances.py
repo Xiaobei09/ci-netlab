@@ -329,6 +329,27 @@ class TestSearchParsing(unittest.TestCase):
         self.assertEqual(m.call_count, 2)
 
 
+class TestSeenKeys(unittest.TestCase):
+    def _entry(self, last_test):
+        return {"server": "a.workers.dev", "host": "a.workers.dev",
+                "sni": "a.workers.dev", "uuid": UUID, "last_test": last_test}
+
+    def test_iso_last_test_is_honoured(self):
+        now = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc).timestamp()
+        skip = D.seen_keys({"k": self._entry("2026-12-05T12:00:00Z")}, 14, now)
+        self.assertIn(("a.workers.dev", UUID), skip)
+
+    def test_stale_iso_last_test_is_ignored(self):
+        now = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc).timestamp()
+        skip = D.seen_keys({"k": self._entry("2026-11-01T00:00:00Z")}, 14, now)
+        self.assertEqual(skip, set())
+
+    def test_numeric_epoch_is_still_supported(self):
+        now = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc).timestamp()
+        skip = D.seen_keys({"k": self._entry(now - 3600)}, 14, now)
+        self.assertIn(("a.workers.dev", UUID), skip)
+
+
 class TestPushDates(unittest.TestCase):
     def test_fills_missing_dates_from_repo_api(self):
         files = [("a/b", "x.txt", ""), ("a/b", "y.txt", ""),
