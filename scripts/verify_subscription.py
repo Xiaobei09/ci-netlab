@@ -110,6 +110,9 @@ def main() -> int:
     ap.add_argument("--out", default="dist/validated-instances.json")
     ap.add_argument("--report", default="dist/subscription-report.md")
     ap.add_argument("--threads", type=int, default=6)
+    ap.add_argument("--inventory", default="",
+                    help="full instances.json to update with per-node status")
+    ap.add_argument("--inventory-out", default="dist/instances.json")
     args = ap.parse_args()
 
     text = decode_sub(Path(args.sub).read_text(encoding="utf-8", errors="replace"))
@@ -137,6 +140,30 @@ def main() -> int:
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    if args.inventory:
+        inv_doc = json.loads(Path(args.inventory).read_text(encoding="utf-8"))
+        inv = {(c["server"], int(c["port"]), c["uuid"]): c
+               for c in inv_doc.get("instances", []) if c.get("uuid")}
+        for r in results:
+            k = (r["server"], int(r["port"]), r["uuid"])
+            c = inv.get(k, {})
+            for f in ("name", "server", "port", "uuid", "path", "sni", "host", "src"):
+                if r.get(f) is not None and not (f == "name" and c.get("name")):
+                    c[f] = r.get(f)
+            c["status"] = "active" if r.get("ok") else "dead"
+            c["last_test"] = ts
+            if r.get("ok"):
+                c["last_ok"] = ts
+            c["verified_via"] = "subscription"
+            inv[k] = c
+        inv_doc["instances"] = list(inv.values())
+        inv_doc["updated_at"] = ts
+        Path(args.inventory_out).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.inventory_out).write_text(
+            json.dumps(inv_doc, indent=2, ensure_ascii=False), encoding="utf-8")
+        active = sum(1 for c in inv.values() if c.get("status") == "active")
+        print(f"inventory updated: active {active} / {len(inv)}")
 
     lines = [
         "# Subscription verify",

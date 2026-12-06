@@ -167,6 +167,15 @@ jobs:
           python3 -c "import zipfile; zipfile.ZipFile('/tmp/xray.zip').extractall('/tmp/xray')"
           chmod +x /tmp/xray/xray
 
+      - name: Restore state inventory
+        run: |
+          if git fetch --depth=1 origin state 2>/dev/null \
+             && git show FETCH_HEAD:data/instances.json > data/instances.json; then
+            python3 -c 'import json; d=json.load(open("data/instances.json")); print("state inventory:", len(d.get("instances", [])))'
+          else
+            echo "using committed inventory"
+          fi
+
       - name: Build subscription
         run: >-
           python3 scripts/build_subscription.py
@@ -191,6 +200,8 @@ jobs:
           --sub inbox/sub-base64.txt
           --xray /tmp/xray/xray
           --out dist/validated-instances.json
+          --inventory data/instances.json
+          --inventory-out dist/instances.json
           --report dist/subscription-report.md
           --threads 6
 
@@ -202,18 +213,24 @@ jobs:
           set -euo pipefail
           [ -f dist/validated-instances.json ] || exit 0
           tmp="$(mktemp -d)"
-          mkdir -p "$tmp/data"
-          cp dist/validated-instances.json "$tmp/data/validated-instances.json"
           cd "$tmp"
           git init -q
           git symbolic-ref HEAD refs/heads/state
-          git add data/validated-instances.json
+          git remote add origin \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          if git fetch -q --depth=1 origin state; then
+            git reset -q --hard FETCH_HEAD
+          fi
+          mkdir -p data
+          cp "$GITHUB_WORKSPACE/dist/validated-instances.json" data/validated-instances.json
+          if [ -f "$GITHUB_WORKSPACE/dist/instances.json" ]; then
+            cp "$GITHUB_WORKSPACE/dist/instances.json" data/instances.json
+          fi
+          git add data
           git -c user.name='github-actions' \
               -c user.email='actions@users.noreply.github.com' \
               commit -q -m "state: validated edgetunnel instances $(date -u +%FT%TZ)"
-          git push -q -f \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            state
+          git push -q origin HEAD:state
 
       - name: Upload validated subscription result
         uses: actions/upload-artifact@v4
@@ -221,6 +238,7 @@ jobs:
           name: cn-subscription-validated
           path: |
             dist/validated-instances.json
+            dist/instances.json
             dist/subscription-report.md
           retention-days: 90
 
