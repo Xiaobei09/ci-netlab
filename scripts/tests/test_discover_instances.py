@@ -328,6 +328,23 @@ class TestSearchParsing(unittest.TestCase):
         self.assertEqual(rows, [])
         self.assertEqual(m.call_count, 3)
 
+    def test_expired_deadline_skips_retries(self):
+        with patch.object(D, "gh", return_value="") as m, \
+             patch.object(D.time, "monotonic", return_value=2000), \
+             patch.object(D.time, "sleep"):
+            rows = D.code_search("q", 1, deadline=1000)
+        self.assertEqual(rows, [])
+        self.assertEqual(m.call_count, 1)
+
+    def test_deadline_stops_before_the_second_page(self):
+        out = "\n".join(f"o/r\tp{i}.txt\t" for i in range(100))
+        with patch.object(D, "gh", return_value=out) as m, \
+             patch.object(D.time, "monotonic", return_value=2000), \
+             patch.object(D.time, "sleep"):
+            rows = D.code_search("q", 5, deadline=1000)
+        self.assertEqual(len(rows), 100)
+        self.assertEqual(m.call_count, 1)
+
 
 class TestSeenKeys(unittest.TestCase):
     def _entry(self, last_test):

@@ -123,15 +123,23 @@ def gh(args: list[str], retries: int = 3) -> str:
     return ""
 
 
-def code_search(query: str, pages: int) -> list[tuple[str, str, str]]:
+def code_search(query: str, pages: int,
+                deadline: float | None = None
+                ) -> list[tuple[str, str, str]]:
     """Return ``(repo, path, pushed_at)`` for each code-search hit.
 
     GitHub sometimes answers with an empty page (secondary limit or search
-    timeout).  One retry tells that apart from a genuinely empty result, so a
-    single flaky run cannot retire a query.
+    timeout).  Two retries (15s/30s) tell that apart from a genuinely empty
+    result, so a single flaky run cannot retire a query.  ``deadline`` is a
+    ``time.monotonic()`` value; once passed, paging and retries stop so the job
+    still uploads a partial candidate list instead of timing out.
     """
     items: list[tuple[str, str, str]] = []
     for page in range(1, pages + 1):
+        if page > 1 and deadline is not None and time.monotonic() > deadline:
+            print(f"code {query!r}: budget exhausted at page {page}",
+                  flush=True)
+            break
         got: list[tuple[str, str, str]] = []
         for attempt in range(3):
             out = gh(["api", "-X", "GET", "search/code", "-f", f"q={query}",
@@ -147,6 +155,8 @@ def code_search(query: str, pages: int) -> list[tuple[str, str, str]]:
             if got:
                 break
             if attempt < 2:
+                if deadline is not None and time.monotonic() > deadline:
+                    break
                 wait = 15 * (attempt + 1)
                 print(f"code {query!r} page {page}: empty, retry in {wait}s",
                       flush=True)
@@ -501,6 +511,7 @@ def main() -> int:
     ap.add_argument("--max-repo-metadata", type=int, default=300)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--seen-ttl-days", type=int, default=14)
+    ap.add_argument("--code-budget", type=int, default=1500)
     ap.add_argument("--custom-frontends", action=argparse.BooleanOptionalAction,
                     default=True,
                     help="accept custom domains whose sni/host is a CF name")
@@ -538,8 +549,13 @@ def main() -> int:
 
     code_batches: list[list[tuple]] = []
     code_query_files: dict[str, int] = {}
+    search_deadline = time.monotonic() + max(0, args.code_budget)
     for q in CODE_QUERIES:
-        got = code_search(q, max(1, args.pages))
+        if time.monotonic() > search_deadline:
+            print("code-search budget exhausted; skipping remaining queries",
+                  flush=True)
+            break
+        got = code_search(q, max(1, args.pages), deadline=search_deadline)
         print(f"code {q!r}: {len(got)} files", flush=True)
         code_query_files[q] = len(got)
         code_batches.append(got)
