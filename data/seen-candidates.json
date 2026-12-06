@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-06T15:02:16Z",
+ "updated_at": "2026-12-06T15:56:33Z",
  "seen": {
   "6izx53eiuuzs.sandy-canyon-9143.workers.dev|443|50414e45-4c5f-5a45-5553-17877f908191": {
    "server": "6izx53eiuuzs.sandy-canyon-9143.workers.dev",
@@ -36928,6 +36928,1167 @@
    "result": "dead",
    "host": "join-telegraam-channel-disvpn.pages.dev",
    "sni": "join-telegraam-channel-disvpn.pages.dev"
+  },
+  "172.65.90.53|8880|667a035b-6656-4a4f-a74c-8cd6a679f8d4": {
+   "server": "172.65.90.53",
+   "port": 8880,
+   "uuid": "667a035b-6656-4a4f-a74c-8cd6a679f8d4",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "winter-mode-7f4e.89-136.workers.dev",
+   "sni": "172.65.90.53"
+  },
+  "104.17.26.45|8880|2e9012a2-7f8c-4233-b78b-5228a9a4951b": {
+   "server": "104.17.26.45",
+   "port": 8880,
+   "uuid": "2e9012a2-7f8c-4233-b78b-5228a9a4951b",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "icy-breeze-126c.211-eb3.workers.dev",
+   "sni": "104.17.26.45"
+  },
+  "194.76.18.222|443|5be777c2-38f7-44cd-b653-c93b19967887": {
+   "server": "194.76.18.222",
+   "port": 443,
+   "uuid": "5be777c2-38f7-44cd-b653-c93b19967887",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "3b6pv6faq5rpr3d5qcc33m8vnuhwzhdk.ohqliyx.workers.dev",
+   "sni": "3b6pv6faq5rpr3d5qcc33m8vnuhwzhdk.ohqliyx.workers.dev"
+  },
+  "www.baipiao.eu.org|8880|6d613d5f-1d65-48ca-b2e8-d83a2c3a17d9": {
+   "server": "www.baipiao.eu.org",
+   "port": 8880,
+   "uuid": "6d613d5f-1d65-48ca-b2e8-d83a2c3a17d9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "tight-star-08eb.331-729.workers.dev",
+   "sni": "www.baipiao.eu.org"
+  },
+  "www.visa.com.sg|8880|35b94b2c-1b46-4209-a04b-32ecf159b632": {
+   "server": "www.visa.com.sg",
+   "port": 8880,
+   "uuid": "35b94b2c-1b46-4209-a04b-32ecf159b632",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "fragrant-tooth-2180.97-cbb.workers.dev",
+   "sni": "www.visa.com.sg"
+  },
+  "104.238.68.50|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "104.238.68.50",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime47.workers.dev",
+   "sni": "104.238.68.50"
+  },
+  "107.174.42.185|443|6d1dfcdf-f221-4765-b104-30216a977914": {
+   "server": "107.174.42.185",
+   "port": 443,
+   "uuid": "6d1dfcdf-f221-4765-b104-30216a977914",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "subsources.pages.dev",
+   "sni": "subsources.pages.dev"
+  },
+  "104.20.37.53|80|50414e45-4c5f-5a45-5553-b52a90ada6ab": {
+   "server": "104.20.37.53",
+   "port": 80,
+   "uuid": "50414e45-4c5f-5a45-5553-b52a90ada6ab",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "trex-panel-ew6n46.zeus-e0oqfp.workers.dev",
+   "sni": "trex-panel-ew6n46.zeus-e0oqfp.workers.dev"
+  },
+  "108.165.233.223|443|2388e166-3890-33ae-f77e-efac00000001": {
+   "server": "108.165.233.223",
+   "port": 443,
+   "uuid": "2388e166-3890-33ae-f77e-efac00000001",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "netlivpn4813.ddhshhshs.workers.dev",
+   "sni": "netlivpn4813.ddhshhshs.workers.dev"
+  },
+  "144.31.135.38|9444|9a48995b-dd98-40a4-98cb-5fbb270f3d63": {
+   "server": "144.31.135.38",
+   "port": 9444,
+   "uuid": "9a48995b-dd98-40a4-98cb-5fbb270f3d63",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev",
+   "sni": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev"
+  },
+  "172.67.190.141|8880|25322a43-4ef3-45cc-9e96-db44bcccd7be": {
+   "server": "172.67.190.141",
+   "port": 8880,
+   "uuid": "25322a43-4ef3-45cc-9e96-db44bcccd7be",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "purple-disk-f68d.14-360.workers.dev",
+   "sni": "172.67.190.141"
+  },
+  "45.85.119.30|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "45.85.119.30",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime56.workers.dev",
+   "sni": "45.85.119.30"
+  },
+  "83.147.216.66|50000|03c9c227-13df-4b23-b20d-710357bc2dd3": {
+   "server": "83.147.216.66",
+   "port": 50000,
+   "uuid": "03c9c227-13df-4b23-b20d-710357bc2dd3",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "c6dbx99g6stb418qeo.t3jmlj0r152zji4htdkm9.workers.dev",
+   "sni": "c6dbx99g6stb418qeo.t3jmlj0r152zji4htdkm9.workers.dev"
+  },
+  "www.speedtest.net|80|63f1ef69-92fd-427a-b3e4-98ffddf81ac6": {
+   "server": "www.speedtest.net",
+   "port": 80,
+   "uuid": "63f1ef69-92fd-427a-b3e4-98ffddf81ac6",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "young-rice-749e.heliy78750.workers.dev",
+   "sni": "www.speedtest.net"
+  },
+  "www.speedtest.net|443|676a3781-3c23-4cd6-9a53-d8b500000000": {
+   "server": "www.speedtest.net",
+   "port": 443,
+   "uuid": "676a3781-3c23-4cd6-9a53-d8b500000000",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "netlivpn2140.nznsbzb.workers.dev",
+   "sni": "netlivpn2140.nznsbzb.workers.dev"
+  },
+  "188.114.97.3|443|2e9a0784-86fc-4e1b-861f-5dd6430cfdce": {
+   "server": "188.114.97.3",
+   "port": 443,
+   "uuid": "2e9a0784-86fc-4e1b-861f-5dd6430cfdce",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "turkey-hp.pages.dev",
+   "sni": "turkey-hp.pages.dev"
+  },
+  "104.21.64.1|8443|35d6531f-93ad-4dfe-b5ba-b8c3ef8698d4": {
+   "server": "104.21.64.1",
+   "port": 8443,
+   "uuid": "35d6531f-93ad-4dfe-b5ba-b8c3ef8698d4",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "2-7uo.pages.dev",
+   "sni": "2-7uo.pages.dev"
+  },
+  "104.21.24.40|443|9f5b4bbf-a758-4801-875c-0d6903bb9efd": {
+   "server": "104.21.24.40",
+   "port": 443,
+   "uuid": "9f5b4bbf-a758-4801-875c-0d6903bb9efd",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "esetsecuritylicense.modezdlg.workers.dev",
+   "sni": "esetsecuritylicense.modezdlg.workers.dev"
+  },
+  "104.21.80.170|443|98b3cbba-e6ac-405a-9481-976a0516eab9": {
+   "server": "104.21.80.170",
+   "port": 443,
+   "uuid": "98b3cbba-e6ac-405a-9481-976a0516eab9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "esetsecuritylicense.gxnoiy.workers.dev",
+   "sni": "esetsecuritylicense.gxnoiy.workers.dev"
+  },
+  "172.66.44.135|443|0789a06d-a61a-470d-b182-33926b1aa21f": {
+   "server": "172.66.44.135",
+   "port": 443,
+   "uuid": "0789a06d-a61a-470d-b182-33926b1aa21f",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "shah-5r1.pages.dev",
+   "sni": "shah-5r1.pages.dev"
+  },
+  "188.114.96.3|443|90b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "188.114.96.3",
+   "port": 443,
+   "uuid": "90b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "bitter-darkness-3199.wakoci1200.workers.dev",
+   "sni": "bitter-darkness-3199.wakoci1200.workers.dev"
+  },
+  "45.149.12.247|443|d12e7198-95d4-41f1-b4d2-a94a1ee28546": {
+   "server": "45.149.12.247",
+   "port": 443,
+   "uuid": "d12e7198-95d4-41f1-b4d2-a94a1ee28546",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "kanal-ma-falcunargo.2bddce6dfd.workers.dev",
+   "sni": "kanal-ma-falcunargo.2bddce6dfd.workers.dev"
+  },
+  "156.225.72.30|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "156.225.72.30",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime52.workers.dev",
+   "sni": "156.225.72.30"
+  },
+  "198.62.62.4|443|bd7d2c5c-86bc-4d5c-8c6b-a5c58981e68c": {
+   "server": "198.62.62.4",
+   "port": 443,
+   "uuid": "bd7d2c5c-86bc-4d5c-8c6b-a5c58981e68c",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "page-us-qg0.pages.dev",
+   "sni": "page-us-qg0.pages.dev"
+  },
+  "98.85.206.169|443|ce069292-c8bf-40dd-a6b1-87818a1e64e9": {
+   "server": "98.85.206.169",
+   "port": 443,
+   "uuid": "ce069292-c8bf-40dd-a6b1-87818a1e64e9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "1-brc.pages.dev",
+   "sni": "98.85.206.169"
+  },
+  "104.21.13.159|2086|d69b66cb-5fe2-40b9-842b-1951982f80ae": {
+   "server": "104.21.13.159",
+   "port": 2086,
+   "uuid": "d69b66cb-5fe2-40b9-842b-1951982f80ae",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "zebelkhan30.quysc64868.workers.dev",
+   "sni": "zebelkhan30.quysc64868.workers.dev"
+  },
+  "cold-paper-e3b1.morisoli719.workers.dev|443|7200c358-3605-4be5-adf0-9f694f4f58b7": {
+   "server": "cold-paper-e3b1.morisoli719.workers.dev",
+   "port": 443,
+   "uuid": "7200c358-3605-4be5-adf0-9f694f4f58b7",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "cold-paper-e3b1.morisoli719.workers.dev",
+   "sni": "cold-paper-e3b1.morisoli719.workers.dev"
+  },
+  "45.85.118.50|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "45.85.118.50",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime55.workers.dev",
+   "sni": "45.85.118.50"
+  },
+  "104.21.112.1|443|1fb465ac-60fb-4b77-b4a6-cc590ee6124e": {
+   "server": "104.21.112.1",
+   "port": 443,
+   "uuid": "1fb465ac-60fb-4b77-b4a6-cc590ee6124e",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "freedom3.pacica4041.workers.dev",
+   "sni": "freedom3.pacica4041.workers.dev"
+  },
+  "172.64.80.1|8443|62f6b891-7988-4392-88c7-14134bb3ffa9": {
+   "server": "172.64.80.1",
+   "port": 8443,
+   "uuid": "62f6b891-7988-4392-88c7-14134bb3ffa9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "yasin-godrat13.yasinsamieiuu.workers.dev",
+   "sni": "yasin-godrat13.yasinsamieiuu.workers.dev"
+  },
+  "download.yunzhongzhuan.com|8880|23187ddc-16a5-432d-bf4e-dd42a7ae39f7": {
+   "server": "download.yunzhongzhuan.com",
+   "port": 8880,
+   "uuid": "23187ddc-16a5-432d-bf4e-dd42a7ae39f7",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "steep-thunder-97fa.108-d10.workers.dev",
+   "sni": "download.yunzhongzhuan.com"
+  },
+  "www.gov.ua|8880|25844c02-a1fe-43ec-a6b9-44e3bf375b83": {
+   "server": "www.gov.ua",
+   "port": 8880,
+   "uuid": "25844c02-a1fe-43ec-a6b9-44e3bf375b83",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "dark-breeze-a59a.494.workers.dev",
+   "sni": "www.gov.ua"
+  },
+  "104.17.147.22|443|31b16dab-7c07-48c6-a2c0-227200000000": {
+   "server": "104.17.147.22",
+   "port": 443,
+   "uuid": "31b16dab-7c07-48c6-a2c0-227200000000",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "netlivpn0919.vsh72727.workers.dev",
+   "sni": "netlivpn0919.vsh72727.workers.dev"
+  },
+  "175.41.179.37|51262|6c6ea474-0cf5-4a3d-bc81-aa2eeb6516d6": {
+   "server": "175.41.179.37",
+   "port": 51262,
+   "uuid": "6c6ea474-0cf5-4a3d-bc81-aa2eeb6516d6",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev",
+   "sni": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev"
+  },
+  "free77-sg1.node2.top|443|30235bbe-f791-4e53-89f9-5d9363af9b0a": {
+   "server": "free77-sg1.node2.top",
+   "port": 443,
+   "uuid": "30235bbe-f791-4e53-89f9-5d9363af9b0a",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "sie704.pages.dev",
+   "sni": "sie704.pages.dev"
+  },
+  "104.16.149.152|443|0cb1d9e6-ddbb-43bc-84f8-2e2ce8d33f3b": {
+   "server": "104.16.149.152",
+   "port": 443,
+   "uuid": "0cb1d9e6-ddbb-43bc-84f8-2e2ce8d33f3b",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "cf-8ul.pages.dev",
+   "sni": "cf-8ul.pages.dev"
+  },
+  "188.114.97.6|443|41750e18-7143-49a3-bdac-4edcb3c8b8f3": {
+   "server": "188.114.97.6",
+   "port": 443,
+   "uuid": "41750e18-7143-49a3-bdac-4edcb3c8b8f3",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "h3hadzojqmjxwseayj0dwe4o0.ade-1018.workers.dev",
+   "sni": "h3hadzojqmjxwseayj0dwe4o0.ade-1018.workers.dev"
+  },
+  "anydesk.com|8880|2f142ede-d555-4ceb-b005-7df31b484be3": {
+   "server": "anydesk.com",
+   "port": 8880,
+   "uuid": "2f142ede-d555-4ceb-b005-7df31b484be3",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "bitter-pine-001c.450-e0e.workers.dev",
+   "sni": "anydesk.com"
+  },
+  "log.bpminecraft.com|8880|38135fde-7044-4407-8faf-e1ab08e47402": {
+   "server": "log.bpminecraft.com",
+   "port": 8880,
+   "uuid": "38135fde-7044-4407-8faf-e1ab08e47402",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "white-bush-712e.498-f8f.workers.dev",
+   "sni": "log.bpminecraft.com"
+  },
+  "www.zsu.gov.ua|8880|5c7a171d-de8a-446d-accc-4d3cf7d473f4": {
+   "server": "www.zsu.gov.ua",
+   "port": 8880,
+   "uuid": "5c7a171d-de8a-446d-accc-4d3cf7d473f4",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "purple-forest-b185.467.workers.dev",
+   "sni": "www.zsu.gov.ua"
+  },
+  "104.17.103.191|2053|36e8bd0c-9096-4b94-82fd-f6b0f9d308d9": {
+   "server": "104.17.103.191",
+   "port": 2053,
+   "uuid": "36e8bd0c-9096-4b94-82fd-f6b0f9d308d9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "nova-crystal-spark-f3ee.amireagle.workers.dev",
+   "sni": "nova-crystal-spark-f3ee.amireagle.workers.dev"
+  },
+  "104.21.45.141|443|a473b55e-4449-47dd-8b6b-2b583e659d7a": {
+   "server": "104.21.45.141",
+   "port": 443,
+   "uuid": "a473b55e-4449-47dd-8b6b-2b583e659d7a",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "zeus-panel-01z515.zeus-05l98s.workers.dev",
+   "sni": "zeus-panel-01z515.zeus-05l98s.workers.dev"
+  },
+  "104.25.244.62|80|3076f0f0-558c-cbb3-0570-ca4200000014": {
+   "server": "104.25.244.62",
+   "port": 80,
+   "uuid": "3076f0f0-558c-cbb3-0570-ca4200000014",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "abolfazl-1.danayyabwalfdl6.workers.dev",
+   "sni": "abolfazl-1.danayyabwalfdl6.workers.dev"
+  },
+  "116.204.164.5|7443|2416ff70-cb17-4cdc-834d-a89c00261e01": {
+   "server": "116.204.164.5",
+   "port": 7443,
+   "uuid": "2416ff70-cb17-4cdc-834d-a89c00261e01",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev",
+   "sni": "o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev"
+  },
+  "116.204.164.5|7443|32404bf4-fdba-4c77-b6be-e29b8ed54808": {
+   "server": "116.204.164.5",
+   "port": 7443,
+   "uuid": "32404bf4-fdba-4c77-b6be-e29b8ed54808",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev"
+  },
+  "13.212.82.58|2000|6b0ff21f-8d44-47fe-a296-431150d7ba93": {
+   "server": "13.212.82.58",
+   "port": 2000,
+   "uuid": "6b0ff21f-8d44-47fe-a296-431150d7ba93",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev",
+   "sni": "2-gys60wmzb6bqzd.qpsjn114hh3vlph9z60sesz0agjawpwroneg.workers.dev"
+  },
+  "144.124.235.197|443|c3e416ff-830a-f2af-fb3a-aceec6512302": {
+   "server": "144.124.235.197",
+   "port": 443,
+   "uuid": "c3e416ff-830a-f2af-fb3a-aceec6512302",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "twilight-field-6388.alphagroup021.workers.dev",
+   "sni": "twilight-field-6388.alphagroup021.workers.dev"
+  },
+  "154.17.9.119|16378|2979e3b4-38db-4157-be6c-fd8473d69632": {
+   "server": "154.17.9.119",
+   "port": 16378,
+   "uuid": "2979e3b4-38db-4157-be6c-fd8473d69632",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev",
+   "sni": "bapj1qapjk4.0sds0li1bwcz0i76it0gjxv1.workers.dev"
+  },
+  "154.31.112.237|26418|ab2a5cc0-11d1-4bc4-a9d4-b5654ad18dc4": {
+   "server": "154.31.112.237",
+   "port": 26418,
+   "uuid": "ab2a5cc0-11d1-4bc4-a9d4-b5654ad18dc4",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev",
+   "sni": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev"
+  },
+  "209.206.51.240|443|573c6482-37db-454a-8c31-5b45a338a580": {
+   "server": "209.206.51.240",
+   "port": 443,
+   "uuid": "573c6482-37db-454a-8c31-5b45a338a580",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "and-75r.pages.dev",
+   "sni": "and-75r.pages.dev"
+  },
+  "211.107.166.122|12111|276c7d9a-34bd-424d-83c0-404fd54b74a4": {
+   "server": "211.107.166.122",
+   "port": 12111,
+   "uuid": "276c7d9a-34bd-424d-83c0-404fd54b74a4",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev",
+   "sni": "ruu2rx-oycdrnsrzc.9uokolpk04vmg2ecqb8oys7.workers.dev"
+  },
+  "220.71.172.2|16034|bfa5cd1f-1465-4850-b7c9-08e1a63dac2c": {
+   "server": "220.71.172.2",
+   "port": 16034,
+   "uuid": "bfa5cd1f-1465-4850-b7c9-08e1a63dac2c",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev",
+   "sni": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev"
+  },
+  "45.12.30.196|443|50414e45-4c5f-5a45-5553-ccc0e8cd3a83": {
+   "server": "45.12.30.196",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-ccc0e8cd3a83",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "fgzb39ezu86s.ycz7syeeu3is.workers.dev",
+   "sni": "fgzb39ezu86s.ycz7syeeu3is.workers.dev"
+  },
+  "45.12.31.120|2096|59273321-5dd9-b462-688d-3050f9ef3261": {
+   "server": "45.12.31.120",
+   "port": 2096,
+   "uuid": "59273321-5dd9-b462-688d-3050f9ef3261",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "ez-f9d60b.ezaccess118dacd.workers.dev",
+   "sni": "ez-f9d60b.ezaccess118dacd.workers.dev"
+  },
+  "86.38.214.253|443|50414e45-4c5f-5a45-5553-092a32c4d246": {
+   "server": "86.38.214.253",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-092a32c4d246",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "5gz01aehupas.6qzsufeduzts.workers.dev",
+   "sni": "5gz01aehupas.6qzsufeduzts.workers.dev"
+  },
+  "104.129.164.30|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "104.129.164.30",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime40.workers.dev",
+   "sni": "104.129.164.30"
+  },
+  "185.148.105.50|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "185.148.105.50",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime52.workers.dev",
+   "sni": "185.148.105.50"
+  },
+  "205.233.181.40|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "205.233.181.40",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime20.workers.dev",
+   "sni": "205.233.181.40"
+  },
+  "172.66.47.54|443|f35ee8d8-6ef1-49d5-a138-12b3d514e873": {
+   "server": "172.66.47.54",
+   "port": 443,
+   "uuid": "f35ee8d8-6ef1-49d5-a138-12b3d514e873",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "pardazeshvpn-tg6.pages.dev",
+   "sni": "pardazeshvpn-tg6.pages.dev"
+  },
+  "172.67.183.230|443|c688395a-b36b-4071-974b-bc91ac2ad2c4": {
+   "server": "172.67.183.230",
+   "port": 443,
+   "uuid": "c688395a-b36b-4071-974b-bc91ac2ad2c4",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "edtunnel-b6t.pages.dev",
+   "sni": "edtunnel-b6t.pages.dev"
+  },
+  "104.31.16.65|2053|0a0b9604-f2a9-4d73-a698-8e2641d692ae": {
+   "server": "104.31.16.65",
+   "port": 2053,
+   "uuid": "0a0b9604-f2a9-4d73-a698-8e2641d692ae",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "uciran-uciran-uciran-uciran-uciran-uciran-uciran-uciran.dewiw37019.workers.dev",
+   "sni": "uciran-uciran-uciran-uciran-uciran-uciran-uciran-uciran.dewiw37019.workers.dev"
+  },
+  "31.43.179.87|2083|9af577f2-0a7a-4448-ae0b-6985c53ea634": {
+   "server": "31.43.179.87",
+   "port": 2083,
+   "uuid": "9af577f2-0a7a-4448-ae0b-6985c53ea634",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "31.43.179.87",
+   "sni": "t-netplus1.pages.dev"
+  },
+  "104.21.55.229|8880|31f345f3-b8eb-4ca6-8b14-bb555ae2c1f9": {
+   "server": "104.21.55.229",
+   "port": 8880,
+   "uuid": "31f345f3-b8eb-4ca6-8b14-bb555ae2c1f9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "tiny-feather-4c41.227.workers.dev",
+   "sni": "104.21.55.229"
+  },
+  "log.bpminecraft.com|8880|5bbf0601-8431-45f6-a4e9-a1e8b44c0055": {
+   "server": "log.bpminecraft.com",
+   "port": 8880,
+   "uuid": "5bbf0601-8431-45f6-a4e9-a1e8b44c0055",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "misty-mouse-141d.177-f18.workers.dev",
+   "sni": "log.bpminecraft.com"
+  },
+  "104.20.5.93|443|fa8bf33c-5684-499d-a793-83cadaa213c5": {
+   "server": "104.20.5.93",
+   "port": 443,
+   "uuid": "fa8bf33c-5684-499d-a793-83cadaa213c5",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "dkt9xnol9qmo.k67412042.workers.dev",
+   "sni": "dkt9xnol9qmo.k67412042.workers.dev"
+  },
+  "203.137.165.164|57554|0985e268-5c1c-4141-9d96-139f8046c47c": {
+   "server": "203.137.165.164",
+   "port": 57554,
+   "uuid": "0985e268-5c1c-4141-9d96-139f8046c47c",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev",
+   "sni": "kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev"
+  },
+  "104.17.21.32|8880|300f44af-adb8-42b7-b869-bef70b205d7e": {
+   "server": "104.17.21.32",
+   "port": 8880,
+   "uuid": "300f44af-adb8-42b7-b869-bef70b205d7e",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "icy-rice-3c1c.340-680.workers.dev",
+   "sni": "104.17.21.32"
+  },
+  "104.17.58.113|8880|248b7825-58e7-41cc-899f-95e573e0127b": {
+   "server": "104.17.58.113",
+   "port": 8880,
+   "uuid": "248b7825-58e7-41cc-899f-95e573e0127b",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "dry-violet-d6e0.38-431.workers.dev",
+   "sni": "104.17.58.113"
+  },
+  "104.18.131.112|80|3087ca05-1a7c-45fa-aec9-805adeaedb1b": {
+   "server": "104.18.131.112",
+   "port": 80,
+   "uuid": "3087ca05-1a7c-45fa-aec9-805adeaedb1b",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "tianshu.kevqwkt451.workers.dev",
+   "sni": "104.18.131.112"
+  },
+  "188.114.97.6|443|03790b11-e3d9-4966-859b-4e524bb04645": {
+   "server": "188.114.97.6",
+   "port": 443,
+   "uuid": "03790b11-e3d9-4966-859b-4e524bb04645",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vfuhf4iqn9b0-pyqr62d.qfem579emmb5z6ne0ejfcb.workers.dev",
+   "sni": "vfuhf4iqn9b0-pyqr62d.qfem579emmb5z6ne0ejfcb.workers.dev"
+  },
+  "log.bpminecraft.com|8880|6b89f475-913c-4381-a102-f5e06a129685": {
+   "server": "log.bpminecraft.com",
+   "port": 8880,
+   "uuid": "6b89f475-913c-4381-a102-f5e06a129685",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "proud-dawn-56f1.125-85b.workers.dev",
+   "sni": "log.bpminecraft.com"
+  },
+  "skk.moe|8880|2b5753cf-4d0a-4746-b63d-cd67a3de2ccc": {
+   "server": "skk.moe",
+   "port": 8880,
+   "uuid": "2b5753cf-4d0a-4746-b63d-cd67a3de2ccc",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "crimson-hill-8061.166-dcf.workers.dev",
+   "sni": "skk.moe"
+  },
+  "www.gov.ua|8880|34ce8760-24ed-41e7-a1f5-aa6c2660a53c": {
+   "server": "www.gov.ua",
+   "port": 8880,
+   "uuid": "34ce8760-24ed-41e7-a1f5-aa6c2660a53c",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "quiet-frost-ac61.333-07d.workers.dev",
+   "sni": "www.gov.ua"
+  },
+  "154.206.12.40|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "154.206.12.40",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime44.workers.dev",
+   "sni": "154.206.12.40"
+  },
+  "104.21.4.10|2086|9ef1d60d-9e38-49c5-9405-131e11be1f9c": {
+   "server": "104.21.4.10",
+   "port": 2086,
+   "uuid": "9ef1d60d-9e38-49c5-9405-131e11be1f9c",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "muddy-shadow-8905.qara-atayi-1.workers.dev",
+   "sni": "104.21.4.10"
+  },
+  "188.114.97.6|443|3a8aa3ad-d125-4285-8542-3a1832187f5d": {
+   "server": "188.114.97.6",
+   "port": 443,
+   "uuid": "3a8aa3ad-d125-4285-8542-3a1832187f5d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "alireza10.karamzade546alireza.workers.dev",
+   "sni": "alireza10.karamzade546alireza.workers.dev"
+  },
+  "188.245.191.19|2040|bdd897a6-57f2-4311-835f-0b6c5ac5a1a2": {
+   "server": "188.245.191.19",
+   "port": 2040,
+   "uuid": "bdd897a6-57f2-4311-835f-0b6c5ac5a1a2",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "9qohadlkywguh.hlf9x1796lkopyju2kplt9c9smz1vyuv0u8azzk.workers.dev",
+   "sni": "9qohadlkywguh.hlf9x1796lkopyju2kplt9c9smz1vyuv0u8azzk.workers.dev"
+  },
+  "211.107.166.122|12111|63d53245-f6ef-48e2-8945-635f25cac001": {
+   "server": "211.107.166.122",
+   "port": 12111,
+   "uuid": "63d53245-f6ef-48e2-8945-635f25cac001",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "9-7u3b6e.wzkija0v0du4yhk6jfyfafml3nh22kne.workers.dev",
+   "sni": "9-7u3b6e.wzkija0v0du4yhk6jfyfafml3nh22kne.workers.dev"
+  },
+  "45.12.30.145|443|50414e45-4c5f-5a45-5553-82aecb6fe510": {
+   "server": "45.12.30.145",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-82aecb6fe510",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "flow-fast-891.mahsasadegh12.workers.dev",
+   "sni": "flow-fast-891.mahsasadegh12.workers.dev"
+  },
+  "84.22.150.39|7443|5cc814de-2bbb-4409-ad8c-ee841ca7bad1": {
+   "server": "84.22.150.39",
+   "port": 7443,
+   "uuid": "5cc814de-2bbb-4409-ad8c-ee841ca7bad1",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev",
+   "sni": "sxyyvihkektlx4rjxsdj.pkc73phpweu4rbxbatm444.workers.dev"
+  },
+  "89.22.224.146|43788|49a6eeaf-7dbf-4aa5-ba21-b36cd47e724e": {
+   "server": "89.22.224.146",
+   "port": 43788,
+   "uuid": "49a6eeaf-7dbf-4aa5-ba21-b36cd47e724e",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev",
+   "sni": "kqjifhg9rw.tradsc8p9xp7wxyqmc1wy0ah.workers.dev"
+  },
+  "www.speedtest.net|443|6e62f293-14df-4bf4-8f2e-93cc00000000": {
+   "server": "www.speedtest.net",
+   "port": 443,
+   "uuid": "6e62f293-14df-4bf4-8f2e-93cc00000000",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "netlivpn2140.nznsbzb.workers.dev",
+   "sni": "netlivpn2140.nznsbzb.workers.dev"
+  },
+  "104.238.71.30|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "104.238.71.30",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime51.workers.dev",
+   "sni": "104.238.71.30"
+  },
+  "104.16.251.142|80|b0c6d7bd-a10c-44ce-b651-8a245cac2f4e": {
+   "server": "104.16.251.142",
+   "port": 80,
+   "uuid": "b0c6d7bd-a10c-44ce-b651-8a245cac2f4e",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "cool-sun-e406-ppal03.lafota3425.workers.dev",
+   "sni": "cool-sun-e406-ppal03.lafota3425.workers.dev"
+  },
+  "185.148.106.50|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "185.148.106.50",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime54.workers.dev",
+   "sni": "185.148.106.50"
+  },
+  "188.114.96.3|80|e927c61f-8a00-45a5-9d43-06ac4f1b8b0e": {
+   "server": "188.114.96.3",
+   "port": 80,
+   "uuid": "e927c61f-8a00-45a5-9d43-06ac4f1b8b0e",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vpnkenzo7.vpnkenzo0.workers.dev",
+   "sni": "vpnkenzo7.vpnkenzo0.workers.dev"
+  },
+  "199.181.197.40|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "199.181.197.40",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime19.workers.dev",
+   "sni": "199.181.197.40"
+  },
+  "50.62.198.30|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "50.62.198.30",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime39.workers.dev",
+   "sni": "50.62.198.30"
+  },
+  "66.235.200.40|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "66.235.200.40",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime47.workers.dev",
+   "sni": "66.235.200.40"
+  },
+  "172.66.47.201|443|989c4f14-a0fb-4375-ba5d-082fb7167b70": {
+   "server": "172.66.47.201",
+   "port": 443,
+   "uuid": "989c4f14-a0fb-4375-ba5d-082fb7167b70",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "azadnetbyft65433ghgfr5677jgfr557774thyyt8766wwqw346678uujj.pages.dev",
+   "sni": "azadnetbyft65433ghgfr5677jgfr557774thyyt8766wwqw346678uujj.pages.dev"
+  },
+  "188.114.96.3|443|9ae18aa0-8887-4913-a35a-9f014d58d100": {
+   "server": "188.114.96.3",
+   "port": 443,
+   "uuid": "9ae18aa0-8887-4913-a35a-9f014d58d100",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "gzwfgglclokmx5vvazjcideqec5c2vofss4nvs0rkuytvnkrdyawwc6hnimovos.958dtd.workers.dev",
+   "sni": "gzwfgglclokmx5vvazjcideqec5c2vofss4nvs0rkuytvnkrdyawwc6hnimovos.958dtd.workers.dev"
+  },
+  "23.188.72.153|443|ce069292-c8bf-40dd-a6b1-87818a1e64e9": {
+   "server": "23.188.72.153",
+   "port": 443,
+   "uuid": "ce069292-c8bf-40dd-a6b1-87818a1e64e9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "177-e06.pages.dev",
+   "sni": "177-e06.pages.dev"
+  },
+  "172.66.47.127|443|3104814d-44c2-4e50-924e-fe7290a9ed0c": {
+   "server": "172.66.47.127",
+   "port": 443,
+   "uuid": "3104814d-44c2-4e50-924e-fe7290a9ed0c",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "pardazeshvpn-tg13.pages.dev",
+   "sni": "pardazeshvpn-tg13.pages.dev"
+  },
+  "172.67.153.44|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "172.67.153.44",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "ppal03.braydon-khiyan.workers.dev",
+   "sni": "ppal03.braydon-khiyan.workers.dev"
+  },
+  "172.67.220.203|2087|7fe3fd4d-a9ee-41c1-9129-7ebf90991699": {
+   "server": "172.67.220.203",
+   "port": 2087,
+   "uuid": "7fe3fd4d-a9ee-41c1-9129-7ebf90991699",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "selinc---------selinc--------selinc.qupivf.workers.dev",
+   "sni": "selinc---------selinc--------selinc.qupivf.workers.dev"
+  },
+  "104.27.78.203|2083|3727b0ac-9f3e-4da8-895e-33f739e9d9bb": {
+   "server": "104.27.78.203",
+   "port": 2083,
+   "uuid": "3727b0ac-9f3e-4da8-895e-33f739e9d9bb",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "fhfhfhf.kathykroger.workers.dev",
+   "sni": "fhfhfhf.kathykroger.workers.dev"
+  },
+  "free723-hk1.node2.top|443|30235bbe-f791-4e53-89f9-5d9363af9b0a": {
+   "server": "free723-hk1.node2.top",
+   "port": 443,
+   "uuid": "30235bbe-f791-4e53-89f9-5d9363af9b0a",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "sie704.pages.dev",
+   "sni": "sie704.pages.dev"
+  },
+  "172.65.90.52|8880|30a2a9a6-6a03-4353-a7fb-63831d64f718": {
+   "server": "172.65.90.52",
+   "port": 8880,
+   "uuid": "30a2a9a6-6a03-4353-a7fb-63831d64f718",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "orange-lab-896e.365-80b.workers.dev",
+   "sni": "172.65.90.52"
+  },
+  "46.101.121.62|8443|36453512-902e-40d6-acc0-66c3a4f8b9b8": {
+   "server": "46.101.121.62",
+   "port": 8443,
+   "uuid": "36453512-902e-40d6-acc0-66c3a4f8b9b8",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "ykmbvlvp.qikyj7xau0v3561lzark.workers.dev",
+   "sni": "ykmbvlvp.qikyj7xau0v3561lzark.workers.dev"
+  },
+  "104.18.32.47|443|3ea61064-dae6-4ce5-8e3b-451c7feab49f": {
+   "server": "104.18.32.47",
+   "port": 443,
+   "uuid": "3ea61064-dae6-4ce5-8e3b-451c7feab49f",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "sweet-sgv2ray.xihijop617-075.workers.dev",
+   "sni": "sweet-sgv2ray.xihijop617-075.workers.dev"
+  },
+  "156.229.163.237|10238|f97f81df-edac-47b6-badb-316125e61bfb": {
+   "server": "156.229.163.237",
+   "port": 10238,
+   "uuid": "f97f81df-edac-47b6-badb-316125e61bfb",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev",
+   "sni": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev"
+  },
+  "5.75.195.83|56879|7b0f8733-03cc-472b-9c50-ed159b48ef59": {
+   "server": "5.75.195.83",
+   "port": 56879,
+   "uuid": "7b0f8733-03cc-472b-9c50-ed159b48ef59",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev",
+   "sni": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev"
+  },
+  "104.17.21.32|8880|63a1d550-f8da-456e-813c-398dd819e405": {
+   "server": "104.17.21.32",
+   "port": 8880,
+   "uuid": "63a1d550-f8da-456e-813c-398dd819e405",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "noisy-cherry-b46b.206-866.workers.dev",
+   "sni": "104.17.21.32"
+  },
+  "104.26.13.40|8880|612f78a0-65ca-45af-a3ff-7d0f8e9f8655": {
+   "server": "104.26.13.40",
+   "port": 8880,
+   "uuid": "612f78a0-65ca-45af-a3ff-7d0f8e9f8655",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "broken-star-c5ae.446.workers.dev",
+   "sni": "104.26.13.40"
+  },
+  "188.114.97.6|443|26168a04-a91c-48fc-b8d0-3ba5a4e719c4": {
+   "server": "188.114.97.6",
+   "port": 443,
+   "uuid": "26168a04-a91c-48fc-b8d0-3ba5a4e719c4",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "2yijonkovdic86iq5ebnd1moqqf.yyuz0mhr4awg8vw-wwycuu4.workers.dev",
+   "sni": "2yijonkovdic86iq5ebnd1moqqf.yyuz0mhr4awg8vw-wwycuu4.workers.dev"
+  },
+  "download.yunzhongzhuan.com|8880|3aaabf99-32c6-4032-8695-c9f0eb28be6f": {
+   "server": "download.yunzhongzhuan.com",
+   "port": 8880,
+   "uuid": "3aaabf99-32c6-4032-8695-c9f0eb28be6f",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "divine-sound-9e93.22-be2.workers.dev",
+   "sni": "download.yunzhongzhuan.com"
+  },
+  "www.glassdoor.com|8880|5fc8a5e4-d0c5-4ad2-8bfe-db589553c6c1": {
+   "server": "www.glassdoor.com",
+   "port": 8880,
+   "uuid": "5fc8a5e4-d0c5-4ad2-8bfe-db589553c6c1",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "red-disk-58df.153-2ce.workers.dev",
+   "sni": "www.glassdoor.com"
+  },
+  "www.ipget.net|8880|34cedc35-a520-4a8f-8cb6-d9afba04751b": {
+   "server": "www.ipget.net",
+   "port": 8880,
+   "uuid": "34cedc35-a520-4a8f-8cb6-d9afba04751b",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "ancient-tooth-af89.500-ba0.workers.dev",
+   "sni": "www.ipget.net"
+  },
+  "www.speedtest.net|2053|21d235f1-f7ae-470b-8881-5e831d233e46": {
+   "server": "www.speedtest.net",
+   "port": 2053,
+   "uuid": "21d235f1-f7ae-470b-8881-5e831d233e46",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "polished-bread-025e.bopob99401.workers.dev",
+   "sni": "polished-bread-025e.bopob99401.workers.dev"
+  },
+  "www.speedtest.net|443|e2f4d1fa-0a6d-48c3-a5bb-8b438e78af23": {
+   "server": "www.speedtest.net",
+   "port": 443,
+   "uuid": "e2f4d1fa-0a6d-48c3-a5bb-8b438e78af23",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "119f3a0b.chikiy123w.pages.dev",
+   "sni": "119f3a0b.chikiy123w.pages.dev"
+  },
+  "154.211.8.40|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "154.211.8.40",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime46.workers.dev",
+   "sni": "154.211.8.40"
+  },
+  "108.165.233.223|443|2388e166-3890-33ae-f77e-efac00000003": {
+   "server": "108.165.233.223",
+   "port": 443,
+   "uuid": "2388e166-3890-33ae-f77e-efac00000003",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "netlivpn4813.ddhshhshs.workers.dev",
+   "sni": "netlivpn4813.ddhshhshs.workers.dev"
+  },
+  "116.204.164.60|7443|33509502-dd58-46bf-b574-985ca9a53964": {
+   "server": "116.204.164.60",
+   "port": 7443,
+   "uuid": "33509502-dd58-46bf-b574-985ca9a53964",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev"
+  },
+  "57.129.130.34|52014|53367702-4b8d-431a-a193-34d7d057a065": {
+   "server": "57.129.130.34",
+   "port": 52014,
+   "uuid": "53367702-4b8d-431a-a193-34d7d057a065",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev",
+   "sni": "jln31qtswdkut5.60kohcognywybguuq3ouc818oofnxfvn35daott.workers.dev"
+  },
+  "78.109.17.114|443|2388e166-3890-33ae-f77e-efac00000004": {
+   "server": "78.109.17.114",
+   "port": 443,
+   "uuid": "2388e166-3890-33ae-f77e-efac00000004",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "netlivpn4813.ddhshhshs.workers.dev",
+   "sni": "netlivpn4813.ddhshhshs.workers.dev"
+  },
+  "www.speedtest.net|443|62751b4f-bae9-4381-ba11-b24f00000000": {
+   "server": "www.speedtest.net",
+   "port": 443,
+   "uuid": "62751b4f-bae9-4381-ba11-b24f00000000",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "netlivpn2140.nznsbzb.workers.dev",
+   "sni": "netlivpn2140.nznsbzb.workers.dev"
+  },
+  "www.speedtest.net|443|6b3e32aa-5a97-49fb-94fc-be0800000000": {
+   "server": "www.speedtest.net",
+   "port": 443,
+   "uuid": "6b3e32aa-5a97-49fb-94fc-be0800000000",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "netlivpn4020.bssbh262627.workers.dev",
+   "sni": "netlivpn4020.bssbh262627.workers.dev"
+  },
+  "172.67.223.49|443|914b24f0-ad36-447a-8807-d6fdff103afb": {
+   "server": "172.67.223.49",
+   "port": 443,
+   "uuid": "914b24f0-ad36-447a-8807-d6fdff103afb",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "g-r3hlvytx-ct024y-0fdnr0myhnad4i.sudoshark.workers.dev",
+   "sni": "sudoshark.workers.dev"
+  },
+  "45.40.154.40|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "45.40.154.40",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime46.workers.dev",
+   "sni": "45.40.154.40"
+  },
+  "172.66.47.165|443|e6333364-3581-4e2b-9cdc-fda0e509b706": {
+   "server": "172.66.47.165",
+   "port": 443,
+   "uuid": "e6333364-3581-4e2b-9cdc-fda0e509b706",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "pardazeshvpn-tg90.pages.dev",
+   "sni": "pardazeshvpn-tg90.pages.dev"
+  },
+  "172.67.128.238|443|d7602ecf-954c-4ac6-9477-46e080bbae1f": {
+   "server": "172.67.128.238",
+   "port": 443,
+   "uuid": "d7602ecf-954c-4ac6-9477-46e080bbae1f",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "joinmahdiserver.rmgqthp.workers.dev",
+   "sni": "joinmahdiserver.rmgqthp.workers.dev"
+  },
+  "172.67.148.99|443|cc771b27-27ad-4bf3-bc42-f42cd673edbe": {
+   "server": "172.67.148.99",
+   "port": 443,
+   "uuid": "cc771b27-27ad-4bf3-bc42-f42cd673edbe",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "telegram-chanel-ab-841-vpn.pages.dev",
+   "sni": "telegram-chanel-ab-841-vpn.pages.dev"
+  },
+  "172.67.199.171|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "172.67.199.171",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "ppal03.wiciho1424.workers.dev",
+   "sni": "ppal03.wiciho1424.workers.dev"
+  },
+  "188.114.97.0|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "188.114.97.0",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "v2ngfast-924.pages.dev",
+   "sni": "v2ngfast-924.pages.dev"
+  },
+  "104.238.68.30|8880|6202b230-417c-4d8e-b624-0f71afa9c75d": {
+   "server": "104.238.68.30",
+   "port": 8880,
+   "uuid": "6202b230-417c-4d8e-b624-0f71afa9c75d",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "vms.lifetime47.workers.dev",
+   "sni": "104.238.68.30"
+  },
+  "104.21.90.112|443|648d41d2-ae83-4ee0-961a-a6c0acbece13": {
+   "server": "104.21.90.112",
+   "port": 443,
+   "uuid": "648d41d2-ae83-4ee0-961a-a6c0acbece13",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "hashemjavid1367.hashemjavid1988.workers.dev",
+   "sni": "hashemjavid1367.hashemjavid1988.workers.dev"
+  },
+  "188.114.96.3|443|f6c283bb-156a-4ae1-94cf-0e7b195a6a79": {
+   "server": "188.114.96.3",
+   "port": 443,
+   "uuid": "f6c283bb-156a-4ae1-94cf-0e7b195a6a79",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "join-telegraam-channel-disvpn.pages.dev",
+   "sni": "join-telegraam-channel-disvpn.pages.dev"
+  },
+  "t154.gobo.life|443|d672ec4f-afba-4f61-af09-eec872f97e99": {
+   "server": "t154.gobo.life",
+   "port": 443,
+   "uuid": "d672ec4f-afba-4f61-af09-eec872f97e99",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "test51.pages.dev",
+   "sni": "test51.pages.dev"
+  },
+  "www.speedtest.net|443|9dac67dc-e6d5-4d1f-b2dd-6356e8b56b39": {
+   "server": "www.speedtest.net",
+   "port": 443,
+   "uuid": "9dac67dc-e6d5-4d1f-b2dd-6356e8b56b39",
+   "last_test": "2026-12-06T15:56:33Z",
+   "result": "dead",
+   "host": "ntsafe.pages.dev",
+   "sni": "ntsafe.pages.dev"
   }
  }
 }
