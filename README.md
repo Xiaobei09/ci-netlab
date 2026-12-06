@@ -61,6 +61,11 @@ State files:
   from shard JSONL). Import it into PCB with `scripts/import_google_tunnel.py`
   so `all.json` can join the `tunnel` layer into `send_cn`.
 
+The same three JSON files under `data/` on `main` are a **bootstrap fallback**:
+the CN e2e job uses them only when fetching the `state` branch fails. Discovery
+does not update them, so they can lag the state branch; treat `state` as the
+only source of truth.
+
 ```bash
 # discover + verify + persist (defaults: 5 search pages, 3 keys, custom domains on)
 gh workflow run discover-edgetunnel.yml -R Xiaobei09/ci-netlab --ref main -f pages=5 -f threads=6 -f keys=3
