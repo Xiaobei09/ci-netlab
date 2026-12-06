@@ -79,7 +79,8 @@ jobs:
             --seen state/data/seen-candidates.json \
             --pages "${PAGES:-5}" --repos 120 --files-per-repo 20 \
             --max-code-files 2000 --max-tree-files 1200 \
-            --max-candidates 3000 --max-per-source 600 --workers 8 $extra
+            --max-candidates 3000 --max-per-source 600 --workers 8 \
+            --code-budget 1800 $extra
 
       - name: Upload candidates
         uses: actions/upload-artifact@v4

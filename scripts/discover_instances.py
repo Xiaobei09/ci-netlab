@@ -641,9 +641,11 @@ def main() -> int:
         print(f"second pass: {len(retry)} empty queries, "
               f"{missed_count} missed pages", flush=True)
         time.sleep(30)
-        # Leave time for the repository-tree census and the file fetches even
-        # when the main search itself finished early.
-        second_deadline = min(search_deadline, time.monotonic() + 480)
+        # Run 47660009229 hit this cap after eight of ten re-runs and never
+        # reached the page-retry pass, although the overall code budget still
+        # had room.  Let the second pass use the remaining budget; the code
+        # budget itself keeps the tree census and fetches safe.
+        second_deadline = min(search_deadline, time.monotonic() + 900)
         for q in retry:
             if time.monotonic() > second_deadline:
                 print("code-search budget exhausted in second pass",
