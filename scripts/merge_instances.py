@@ -82,7 +82,9 @@ def main() -> int:
             inventory[k] = rec
             seen[f"{c['server'].lower()}|{int(c['port'])}|{c['uuid'].lower()}"] = {
                 "server": c["server"].lower(), "port": int(c["port"]),
-                "uuid": c["uuid"].lower(), "last_test": now, "result": "ok"}
+                "uuid": c["uuid"].lower(), "last_test": now, "result": "ok",
+                "host": (c.get("host") or "").lower(),
+                "sni": (c.get("sni") or "").lower()}
             added += k not in existing_keys
             refreshed += 1
         for c in doc.get("dead", []):
@@ -96,7 +98,9 @@ def main() -> int:
                 continue
             seen[f"{c['server'].lower()}|{int(c['port'])}|{c['uuid'].lower()}"] = {
                 "server": c["server"].lower(), "port": int(c["port"]),
-                "uuid": c["uuid"].lower(), "last_test": now, "result": "dead"}
+                "uuid": c["uuid"].lower(), "last_test": now, "result": "dead",
+                "host": (c.get("host") or "").lower(),
+                "sni": (c.get("sni") or "").lower()}
             failed += 1
 
     # prune seen

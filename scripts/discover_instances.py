@@ -239,16 +239,48 @@ def parse_links(text: str, source: str,
     return out
 
 
+def worker_endpoint(c: dict) -> tuple[str, str]:
+    """Return the ``(CF endpoint, uuid)`` a link really targets.
+
+    ``entry`` mode dials the pool key, not ``server``: two subscription rows
+    that only differ in front IP (or edge port) produce the identical probe.
+    The HTTP ``host`` names the Worker; SNI is the fallback when the published
+    host is a custom domain.
+    """
+    uuid = (c.get("uuid") or "").lower()
+    for field in ("host", "sni", "server"):
+        name = (c.get(field) or "").lower()
+        if name.endswith(CF_SUFFIX):
+            return name, uuid
+    return (c.get("server") or "").lower(), uuid
+
+
+def identity_keys(c: dict) -> set[tuple[str, str]]:
+    """Every name that can identify this Worker in inventory or ``seen``."""
+    uuid = (c.get("uuid") or "").lower()
+    return {((c.get(f) or "").lower(), uuid)
+            for f in ("server", "host", "sni") if c.get(f)}
+
+
 def one_per_worker(rows: list[dict]) -> list[dict]:
-    """Collapse port variants: a Worker is identified by ``(server, uuid)``."""
+    """Collapse probes that would send the identical VLESS request.
+
+    A Worker is identified by its CF endpoint (``host``/``sni``) and UUID;
+    ``path`` stays in the key because a Worker panel can expose more than one
+    valid route.  Prefer a direct ``*.workers.dev``/``*.pages.dev`` server so
+    the inventory does not store a random front IP when a clean name exists.
+    """
     groups: dict[tuple, list[dict]] = {}
     for c in rows:
-        groups.setdefault((c["server"], c["uuid"]), []).append(c)
+        key = (*worker_endpoint(c), c.get("path") or "/")
+        groups.setdefault(key, []).append(c)
     picked = []
     for group in groups.values():
         group.sort(key=lambda c: (
+            0 if (c.get("server") or "").lower().endswith(CF_SUFFIX) else 1,
             PORT_PREF.index(c["port"]) if c["port"] in PORT_PREF else 99,
             c["port"],
+            (c.get("server") or "").lower(),
         ))
         picked.append(group[0])
     return picked
@@ -292,23 +324,23 @@ def main() -> int:
                     help="accept custom domains whose sni/host is a CF name")
     args = ap.parse_args()
 
-    # Identity is (server, uuid), matching the production inventory.  A Worker
-    # published on 443 and 2053 must not consume two verification slots.
-    known: set[tuple] = set()
+    # Match every name a link can use for the same Worker: a front IP row must
+    # not re-test a Worker already stored under its direct workers.dev name.
+    known: set[tuple[str, str]] = set()
     for c in load_json(Path(args.instances), {}).get("instances", []):
         if c.get("uuid"):
-            known.add((c["server"].lower(), c["uuid"].lower()))
+            known |= identity_keys(c)
     now = time.time()
     seen_raw = load_json(Path(args.seen), {})
     seen: dict[str, dict] = seen_raw.get("seen", seen_raw)
-    skip: set[tuple] = set()
+    skip: set[tuple[str, str]] = set()
     for entry in seen.values():
         try:
             tested = float(entry.get("last_test", 0))
         except (TypeError, ValueError):
             tested = 0
         if now - tested <= args.seen_ttl_days * 86400 and entry.get("uuid"):
-            skip.add((entry["server"].lower(), entry["uuid"].lower()))
+            skip |= identity_keys(entry)
     print(f"known inventory: {len(known)}, recently tested: {len(skip)}",
           flush=True)
 
@@ -318,7 +350,7 @@ def main() -> int:
     def add(text: str, src: str) -> None:
         for c in parse_links(text, src, args.custom_frontends):
             raw_by_src[src] += 1
-            key = (c["server"], int(c["port"]), c["uuid"])
+            key = (c["server"], int(c["port"]), c["uuid"], c["path"])
             found.setdefault(key, c)
 
     code_files: list[tuple[str, str]] = []
@@ -364,7 +396,7 @@ def main() -> int:
         for res in ex.map(work, files):
             for c in res:
                 raw_by_src[c["src"]] += 1
-                key = (c["server"], int(c["port"]), c["uuid"])
+                key = (c["server"], int(c["port"]), c["uuid"], c["path"])
                 found.setdefault(key, c)
 
     for url in AGGREGATORS:
@@ -373,10 +405,15 @@ def main() -> int:
         print(f"agg {url.rsplit('/', 1)[-1]}: {len(text)}B", flush=True)
 
     rows = one_per_worker(list(found.values()))
-    fresh = [c for c in rows
-             if (c["server"].lower(), c["uuid"].lower()) not in known
-             and (c["server"].lower(), c["uuid"].lower()) not in skip]
-    fresh.sort(key=lambda c: (c["server"], c["uuid"]))
+
+    def is_known(c: dict) -> bool:
+        return bool(identity_keys(c) & known)
+
+    def is_skip(c: dict) -> bool:
+        return bool(identity_keys(c) & skip)
+
+    fresh = [c for c in rows if not is_known(c) and not is_skip(c)]
+    fresh.sort(key=lambda c: (c["server"], c["uuid"], c["path"]))
     for c in fresh:
         c["id"] = candidate_id(c)
     fresh_by_src = Counter(c["src"] for c in fresh)
@@ -384,13 +421,9 @@ def main() -> int:
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scanned": len(found),
         "unique_workers": len(rows),
-        "skipped_known": sum(
-            1 for c in rows
-            if (c["server"].lower(), c["uuid"].lower()) in known),
+        "skipped_known": sum(1 for c in rows if is_known(c)),
         "skipped_seen": sum(
-            1 for c in rows
-            if (c["server"].lower(), c["uuid"].lower()) in skip
-            and (c["server"].lower(), c["uuid"].lower()) not in known),
+            1 for c in rows if is_skip(c) and not is_known(c)),
         "candidates": fresh,
         "source_stats": {
             "raw": dict(raw_by_src.most_common()),

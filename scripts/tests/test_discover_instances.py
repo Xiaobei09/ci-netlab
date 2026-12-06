@@ -101,6 +101,49 @@ class TestPortCollapse(unittest.TestCase):
         ]
         self.assertEqual(D.one_per_worker(rows)[0]["port"], 2053)
 
+    def test_front_ip_variants_of_one_worker_collapse(self):
+        # entry mode dials the pool key, so only host/sni/uuid/path matter.
+        rows = [
+            {"server": "1.2.3.4", "port": 443, "uuid": UUID,
+             "host": "edge.workers.dev", "sni": "edge.workers.dev",
+             "path": "/sub"},
+            {"server": "5.6.7.8", "port": 2053, "uuid": UUID,
+             "host": "Edge.Workers.dev", "sni": "edge.workers.dev",
+             "path": "/sub"},
+        ]
+        picked = D.one_per_worker(rows)
+        self.assertEqual(len(picked), 1)
+
+    def test_direct_worker_name_wins_over_front_ip(self):
+        rows = [
+            {"server": "1.2.3.4", "port": 443, "uuid": UUID,
+             "host": "edge.workers.dev", "sni": "edge.workers.dev",
+             "path": "/sub"},
+            {"server": "edge.workers.dev", "port": 8443, "uuid": UUID,
+             "host": "edge.workers.dev", "sni": "edge.workers.dev",
+             "path": "/sub"},
+        ]
+        picked = D.one_per_worker(rows)
+        self.assertEqual(len(picked), 1)
+        self.assertEqual(picked[0]["server"], "edge.workers.dev")
+        self.assertEqual(picked[0]["port"], 8443)
+
+    def test_distinct_paths_are_kept_for_one_worker(self):
+        rows = [
+            {"server": "1.2.3.4", "port": 443, "uuid": UUID,
+             "host": "edge.workers.dev", "sni": "edge.workers.dev",
+             "path": "/a"},
+            {"server": "1.2.3.4", "port": 443, "uuid": UUID,
+             "host": "edge.workers.dev", "sni": "edge.workers.dev",
+             "path": "/b"},
+        ]
+        self.assertEqual(len(D.one_per_worker(rows)), 2)
+
+    def test_identity_uses_worker_name_not_front_ip(self):
+        row = {"server": "1.2.3.4", "port": 443, "uuid": UUID,
+               "host": "Edge.Workers.dev", "sni": "1.2.3.4"}
+        self.assertIn(("edge.workers.dev", UUID), D.identity_keys(row))
+
 
 class TestPathScore(unittest.TestCase):
     def test_vless_subscription_scores_above_readme(self):
