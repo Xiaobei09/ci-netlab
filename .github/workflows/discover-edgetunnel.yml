@@ -9,9 +9,9 @@ on:
   workflow_dispatch:
     inputs:
       pages:
-        description: "GitHub code-search pages per query (1-3)"
+        description: "GitHub code-search pages per query (1-5)"
         required: false
-        default: "3"
+        default: "5"
       threads:
         description: "concurrent Xray sessions per shard"
         required: false
@@ -39,7 +39,7 @@ jobs:
   discover:
     name: Discover candidates
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -77,8 +77,9 @@ jobs:
             --out dist/candidates.json \
             --instances state/data/instances.json \
             --seen state/data/seen-candidates.json \
-            --pages "${PAGES:-3}" --repos 60 --files-per-repo 15 \
-            --max-code-files 1000 --max-tree-files 700 --workers 8 $extra
+            --pages "${PAGES:-5}" --repos 120 --files-per-repo 20 \
+            --max-code-files 2000 --max-tree-files 1200 \
+            --max-candidates 3000 --max-per-source 600 --workers 8 $extra
 
       - name: Upload candidates
         uses: actions/upload-artifact@v4
@@ -91,7 +92,7 @@ jobs:
     name: Verify shard ${{ matrix.shard }}
     needs: discover
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix:

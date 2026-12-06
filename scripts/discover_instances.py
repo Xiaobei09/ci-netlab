@@ -114,13 +114,20 @@ def gh(args: list[str], retries: int = 3) -> str:
     return ""
 
 
-def code_search(query: str, pages: int) -> list[tuple[str, str]]:
-    items: list[tuple[str, str]] = []
+def code_search(query: str, pages: int) -> list[tuple[str, str, str]]:
+    """Return ``(repo, path, pushed_at)`` for each code-search hit."""
+    items: list[tuple[str, str, str]] = []
     for page in range(1, pages + 1):
         out = gh(["api", "-X", "GET", "search/code", "-f", f"q={query}",
                   "-f", "per_page=100", "-f", f"page={page}",
-                  "--jq", '.items[]|.repository.full_name+"\t"+.path'])
-        got = [tuple(x.split("\t", 1)) for x in out.splitlines() if "\t" in x]
+                  "--jq", '.items[]|.repository.full_name+"\t"+.path+"\t"'
+                          '+(.repository.pushed_at // "")'])
+        got = []
+        for x in out.splitlines():
+            parts = x.split("\t", 2)
+            if len(parts) >= 2 and "/" in parts[0]:
+                got.append((parts[0], parts[1],
+                            parts[2] if len(parts) > 2 else ""))
         items += got
         if len(got) < 100:
             break
@@ -128,11 +135,49 @@ def code_search(query: str, pages: int) -> list[tuple[str, str]]:
     return items
 
 
-def repo_search(query: str, limit: int) -> list[str]:
+def repo_search(query: str, limit: int) -> list[tuple[str, str]]:
+    """Return ``(full_name, pushed_at)`` for each repository-search hit."""
     out = gh(["api", "-X", "GET", "search/repositories", "-f", f"q={query}",
               "-f", "sort=updated", "-f", f"per_page={limit}",
-              "--jq", '.items[].full_name'])
-    return [x for x in out.splitlines() if "/" in x]
+              "--jq", '.items[]|.full_name+"\t"+(.pushed_at // "")'])
+    rows = []
+    for x in out.splitlines():
+        if "\t" in x:
+            repo, pushed = x.split("\t", 1)
+            if "/" in repo:
+                rows.append((repo, pushed))
+    return rows
+
+
+def repo_pushed_dates(repos: list[str], cap: int) -> dict[str, str]:
+    """Fetch ``pushed_at`` for repos whose search hit did not include it.
+
+    Code-search results carry no repository metadata, yet a recently pushed
+    repo is a strong liveness signal.  ``cap`` bounds the extra core API calls
+    so discovery still fits the hourly token limit.
+    """
+    wanted = [r for r in dict.fromkeys(repos) if r][:max(0, cap)]
+    if not wanted:
+        return {}
+
+    def one(repo: str) -> tuple[str, str]:
+        out = gh(["api", f"repos/{repo}", "--jq", '.pushed_at // ""'])
+        return repo, out.strip().splitlines()[0] if out.strip() else ""
+
+    dates: dict[str, str] = {}
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for repo, pushed in ex.map(one, wanted):
+            if pushed:
+                dates[repo] = pushed
+    return dates
+
+
+def fill_push_dates(files: list[tuple], cap: int) -> list[tuple]:
+    """Attach the repo push date to every fetch row that lacks one."""
+    missing = Counter(repo for repo, _path, pushed in files if not pushed)
+    dates = repo_pushed_dates(list(missing), cap)
+    return [(repo, path, pushed or dates.get(repo, ""))
+            for repo, path, pushed in files]
 
 
 def fetch(url: str) -> str:
@@ -288,9 +333,75 @@ def one_per_worker(rows: list[dict]) -> list[dict]:
     return picked
 
 
-def select_files(code_files: list[tuple[str, str]],
-                 tree_files: list[tuple[str, str]],
-                 max_code: int, max_tree: int) -> list[tuple[str, str]]:
+def _age_days(pushed_at: str) -> float | None:
+    if not pushed_at:
+        return None
+    try:
+        ts = datetime.fromisoformat(pushed_at.replace("Z", "+00:00"))
+        return (datetime.now(timezone.utc) - ts).total_seconds() / 86400
+    except ValueError:
+        return None
+
+
+def candidate_score(c: dict) -> int:
+    """Rank a fresh candidate before spending verification budget on it.
+
+    Direct Worker names, links repeated across front IPs/sources, edgetunnel
+    path hints, and recently pushed repositories are the cheap signals that
+    separate live subscriptions from stale aggregator dumps.
+    """
+    score = 0
+    if (c.get("server") or "").lower().endswith(CF_SUFFIX):
+        score += 25
+    occurrences = int(c.get("occurrences") or 1)
+    if occurrences >= 2:
+        score += 10
+    if occurrences >= 5:
+        score += 10
+    if int(c.get("source_count") or 1) >= 2:
+        score += 10
+    path = (c.get("path") or "").lower()
+    for hint in ("ed=2560", "ed=2048", "proxyip", "edgetunnel", "cfnew"):
+        if hint in path:
+            score += 4
+    age = _age_days(c.get("repo_pushed_at") or "")
+    if age is not None:
+        if age <= 30:
+            score += 15
+        elif age <= 90:
+            score += 8
+        elif age <= 365:
+            score += 3
+    return score
+
+
+def select_candidates(rows: list[dict], max_total: int,
+                      max_per_source: int) -> list[dict]:
+    """Take the highest-scoring rows without letting one source monopolize.
+
+    Rows left out are not lost: they stay unseen, so a later run ranks them
+    again after the selected ones have moved into the inventory/seen set.
+    """
+    ranked = sorted(rows, key=lambda c: (
+        -candidate_score(c), c["server"], c["uuid"], c["path"]))
+    if max_total <= 0:
+        return ranked
+    picked: list[dict] = []
+    per_source: Counter = Counter()
+    for c in ranked:
+        if len(picked) >= max_total:
+            break
+        src = c["src"]
+        if max_per_source > 0 and per_source[src] >= max_per_source:
+            continue
+        picked.append(c)
+        per_source[src] += 1
+    return picked
+
+
+def select_files(code_files: list[tuple],
+                 tree_files: list[tuple],
+                 max_code: int, max_tree: int) -> list[tuple]:
     """Reserve fetch budget for both sources.
 
     Code search can return well over a thousand paths.  Appending tree files
@@ -314,11 +425,15 @@ def main() -> int:
     ap.add_argument("--out", default="candidates.json")
     ap.add_argument("--instances", default="data/instances.json")
     ap.add_argument("--seen", default="data/seen-candidates.json")
-    ap.add_argument("--pages", type=int, default=3)
-    ap.add_argument("--repos", type=int, default=60)
-    ap.add_argument("--files-per-repo", type=int, default=15)
-    ap.add_argument("--max-code-files", type=int, default=1000)
-    ap.add_argument("--max-tree-files", type=int, default=700)
+    ap.add_argument("--pages", type=int, default=5)
+    ap.add_argument("--repos", type=int, default=120)
+    ap.add_argument("--repos-per-query", type=int, default=100)
+    ap.add_argument("--files-per-repo", type=int, default=20)
+    ap.add_argument("--max-code-files", type=int, default=2000)
+    ap.add_argument("--max-tree-files", type=int, default=1200)
+    ap.add_argument("--max-candidates", type=int, default=3000)
+    ap.add_argument("--max-per-source", type=int, default=600)
+    ap.add_argument("--max-repo-metadata", type=int, default=300)
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--seen-ttl-days", type=int, default=14)
     ap.add_argument("--custom-frontends", action=argparse.BooleanOptionalAction,
@@ -348,51 +463,67 @@ def main() -> int:
 
     raw_by_src: Counter = Counter()
     found: dict[tuple, dict] = {}
+    occurrences: Counter = Counter()
+    sources: dict[tuple, set[str]] = {}
+
+    def note(c: dict) -> None:
+        endpoint_key = (*worker_endpoint(c), c["path"])
+        occurrences[endpoint_key] += 1
+        sources.setdefault(endpoint_key, set()).add(c["src"])
 
     def add(text: str, src: str) -> None:
         for c in parse_links(text, src, args.custom_frontends):
             raw_by_src[src] += 1
             key = (c["server"], int(c["port"]), c["uuid"], c["path"])
             found.setdefault(key, c)
+            note(c)
 
-    code_files: list[tuple[str, str]] = []
+    code_files: list[tuple] = []
     for q in CODE_QUERIES:
         got = code_search(q, max(1, args.pages))
         print(f"code {q!r}: {len(got)} files", flush=True)
         code_files += got
         time.sleep(7)
 
-    repos: list[str] = []
+    repo_meta: dict[str, str] = {}
     for q in REPO_QUERIES:
-        got = repo_search(q, 50)
+        got = repo_search(q, max(1, args.repos_per_query))
         print(f"repos {q!r}: {len(got)}", flush=True)
-        repos += got
+        for repo, pushed in got:
+            repo_meta.setdefault(repo, pushed)
         time.sleep(3)
-    repos = list(dict.fromkeys(repos))[: args.repos]
+    repos = list(repo_meta.items())[: args.repos]
     print(f"repos to enumerate: {len(repos)}", flush=True)
-    tree_files: list[tuple[str, str]] = []
+
+    def tree_for(item: tuple[str, str]) -> list[tuple[str, str, str]]:
+        repo, pushed = item
+        rows = repo_tree_files(repo, args.files_per_repo)
+        if not rows:
+            rows = [(repo, p) for p in SUBSCRIPTION_PATHS]
+        return [(r, p, pushed) for r, p in rows]
+
+    tree_files: list[tuple[str, str, str]] = []
     with ThreadPoolExecutor(max_workers=6) as ex:
-        per_repo = list(ex.map(
-            lambda r: repo_tree_files(r, args.files_per_repo), repos))
-    for repo, rows in zip(repos, per_repo):
-        if rows:
+        for rows in ex.map(tree_for, repos):
             tree_files += rows
-        else:
-            tree_files += [(repo, p) for p in SUBSCRIPTION_PATHS]
     files = select_files(code_files, tree_files,
                          args.max_code_files, args.max_tree_files)
+    files = fill_push_dates(files, args.max_repo_metadata)
     print(f"files to fetch: {len(files)} "
           f"(code {len(code_files)}->{min(len(code_files), args.max_code_files)}, "
           f"tree {len(tree_files)}->{min(len(tree_files), args.max_tree_files)})",
           flush=True)
 
     def work(item):
-        repo, path = item
+        repo, path, pushed = item
         if path.lower().endswith(SKIP_EXT):
             return []
         text = fetch(f"https://raw.githubusercontent.com/{repo}/HEAD/"
                      f"{urllib.parse.quote(path)}")
-        return parse_links(text, f"github:{repo}", args.custom_frontends)
+        rows = parse_links(text, f"github:{repo}", args.custom_frontends)
+        for c in rows:
+            c["repo_pushed_at"] = pushed
+        return rows
 
     with ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
         for res in ex.map(work, files):
@@ -400,6 +531,7 @@ def main() -> int:
                 raw_by_src[c["src"]] += 1
                 key = (c["server"], int(c["port"]), c["uuid"], c["path"])
                 found.setdefault(key, c)
+                note(c)
 
     for url in AGGREGATORS:
         text = fetch(url)
@@ -407,6 +539,10 @@ def main() -> int:
         print(f"agg {url.rsplit('/', 1)[-1]}: {len(text)}B", flush=True)
 
     rows = one_per_worker(list(found.values()))
+    for c in rows:
+        endpoint_key = (*worker_endpoint(c), c["path"])
+        c["occurrences"] = occurrences[endpoint_key]
+        c["source_count"] = len(sources.get(endpoint_key, ()))
 
     def is_known(c: dict) -> bool:
         return bool(identity_keys(c) & known)
@@ -415,10 +551,12 @@ def main() -> int:
         return bool(identity_keys(c) & skip)
 
     fresh = [c for c in rows if not is_known(c) and not is_skip(c)]
-    fresh.sort(key=lambda c: (c["server"], c["uuid"], c["path"]))
-    for c in fresh:
+    selected = select_candidates(fresh, args.max_candidates,
+                                 args.max_per_source)
+    for c in selected:
         c["id"] = candidate_id(c)
-    fresh_by_src = Counter(c["src"] for c in fresh)
+    fresh_by_src = Counter(c["src"] for c in selected)
+    deferred = len(fresh) - len(selected)
     doc = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scanned": len(found),
@@ -426,17 +564,21 @@ def main() -> int:
         "skipped_known": sum(1 for c in rows if is_known(c)),
         "skipped_seen": sum(
             1 for c in rows if is_skip(c) and not is_known(c)),
-        "candidates": fresh,
+        "fresh_total": len(fresh),
+        "deferred": deferred,
+        "candidates": selected,
         "source_stats": {
             "raw": dict(raw_by_src.most_common()),
-            "fresh": dict(fresh_by_src.most_common()),
+            "fresh_total": dict(Counter(c["src"] for c in fresh).most_common()),
+            "selected": dict(fresh_by_src.most_common()),
         },
     }
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(doc, indent=1, ensure_ascii=False),
                               encoding="utf-8")
-    print(f"new candidates: {len(fresh)} / scanned {len(found)}", flush=True)
-    print("fresh by source:", flush=True)
+    print(f"new candidates: {len(selected)} selected / {len(fresh)} fresh / "
+          f"{len(found)} scanned ({deferred} deferred)", flush=True)
+    print("selected by source:", flush=True)
     for src, count in fresh_by_src.most_common(12):
         print(f"  {count:4d}  {src}", flush=True)
     return 0

@@ -7,7 +7,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -270,6 +272,119 @@ class TestVerifyKeys(unittest.TestCase):
             self.assertEqual(err, "")
         finally:
             V.probe = old
+
+
+def iso_days_ago(days: int) -> str:
+    ts = datetime.now(timezone.utc) - timedelta(days=days)
+    return ts.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+class TestSearchParsing(unittest.TestCase):
+    def test_code_search_parses_repo_path_and_push_date(self):
+        out = ("owner/repo\tsubs/a.txt\t2026-12-01T00:00:00Z\n"
+               "owner/repo\tsubs/b.txt\t2026-11-01T00:00:00Z\n")
+        with patch.object(D, "gh", return_value=out):
+            rows = D.code_search("q", 1)
+        self.assertEqual(rows[0], ("owner/repo", "subs/a.txt",
+                                   "2026-12-01T00:00:00Z"))
+        self.assertEqual(len(rows), 2)
+
+    def test_code_search_survives_a_missing_push_date(self):
+        with patch.object(D, "gh", return_value="owner/repo\tsubs/a.txt\n"):
+            rows = D.code_search("q", 1)
+        self.assertEqual(rows, [("owner/repo", "subs/a.txt", "")])
+
+    def test_repo_search_parses_name_and_push_date(self):
+        with patch.object(D, "gh",
+                          return_value="a/b\t2026-12-01T00:00:00Z\nc/d\t\n"):
+            rows = D.repo_search("q", 10)
+        self.assertEqual(rows, [("a/b", "2026-12-01T00:00:00Z"),
+                                ("c/d", "")])
+
+
+class TestPushDates(unittest.TestCase):
+    def test_fills_missing_dates_from_repo_api(self):
+        files = [("a/b", "x.txt", ""), ("a/b", "y.txt", ""),
+                 ("c/d", "z.txt", "2026-01-01T00:00:00Z")]
+
+        def fake(repo_args, *a, **kw):
+            self.assertIn("repos/a/b", repo_args)
+            return "2026-12-01T00:00:00Z\n"
+
+        with patch.object(D, "gh", side_effect=fake):
+            out = D.fill_push_dates(files, cap=10)
+        self.assertEqual([row[2] for row in out],
+                         ["2026-12-01T00:00:00Z", "2026-12-01T00:00:00Z",
+                          "2026-01-01T00:00:00Z"])
+
+    def test_existing_dates_need_no_api_call(self):
+        files = [("c/d", "z.txt", "2026-01-01T00:00:00Z")]
+        with patch.object(D, "gh") as m:
+            out = D.fill_push_dates(files, cap=10)
+        m.assert_not_called()
+        self.assertEqual(out, files)
+
+    def test_cap_bounds_metadata_requests(self):
+        files = [(f"a/{i}", "x.txt", "") for i in range(5)]
+        with patch.object(D, "gh", return_value="") as m:
+            D.fill_push_dates(files, cap=2)
+        self.assertEqual(m.call_count, 2)
+
+
+class TestCandidateScore(unittest.TestCase):
+    def _row(self, **kw):
+        row = {"server": "1.2.3.4", "port": 443, "uuid": UUID, "path": "/",
+               "host": "a.workers.dev", "sni": "a.workers.dev",
+               "src": "test", "occurrences": 1, "source_count": 1,
+               "repo_pushed_at": ""}
+        row.update(kw)
+        return row
+
+    def test_direct_worker_beats_front_ip(self):
+        direct = self._row(server="a.workers.dev")
+        front = self._row()
+        self.assertGreater(D.candidate_score(direct), D.candidate_score(front))
+
+    def test_recent_repo_beats_stale_repo(self):
+        fresh = self._row(repo_pushed_at=iso_days_ago(5))
+        stale = self._row(repo_pushed_at=iso_days_ago(800))
+        self.assertGreater(D.candidate_score(fresh), D.candidate_score(stale))
+
+    def test_repeated_and_cross_source_links_score_higher(self):
+        plain = self._row()
+        repeated = self._row(occurrences=6, source_count=3)
+        self.assertGreater(D.candidate_score(repeated),
+                           D.candidate_score(plain))
+
+    def test_edgetunnel_path_hint_scores_higher(self):
+        plain = self._row()
+        hinted = self._row(path="/?ed=2560")
+        self.assertGreater(D.candidate_score(hinted), D.candidate_score(plain))
+
+
+class TestSelectCandidates(unittest.TestCase):
+    def _row(self, src, score_path):
+        return {"server": "a.workers.dev", "port": 443, "uuid": UUID,
+                "path": score_path, "host": "a.workers.dev",
+                "sni": "a.workers.dev", "src": src, "occurrences": 1,
+                "source_count": 1, "repo_pushed_at": ""}
+
+    def test_per_source_cap_keeps_sources_diverse(self):
+        rows = [self._row("a", f"/a{i}") for i in range(5)]
+        rows += [self._row("b", "/b0")]
+        picked = D.select_candidates(rows, max_total=3, max_per_source=2)
+        self.assertEqual(len(picked), 3)
+        self.assertEqual(sum(1 for c in picked if c["src"] == "a"), 2)
+        self.assertEqual(sum(1 for c in picked if c["src"] == "b"), 1)
+
+    def test_total_cap_zero_means_unlimited(self):
+        rows = [self._row("a", f"/a{i}") for i in range(3)]
+        self.assertEqual(len(D.select_candidates(rows, 0, 0)), 3)
+
+    def test_ranked_order_is_deterministic(self):
+        rows = [self._row("a", "/z"), self._row("a", "/a")]
+        picked = D.select_candidates(rows, 0, 0)
+        self.assertEqual([c["path"] for c in picked], ["/a", "/z"])
 
 
 class TestMergeSeen(unittest.TestCase):

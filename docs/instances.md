@@ -68,9 +68,9 @@ better for coverage.  Such nodes stay `active` but carry a `note` in
 `scripts/discover_instances.py` runs daily at `21:23Z` and combines three
 sources:
 
-- GitHub code search: 8 productive fingerprint queries, up to 3 pages each.
-- GitHub repository search: 4 queries, first 60 repos; each tree is enumerated
-  and the best 15 files per repo are fetched, plus `README.md`.
+- GitHub code search: 8 productive fingerprint queries, up to 5 pages each.
+- GitHub repository search: 4 queries, first 120 repos; each tree is enumerated
+  and the best 20 files per repo are fetched, plus `README.md`.
 - Six live public aggregators (the other six in the old list returned `0B`).
 
 The first successful run (`47605492581`) fetched 493 files, produced 222 new
@@ -81,8 +81,17 @@ three experiments was 509 rows / 423 distinct workers / 420 not in inventory.
 Three active nodes use custom domains, which the old suffix-only filter could
 not see at all.
 
-The current budget is up to 1000 code-search files plus 700 tree files, three
-pool keys per candidate, and four verification shards.  Identity is the VLESS
+The current budget is up to 5 code-search pages per query (8 queries), 120
+repository trees at 20 files each, 2000 code-search files plus 1200 tree files,
+and four verification shards.  Fresh candidates are ranked before verification
+by direct Worker name, cross-source/front-IP repetition, edgetunnel path hints,
+and repository push age.  Code-search hits carry no push date, so the repos
+behind the fetched files get one metadata lookup each (at most 300), which
+keeps the extra core API calls well under the hourly token limit.  The top 3000
+are verified with a 600-per-source cap;
+deferred rows stay unseen and are ranked again on a later run, so one stale
+aggregator cannot consume the whole probe budget.  The scheduled run uses two
+pool keys per candidate (three on a manual dispatch).  Identity is the VLESS
 request actually dialled: `(host/sni endpoint, uuid, path)`.  A Worker published
 behind several front IPs or edge ports is verified once, and a direct
 `*.workers.dev` name is preferred over a random front IP.  The same endpoint is
