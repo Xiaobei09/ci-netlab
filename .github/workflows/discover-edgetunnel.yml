@@ -1,0 +1,222 @@
+name: Edgetunnel instance discovery
+
+# Continuously discover public edgetunnel (CF Worker/Pages) deployments,
+# verify them with real Xray VLESS sessions in parallel shards, and persist the
+# result to the ``state`` branch.  The next CN-pool e2e run restores
+# ``data/validated-instances.json`` from that branch, so it never retries dead
+# workers and automatically picks up newly found ones.
+on:
+  workflow_dispatch:
+    inputs:
+      pages:
+        description: "GitHub code-search pages per query (1-3)"
+        required: false
+        default: "1"
+      threads:
+        description: "concurrent Xray sessions per shard"
+        required: false
+        default: "6"
+      keys:
+        description: "pool keys tried per candidate before declaring it dead"
+        required: false
+        default: "2"
+  schedule:
+    - cron: "23 21 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: discover-edgetunnel-${{ github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    name: Discover candidates
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore state (inventory + seen)
+        run: |
+          mkdir -p state/data
+          if git fetch --depth=1 origin state 2>/dev/null; then
+            for f in instances.json validated-instances.json seen-candidates.json; do
+              git show "origin/state:data/$f" > "state/data/$f" 2>/dev/null \
+                || rm -f "state/data/$f"
+            done
+          fi
+          ls -l state/data || true
+
+      - name: Discover
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAGES: ${{ inputs.pages }}
+        run: |
+          python3 scripts/discover_instances.py \
+            --out dist/candidates.json \
+            --instances state/data/instances.json \
+            --seen state/data/seen-candidates.json \
+            --pages "${PAGES:-1}" --repos 30 --workers 8
+
+      - name: Upload candidates
+        uses: actions/upload-artifact@v4
+        with:
+          name: edgetunnel-candidates
+          path: dist/candidates.json
+          retention-days: 7
+
+  verify:
+    name: Verify shard ${{ matrix.shard }}
+    needs: discover
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Xray 25.3.6
+        run: |
+          mkdir -p /tmp/xray
+          curl -fsSL --retry 3 --max-time 120 \
+            https://github.com/XTLS/Xray-core/releases/download/v25.3.6/Xray-linux-64.zip \
+            -o /tmp/xray.zip
+          python3 -c "import zipfile; zipfile.ZipFile('/tmp/xray.zip').extractall('/tmp/xray')"
+          chmod +x /tmp/xray/xray
+          /tmp/xray/xray version | head -1
+
+      - name: Download candidates
+        uses: actions/download-artifact@v4
+        with:
+          name: edgetunnel-candidates
+          path: dist
+
+      - name: Fetch pool
+        run: |
+          curl -fsSL --retry 3 --max-time 180 \
+            "https://raw.githubusercontent.com/Xiaobei09/proxyip/c00b4b04a8601f01f27422e5b1a85efeea2c3901/data/valid/all_cn.txt" \
+            -o /tmp/all_cn.txt
+          wc -l /tmp/all_cn.txt
+
+      - name: Verify candidates
+        env:
+          THREADS: ${{ inputs.threads }}
+          KEYS: ${{ inputs.keys }}
+        run: |
+          set -euo pipefail
+          python3 scripts/verify_instances.py \
+            --candidates dist/candidates.json \
+            --pool /tmp/all_cn.txt \
+            --xray /tmp/xray/xray \
+            --out "dist/verified-${{ matrix.shard }}.json" \
+            --shard "${{ matrix.shard }}/4" \
+            --threads "${THREADS:-6}" \
+            --keys "${KEYS:-2}"
+
+      - name: Upload shard result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: edgetunnel-verified-${{ matrix.shard }}
+          path: dist/verified-${{ matrix.shard }}.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  merge:
+    name: Merge and persist
+    needs: verify
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Restore state
+        run: |
+          mkdir -p state/data
+          if git fetch --depth=1 origin state 2>/dev/null; then
+            for f in instances.json validated-instances.json seen-candidates.json; do
+              git show "origin/state:data/$f" > "state/data/$f" 2>/dev/null \
+                || rm -f "state/data/$f"
+            done
+          fi
+          ls -l state/data || true
+
+      - name: Download verified shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: edgetunnel-verified-*
+          merge-multiple: true
+          path: dist
+
+      - name: Merge
+        run: |
+          python3 scripts/merge_instances.py \
+            --verified 'dist/verified-*.json' \
+            --instances state/data/instances.json \
+            --seen state/data/seen-candidates.json \
+            --out-instances out/data/instances.json \
+            --out-validated out/data/validated-instances.json \
+            --out-seen out/data/seen-candidates.json
+
+      - name: Push state branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          test -f out/data/instances.json || exit 0
+          tmp="$(mktemp -d)"
+          mkdir -p "$tmp/data"
+          cp out/data/*.json "$tmp/data/"
+          cd "$tmp"
+          git init -q
+          git symbolic-ref HEAD refs/heads/state
+          git add data
+          git -c user.name='github-actions' \
+              -c user.email='actions@users.noreply.github.com' \
+              commit -q -m "state: edgetunnel discovery $(date -u +%FT%TZ)"
+          git push -q -f \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            state
+
+      - name: Upload inventory snapshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: edgetunnel-inventory
+          path: out/data/*.json
+          retention-days: 30
+
+      - name: Summary
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          for f, label in (("out/data/instances.json", "inventory"),
+                           ("out/data/validated-instances.json", "active")):
+              try:
+                  d = json.load(open(f))
+                  print(f"- {label}: **{len(d['instances'])}**")
+              except Exception:
+                  print(f"- {label}: missing")
+          PY
