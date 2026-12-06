@@ -87,6 +87,21 @@ pool keys per candidate, and four verification shards.  Identity is
 once, preferring 443.  Candidates present in the inventory or tested within 14
 days are skipped, so each run spends its probe budget on genuinely new nodes.
 
+### Source audit (R2283)
+
+| source | change | evidence | decision |
+|---|---|---|---|
+| Code search, quoted `vless://` forms | removed 7 queries | 0 files in CI; GitHub tokenizes the scheme away | don't retry |
+| Code search, plain forms (`"cfnew"`, `vless workers.dev`, `vless pages.dev`, `"edgetunnel"`, `"ed=2560"`) | added/replaced 5 queries | `vless pages.dev` returned 200 files in run `47643918140`; the others returned 0 in that run | keep for now, review after repeat runs |
+| Repository tree enumeration | added | 60 repos produced 145 candidate files in run `47643918140`; replaces 7 hard-coded paths | keep |
+| Aggregators `Epodonios`, `mfuu`, `aiboboxx`, `soroushmirzaei`, `Mahdi0024`, `vveg26` | removed 6 URLs | `0B` response (deleted/renamed repos) | dead, don't retry |
+| Aggregators `barry-far`, `Pawdroid`, `ripaojiedian`, `ALIILAPRO`, `ermaozi`, `ts-sf` | kept 6 URLs | non-zero response; mostly IP entries, few Worker links | keep as cheap breadth check |
+| Custom-domain frontends | added | 3 active nodes use custom domains with a CF `sni`/`host` | keep |
+
+A single zero-result code-search run is not enough to retire a query: GitHub
+search results vary between runs.  Removal requires repeated zero yield or a
+hard failure (dead URL, `0B`, invalid scheme).
+
 ## Pipeline
 
 1. `scripts/discover_instances.py` collects Worker/Pages VLESS links, skipping
