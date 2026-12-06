@@ -738,6 +738,61 @@ class TestDiscoverMainRecovery(unittest.TestCase):
         self.assertIn("missed pages [2]", output)
         self.assertIn("page 2 second pass: 50 files", output)
 
+    def test_second_pass_keeps_going_after_480s(self):
+        # Run 47660009229 stopped the re-run pass after 480s even though the
+        # 1800s code budget still had room, so later empty queries were never
+        # retried.  The window is now 900s; both re-runs must happen.
+        queries = ["q1", "q2"]
+        clock = {"t": 1000.0}
+        calls: dict[str, int] = {}
+
+        def fake_monotonic():
+            return clock["t"]
+
+        def fake_sleep(seconds):
+            clock["t"] += seconds
+
+        def fake_code_search(q, pages, deadline=None):
+            calls[q] = calls.get(q, 0) + 1
+            clock["t"] += 500
+            if calls[q] == 1:
+                return D.CodeSearch(items=[], total=0, missed=[1])
+            return D.CodeSearch(
+                items=[("o/r", f"{q}.txt", "")], total=1, missed=[])
+
+        link = (f"vless://{UUID}@a.workers.dev:443"
+                "?type=ws&security=tls&path=%2F&sni=a.workers.dev")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "instances.json").write_text('{"instances": []}')
+            (root / "seen.json").write_text('{"seen": {}}')
+            argv = [
+                "discover", "--out", str(root / "out.json"),
+                "--instances", str(root / "instances.json"),
+                "--seen", str(root / "seen.json"),
+                "--pages", "1", "--repos", "0", "--files-per-repo", "1",
+                "--max-code-files", "10", "--max-tree-files", "0",
+                "--max-candidates", "10", "--max-per-source", "10",
+                "--code-budget", "1800", "--retry-pages", "0",
+                "--workers", "2",
+            ]
+            buf = io.StringIO()
+            with patch.object(D, "CODE_QUERIES", queries), \
+                 patch.object(D, "code_search", side_effect=fake_code_search), \
+                 patch.object(D.time, "monotonic", side_effect=fake_monotonic), \
+                 patch.object(D.time, "sleep", side_effect=fake_sleep), \
+                 patch.object(D, "fetch", return_value=link), \
+                 patch.object(D, "repo_search", return_value=[]), \
+                 patch.object(sys, "argv", argv), \
+                 redirect_stdout(buf):
+                rc = D.main()
+        self.assertEqual(rc, 0)
+        output = buf.getvalue()
+        self.assertIn("second pass: 2 empty queries", output)
+        self.assertIn("'q1' second pass: 1 files", output)
+        self.assertIn("'q2' second pass: 1 files", output)
+        self.assertNotIn("budget exhausted in second pass", output)
+
     def test_missed_page_from_the_query_rerun_is_retried_too(self):
         query = '"workers.dev" "vless" "ws"'
         first = "\n".join(f"o/r\tf{i}.txt\t2026-12-01T00:00:00Z"
