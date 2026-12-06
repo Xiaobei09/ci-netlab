@@ -109,7 +109,8 @@ hard failure (dead URL, `0B`, invalid scheme).
 #### Measured yield
 
 Run `47644237393` (2026-12-06, the first run with the widened scope) verified
-2524 fresh rows and found **7 alive (0.28%), representing 5 distinct Workers**.
+2524 fresh rows and found **7 alive routes (0.28%) across 5 distinct Worker
+hostnames**.
 The run had already started when the endpoint-dedupe fix landed, so it spent
 the old budget; a post-hoc dedupe of the same rows gives 1214 distinct probes,
 and all seven alive rows map to a probe that survives it.  The fix therefore
