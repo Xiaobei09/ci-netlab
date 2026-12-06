@@ -70,6 +70,11 @@ class TestParseLinks(unittest.TestCase):
         rows = D.parse_links(link("a.workers.dev", uuid=UUID.upper()), "test")
         self.assertEqual(rows[0]["uuid"], UUID)
 
+    def test_unbracketed_ipv6_port_does_not_abort(self):
+        text = (f"vless://{UUID}@0000:0000:0000:0000:ffff:c238:9484:443"
+                "?type=ws&security=tls#node")
+        self.assertEqual(D.parse_links(text, "test"), [])
+
 
 class TestPortCollapse(unittest.TestCase):
     def test_prefers_443_per_worker(self):

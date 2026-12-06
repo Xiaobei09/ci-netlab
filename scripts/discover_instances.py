@@ -197,9 +197,13 @@ def parse_links(text: str, source: str,
     for u in re.findall(r'vless://[^\s"\'<>\\]+', text):
         try:
             p = urllib.parse.urlsplit(u)
-        except Exception:  # noqa: BLE001
+            host = (p.hostname or "").lower()
+            port = p.port or 443
+        except (ValueError, UnicodeError):
+            # Unbracketed IPv6 hosts and out-of-range ports make urlsplit's
+            # lazy ``.port`` property raise; one bad public link must not abort
+            # the whole discovery run.
             continue
-        host = (p.hostname or "").lower()
         if not host:
             continue
         q = urllib.parse.parse_qs(p.query)
@@ -225,7 +229,7 @@ def parse_links(text: str, source: str,
             pathq += ("&" if "?" in pathq else "?") + "ed=" + q["ed"][0]
         out.append({
             "server": host,
-            "port": p.port or 443,
+            "port": port,
             "uuid": uuid,
             "path": pathq,
             "sni": q.get("sni", [""])[0] or host,
