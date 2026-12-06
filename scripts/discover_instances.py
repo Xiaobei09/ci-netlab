@@ -657,6 +657,10 @@ def main() -> int:
             if res.items:
                 code_query_files[q] = len(res.items)
                 code_batches.append(res.items)
+            if res.missed:
+                # A re-run query can also hit a transient empty page; keep
+                # those pages eligible for the page-retry pass below.
+                missed.setdefault(q, []).extend(res.missed)
             time.sleep(7)
         budget = max(0, args.retry_pages)
         for q, plist in missed.items():

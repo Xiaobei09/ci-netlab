@@ -687,6 +687,60 @@ class TestDiscoverMainRecovery(unittest.TestCase):
         self.assertIn("missed pages [2]", output)
         self.assertIn("page 2 second pass: 50 files", output)
 
+    def test_missed_page_from_the_query_rerun_is_retried_too(self):
+        query = '"workers.dev" "vless" "ws"'
+        first = "\n".join(f"o/r\tf{i}.txt\t2026-12-01T00:00:00Z"
+                          for i in range(100))
+        second = "\n".join(f"o/r\tg{i}.txt\t2026-12-01T00:00:00Z"
+                           for i in range(50))
+        calls = {1: 0, 2: 0}
+
+        def fake_gh(argv):
+            if "search/code" not in argv:
+                return ""
+            page = int(next(a for a in argv
+                            if a.startswith("page=")).split("=", 1)[1])
+            calls[page] += 1
+            if page == 1:
+                # Three failed attempts in pass one; recover on the re-run.
+                if calls[1] <= 3:
+                    return ""
+                return f"#total\t150\n{first}"
+            # Empty during the query re-run, then recovered by the page pass.
+            if calls[2] <= 3:
+                return ""
+            return f"#total\t150\n{second}"
+
+        link = (f"vless://{UUID}@a.workers.dev:443"
+                "?type=ws&security=tls&path=%2F&sni=a.workers.dev")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "instances.json").write_text('{"instances": []}')
+            (root / "seen.json").write_text('{"seen": {}}')
+            argv = [
+                "discover", "--out", str(root / "out.json"),
+                "--instances", str(root / "instances.json"),
+                "--seen", str(root / "seen.json"),
+                "--pages", "2", "--repos", "0", "--files-per-repo", "1",
+                "--max-code-files", "200", "--max-tree-files", "0",
+                "--max-candidates", "10", "--max-per-source", "10",
+                "--code-budget", "60", "--retry-pages", "1",
+                "--workers", "2",
+            ]
+            buf = io.StringIO()
+            with patch.object(D, "CODE_QUERIES", [query]), \
+                 patch.object(D, "gh", side_effect=fake_gh), \
+                 patch.object(D, "fetch", return_value=link), \
+                 patch.object(D, "repo_search", return_value=[]), \
+                 patch.object(D.time, "sleep"), \
+                 patch.object(sys, "argv", argv), \
+                 redirect_stdout(buf):
+                rc = D.main()
+        self.assertEqual(rc, 0)
+        output = buf.getvalue()
+        self.assertIn("second pass: 100 files, missed pages [2]", output)
+        self.assertIn("page 2 second pass: 50 files", output)
+
 
 if __name__ == "__main__":
     unittest.main()
