@@ -132,9 +132,9 @@ behind the fetched files get one metadata lookup each (at most 300), which
 keeps the extra core API calls well under the hourly token limit.  The top 3000
 are verified with a 600-per-source cap;
 deferred rows stay unseen and are ranked again on a later run, so one stale
-aggregator cannot consume the whole probe budget.  A scheduled run or a bare
-dispatch tries two pool keys per candidate; pass `-f keys=3` to try three.
-Identity is the VLESS
+aggregator cannot consume the whole probe budget.  The scheduled run tries two
+pool keys per candidate; a manual dispatch defaults to three.  Pass `-f keys=N`
+to override.  Identity is the VLESS
 request actually dialled: `(host/sni endpoint, uuid, path)`.  A Worker published
 behind several front IPs or edge ports is verified once, and a direct
 `*.workers.dev` name is preferred over a random front IP.  The same endpoint is
