@@ -87,7 +87,9 @@ request actually dialled: `(host/sni endpoint, uuid, path)`.  A Worker published
 behind several front IPs or edge ports is verified once, and a direct
 `*.workers.dev` name is preferred over a random front IP.  The same endpoint is
 also used to match the inventory and `seen-candidates.json`, so a front-IP row
-cannot re-test a Worker already stored under its direct name.  Candidates
+cannot re-test a Worker already stored under its direct name.  Failed shard
+rows keep `host`/`sni`/`path` as well, so a dead Worker is skipped by endpoint
+on the next run instead of being retried under another front IP.  Candidates
 present in the inventory or tested within 14 days are skipped, so each run
 spends its probe budget on genuinely new nodes.
 
