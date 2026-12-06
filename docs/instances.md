@@ -123,7 +123,14 @@ the first query's page 4 returned another 100 items (`total_count` 32608).
 Three quoted queries that saw 0 had totals of 55, 1006 and 18048 when checked
 later, confirming that the empty pages were transient.  Recovery is capped at 12 pages and 900
 seconds; run `47660009229` showed a 480-second cap ending the second pass after
-eight of ten re-runs, before the page-retry pass could run.  The 30-minute code
+eight of ten re-runs, before the page-retry pass could run.  Run `47666023108`
+confirmed the wider window reaches the page pass, but eleven empty-query
+re-runs consumed 801 of the 900 seconds, so only three of twelve pages were
+retried (page 3 recovered 100 files).  The page pass now runs first: a page
+inside `total_count` is a near-certain recovery, while a query re-run is
+speculative.  Empty-query re-runs spend the remaining window; pages deeper
+than the first that fail during a re-run stay eligible, while page 1 does not
+because the re-run just retried it inline.  The 30-minute code
 budget still leaves room for the tree census and the 45-minute job timeout.
 Fresh candidates are ranked before verification
 by direct Worker name, cross-source/front-IP repetition, edgetunnel path hints,

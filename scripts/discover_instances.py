@@ -646,6 +646,35 @@ def main() -> int:
         # had room.  Let the second pass use the remaining budget; the code
         # budget itself keeps the tree census and fetches safe.
         second_deadline = min(search_deadline, time.monotonic() + 900)
+        budget = max(0, args.retry_pages)
+
+        def retry_pages(pages: dict[str, list[int]]) -> None:
+            """Spend the bounded page budget on pages ``total_count`` proved."""
+            nonlocal budget
+            for q, plist in pages.items():
+                recovered: list[tuple] = []
+                for page in plist:
+                    if budget <= 0 or time.monotonic() > second_deadline:
+                        break
+                    got, _total = code_page(q, page, second_deadline)
+                    budget -= 1
+                    print(f"code {q!r} page {page} second pass: "
+                          f"{len(got)} files", flush=True)
+                    recovered += got
+                    time.sleep(7)
+                if recovered:
+                    code_query_files[q] += len(recovered)
+                    code_batches.append(recovered)
+                if budget <= 0 or time.monotonic() > second_deadline:
+                    return
+
+        # Run 47666023108 used the whole 900s window on eleven empty-query
+        # re-runs, leaving 150s for the page pass: only three of twelve pages
+        # were retried.  A page inside ``total_count`` is a near-certain
+        # recovery, while a re-run is speculative, so spend the bounded page
+        # budget first.  Run 47660009229 never reached this pass at all.
+        retry_pages(missed)
+        later: dict[str, list[int]] = {}
         for q in retry:
             if time.monotonic() > second_deadline:
                 print("code-search budget exhausted in second pass",
@@ -659,28 +688,13 @@ def main() -> int:
             if res.items:
                 code_query_files[q] = len(res.items)
                 code_batches.append(res.items)
-            if res.missed:
-                # A re-run query can also hit a transient empty page; keep
-                # those pages eligible for the page-retry pass below.
-                missed.setdefault(q, []).extend(res.missed)
+            # Page 1 was just attempted with the inline 15s/30s retries, so
+            # retrying it immediately again only burns the page budget.
+            deeper = [p for p in res.missed if p > 1]
+            if deeper:
+                later.setdefault(q, []).extend(deeper)
             time.sleep(7)
-        budget = max(0, args.retry_pages)
-        for q, plist in missed.items():
-            if budget <= 0 or time.monotonic() > second_deadline:
-                break
-            recovered: list[tuple] = []
-            for page in plist:
-                if budget <= 0 or time.monotonic() > second_deadline:
-                    break
-                got, _total = code_page(q, page, second_deadline)
-                budget -= 1
-                print(f"code {q!r} page {page} second pass: {len(got)} files",
-                      flush=True)
-                recovered += got
-                time.sleep(7)
-            if recovered:
-                code_query_files[q] += len(recovered)
-                code_batches.append(recovered)
+        retry_pages(later)
         if budget <= 0:
             print(f"page-retry budget used up ({args.retry_pages})",
                   flush=True)

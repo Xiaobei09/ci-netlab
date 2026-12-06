@@ -738,6 +738,77 @@ class TestDiscoverMainRecovery(unittest.TestCase):
         self.assertIn("missed pages [2]", output)
         self.assertIn("page 2 second pass: 50 files", output)
 
+    def test_page_retry_precedes_empty_query_reruns(self):
+        # Run 47666023108 spent 801s of the 900s second pass on eleven
+        # empty-query re-runs, leaving only 150s for known-missing pages:
+        # three of twelve were retried.  A page inside ``total_count`` is a
+        # near-certain recovery, so it must be attempted before a speculative
+        # query re-run can consume the window.
+        queries = ["q1", "q2"]
+        clock = {"t": 1000.0}
+        search_calls = {"q1": 0}
+
+        def fake_monotonic():
+            return clock["t"]
+
+        def fake_sleep(seconds):
+            clock["t"] += seconds
+
+        def fake_code_search(q, pages, deadline=None):
+            search_calls[q] = search_calls.get(q, 0) + 1
+            clock["t"] += 20
+            if q == "q1" and search_calls[q] == 1:
+                return D.CodeSearch(items=[], total=0, missed=[1])
+            if q == "q1":
+                # The re-run would eat the rest of the window.
+                clock["t"] += 500
+                return D.CodeSearch(
+                    items=[("o/r", "q1.txt", "")], total=1, missed=[])
+            return D.CodeSearch(
+                items=[("o/r", "q2.txt", "")], total=150, missed=[2])
+
+        page_calls = []
+
+        def fake_code_page(q, page, deadline=None):
+            page_calls.append((q, page))
+            clock["t"] += 10
+            return [("o/r", "recovered.txt", "")], 150
+
+        link = (f"vless://{UUID}@a.workers.dev:443"
+                "?type=ws&security=tls&path=%2F&sni=a.workers.dev")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "instances.json").write_text('{"instances": []}')
+            (root / "seen.json").write_text('{"seen": {}}')
+            argv = [
+                "discover", "--out", str(root / "out.json"),
+                "--instances", str(root / "instances.json"),
+                "--seen", str(root / "seen.json"),
+                "--pages", "2", "--repos", "0", "--files-per-repo", "1",
+                "--max-code-files", "10", "--max-tree-files", "0",
+                "--max-candidates", "10", "--max-per-source", "10",
+                "--code-budget", "300", "--retry-pages", "1",
+                "--workers", "2",
+            ]
+            buf = io.StringIO()
+            with patch.object(D, "CODE_QUERIES", queries), \
+                 patch.object(D, "code_search", side_effect=fake_code_search), \
+                 patch.object(D, "code_page", side_effect=fake_code_page), \
+                 patch.object(D.time, "monotonic", side_effect=fake_monotonic), \
+                 patch.object(D.time, "sleep", side_effect=fake_sleep), \
+                 patch.object(D, "fetch", return_value=link), \
+                 patch.object(D, "repo_search", return_value=[]), \
+                 patch.object(sys, "argv", argv), \
+                 redirect_stdout(buf):
+                rc = D.main()
+        self.assertEqual(rc, 0)
+        output = buf.getvalue()
+        self.assertIn(("q2", 2), page_calls)
+        self.assertIn("page 2 second pass: 1 files", output)
+        self.assertIn("'q1' second pass: 1 files", output)
+        self.assertLess(output.index("page 2 second pass"),
+                        output.index("'q1' second pass"))
+
     def test_second_pass_keeps_going_after_480s(self):
         # Run 47660009229 stopped the re-run pass after 480s even though the
         # 1800s code budget still had room, so later empty queries were never
