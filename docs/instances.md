@@ -110,7 +110,7 @@ The current budget is up to 5 code-search pages per query (12 queries), 120
 repository trees at 20 files each, 2000 code-search files plus 1200 tree files,
 and four verification shards.  Per-query hits are round-robined before the
 2000-row cap, so a broad query cannot starve the later fingerprints.  Code
-search has a 25-minute wall-clock budget (`--code-budget`); when it is
+search has a 30-minute wall-clock budget (`--code-budget`); when it is
 exhausted the remaining queries are skipped and the job still uploads partial
 candidates, so flaky search responses cannot consume the whole 45-minute job.
 Queries that still return zero after the first pass get one second pass after
@@ -121,8 +121,10 @@ zero-yield query.  Run `47651116607` exposed that loss mode:
 three queries stopped at exactly 100 files and one at 300, and a later check of
 the first query's page 4 returned another 100 items (`total_count` 32608).
 Three quoted queries that saw 0 had totals of 55, 1006 and 18048 when checked
-later, confirming that the empty pages were transient.  Recovery is capped at 12 pages and 480
-seconds so it cannot consume the tree census or the 45-minute job timeout.
+later, confirming that the empty pages were transient.  Recovery is capped at 12 pages and 900
+seconds; run `47660009229` showed a 480-second cap ending the second pass after
+eight of ten re-runs, before the page-retry pass could run.  The 30-minute code
+budget still leaves room for the tree census and the 45-minute job timeout.
 Fresh candidates are ranked before verification
 by direct Worker name, cross-source/front-IP repetition, edgetunnel path hints,
 and repository push age.  Code-search hits carry no push date, so the repos
