@@ -48,7 +48,7 @@ Two workflows share one persisted inventory on the `state` branch:
 | workflow | role |
 |---|---|
 | `discover-edgetunnel.yml` | daily: GitHub code/repo search + public subscription aggregators → parallel Xray verify (4 shards) → merge |
-| `cn-e2e.yml` | full CN-pool probe (100% attempted coverage gate; partial sidecars are never published); its subscription job builds/validates the inventory and reuses it |
+| `cn-e2e.yml` | full CN-pool probe (100% attempted coverage gate measured against the pool file contents; rows outside the pool are ignored; partial sidecars are never published); its subscription job builds/validates the inventory and reuses it |
 
 State files:
 

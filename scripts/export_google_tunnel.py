@@ -17,6 +17,10 @@ Verdict rule (one sample per key):
 
 The same key may be probed more than once (shard replay / retry); the
 strongest verdict wins so a transient failure never masks a positive.
+
+Coverage is measured against the **pool file contents**, not just its size:
+rows for keys outside the pool (stale shards / pool drift) are ignored, so
+``attempted`` can never exceed the real pool and mask a missing key.
 """
 from __future__ import annotations
 
@@ -79,15 +83,20 @@ def coverage_ok(doc: dict, min_coverage: float = 1.0) -> bool:
     return coverage >= float(min_coverage)
 
 
-def pool_size(path: str | None) -> int:
+def pool_keys(path: str | None) -> set[str]:
+    """Unique pool keys (comments/blank lines stripped) for strict coverage."""
     if not path:
-        return 0
+        return set()
     keys: set[str] = set()
     for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
         key = line.split("#", 1)[0].strip()
         if key:
             keys.add(key)
-    return len(keys)
+    return keys
+
+
+def pool_size(path: str | None) -> int:
+    return len(pool_keys(path))
 
 
 def send_cn_row(key: str, row: dict) -> dict:
@@ -112,8 +121,14 @@ def build_doc(
     run_id: str = "",
     pool: int = 0,
     mode: str = "entry",
+    pool_keys: set[str] | None = None,
 ) -> dict:
-    """Aggregate raw rows into the sidecar document (pure function)."""
+    """Aggregate raw rows into the sidecar document (pure function).
+
+    ``pool_keys`` (the actual pool file contents) makes coverage strict: rows
+    for keys outside the pool are ignored, so a stale/extra shard row can
+    never inflate ``attempted`` past a partially-probed pool.
+    """
     best: dict[str, tuple[int, str, dict]] = {}
     for row in rows:
         if not isinstance(row, dict):
@@ -122,6 +137,8 @@ def build_doc(
             continue
         key = row.get("key")
         if not isinstance(key, str) or not key:
+            continue
+        if pool_keys is not None and key not in pool_keys:
             continue
         verdict = classify(row)
         rank = RANK[verdict]
@@ -145,6 +162,7 @@ def build_doc(
     attempted = len(best)
     reachable = sum(counts[name] for name in REACHABLE)
     ts = int(now if now is not None else time.time())
+    total = len(pool_keys) if pool_keys is not None else pool
     return {
         "version": 1,
         "source": "ci-netlab/edgetunnel-e2e",
@@ -153,10 +171,10 @@ def build_doc(
         "ts_iso": datetime.fromtimestamp(ts, timezone.utc).strftime(
             "%Y-%m-%dT%H:%M:%SZ"),
         "run_id": str(run_id),
-        "pool": pool or attempted,
+        "pool": total or attempted,
         "attempted": attempted,
         "reachable": reachable,
-        "coverage": round(min(1.0, attempted / pool), 6) if pool else 1.0,
+        "coverage": round(min(1.0, attempted / total), 6) if total else 1.0,
         "verdicts": {name: counts.get(name, 0) for name in VERDICTS},
         "send_cn": send_cn,
         "hk": hk,
@@ -196,8 +214,10 @@ def main() -> int:
     if not rows:
         print("no rows", file=sys.stderr)
         return 2
-    pool = args.pool_size or pool_size(args.pool)
-    doc = build_doc(rows, run_id=args.run_id, pool=pool, mode=args.mode)
+    keys = pool_keys(args.pool) if args.pool else None
+    pool = len(keys) if keys is not None else (args.pool_size or 0)
+    doc = build_doc(rows, run_id=args.run_id, pool=pool, mode=args.mode,
+                    pool_keys=keys)
     if not coverage_ok(doc, args.min_coverage):
         print(
             f"coverage {doc['coverage']:.4%} < {args.min_coverage:.0%} "

@@ -92,6 +92,32 @@ class TestCoverageGate(unittest.TestCase):
                 self.assertEqual(E.main(), 0)
             self.assertTrue(out.exists())
 
+    def test_main_ignores_outside_rows_when_measuring_coverage(self):
+        """Rows for keys outside the pool must not inflate attempted."""
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            inside = [f"10.1.0.{i}:443" for i in range(2)]
+            outside = [f"10.9.9.{i}:443" for i in range(10)]
+            results = d / "rows.jsonl"
+            results.write_text(
+                "\n".join(json.dumps(_row(key=key))
+                          for key in inside + outside) + "\n",
+                encoding="utf-8",
+            )
+            pool = d / "pool.txt"
+            pool.write_text("".join(f"10.1.0.{i}:443\n" for i in range(4)),
+                            encoding="utf-8")
+            out = d / "tunnel.json"
+            argv = [
+                "export_google_tunnel.py",
+                "--results", str(results),
+                "--pool", str(pool),
+                "--out", str(out),
+            ]
+            with mock.patch.object(sys, "argv", argv):
+                self.assertEqual(E.main(), 3)
+            self.assertFalse(out.exists())
+
 
 class TestBuildDoc(unittest.TestCase):
     def test_counts_and_strongest_verdict(self):
@@ -126,6 +152,21 @@ class TestBuildDoc(unittest.TestCase):
         self.assertEqual(doc["attempted"], 1)
         self.assertEqual(doc["pool"], 1)
         self.assertEqual(doc["coverage"], 1.0)
+
+    def test_pool_membership_is_strict(self):
+        rows = [
+            _row(key="1.1.1.1:443"),
+            _row(key="9.9.9.9:443", google_code="302",
+                 google_loc="https://www.google.com.hk/url?pref=hkredirect"),
+        ]
+        doc = E.build_doc(rows, now=0, pool_keys={
+            "1.1.1.1:443", "2.2.2.2:443",
+        })
+        self.assertEqual(doc["attempted"], 1)
+        self.assertEqual(doc["pool"], 2)
+        self.assertEqual(doc["coverage"], 0.5)
+        self.assertEqual(sum(doc["verdicts"].values()), 1)
+        self.assertEqual(doc["send_cn"], [])
 
     def test_read_rows_filters_mode_and_bad_json(self):
         with tempfile.TemporaryDirectory() as td:
