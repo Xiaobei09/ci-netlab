@@ -1,0 +1,163 @@
+name: CN edgetunnel full probe
+
+# Manual-only lab: take the public CN-reachable pool and drive it through
+# real public edgetunnel workers.  The pool key is the entry IP; the worker
+# supplies SNI/Host/path/uuid.  This is the end-to-end counterpart to the
+# probe-only google.region / google.real_exit chains.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "raw all_cn.txt URL (pin a commit SHA for reproducibility)"
+        required: false
+        default: "https://raw.githubusercontent.com/Xiaobei09/proxyip/main/data/valid/all_cn.txt"
+      shards:
+        description: "number of parallel shards (1-40)"
+        required: false
+        default: "10"
+      threads:
+        description: "concurrent Xray sessions per shard"
+        required: false
+        default: "5"
+      mode:
+        description: "entry = pool key is the entry IP; proxyip = /http://key (v1 workers only)"
+        required: true
+        default: "entry"
+        type: choice
+        options: [entry, proxyip]
+      limit:
+        description: "0 = full list; N = first N keys before sharding"
+        required: false
+        default: "0"
+      trace:
+        description: "1 = fetch egress trace on successful tunnels"
+        required: true
+        default: "1"
+        type: choice
+        options: ["1", "0"]
+      only_workers:
+        description: "comma-separated worker names; blank = all"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cn-edgetunnel
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    name: Plan shards
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
+    steps:
+      - name: Generate matrix
+        id: gen
+        env:
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          n = max(1, min(40, int(os.environ.get("SHARDS", "10"))))
+          print("matrix=" + json.dumps({"shard": list(range(n))}))
+          PY
+
+  probe:
+    name: Probe shard ${{ matrix.shard }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Xray 25.3.6
+        run: |
+          mkdir -p /tmp/xray
+          curl -fsSL --retry 3 --max-time 120 \
+            https://github.com/XTLS/Xray-core/releases/download/v25.3.6/Xray-linux-64.zip \
+            -o /tmp/xray.zip
+          python3 -c "import zipfile; zipfile.ZipFile('/tmp/xray.zip').extractall('/tmp/xray')"
+          chmod +x /tmp/xray/xray
+          /tmp/xray/xray version | head -1
+
+      - name: Fetch pool
+        env:
+          SOURCE: ${{ inputs.source }}
+        run: |
+          curl -fsSL --retry 3 --max-time 180 "$SOURCE" -o /tmp/all_cn.txt
+          wc -l /tmp/all_cn.txt
+
+      - name: Probe shard
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ inputs.shards }}
+          THREADS: ${{ inputs.threads }}
+          MODE: ${{ inputs.mode }}
+          LIMIT: ${{ inputs.limit }}
+          TRACE: ${{ inputs.trace }}
+          ONLY: ${{ inputs.only_workers }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/out
+          args=(
+            --source /tmp/all_cn.txt
+            --out "/tmp/out/shard-${SHARD}.jsonl"
+            --xray /tmp/xray/xray
+            --mode "$MODE"
+            --shard "${SHARD}/${SHARDS}"
+            --threads "$THREADS"
+            --limit "$LIMIT"
+          )
+          if [ "$TRACE" = "1" ]; then args+=(--trace); fi
+          if [ -n "$ONLY" ]; then args+=(--only-workers "$ONLY"); fi
+          python3 scripts/edgetunnel_cn_probe.py "${args[@]}"
+
+      - name: Upload shard result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cn-edgetunnel-shard-${{ matrix.shard }}
+          path: /tmp/out/*.jsonl
+          if-no-files-found: warn
+          retention-days: 14
+
+  merge:
+    name: Merge and summarize
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download shard results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cn-edgetunnel-shard-*
+          merge-multiple: true
+          path: results
+
+      - name: Summarize
+        run: |
+          python3 scripts/summarize_cn_edgetunnel.py results summary.md
+
+      - name: Upload summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: cn-edgetunnel-summary
+          path: |
+            summary.md
+            summary.csv
+          retention-days: 14
