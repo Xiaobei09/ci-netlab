@@ -281,6 +281,40 @@ after eight of ten re-runs, so the per-page retry pass never ran.  The retry
 window is now 900 seconds and the workflow code budget 1800 seconds
 (`34f3f91`), so the next scheduled run can finish both passes.
 
+Run `47666023108` (15:17Z, manual, `keys=2`) validated that window
+(`443087e`).  It scanned 13062 links into 4023 distinct workers; 49 were in
+the inventory and 3841 were skipped as recently tested, leaving 133 fresh
+rows.  All 133 were verified (26/37/33/37 per shard) and none survived, so
+the inventory stayed at 59 rows / 52 active / 40 worker hosts while `seen`
+grew from 4724 to 4853 (cap 5000).
+
+```text
+scanned       13062
+unique workers 4023
+skipped_known    49
+skipped_seen   3841
+fresh           133
+selected        133
+```
+
+GitHub throttling was even worse than the previous hour: 11 of 12 queries
+returned zero in the first pass; only `"vless://" "ed=2560"` returned 100
+files, with pages 2-5 missing.  The second pass re-ran all eleven zero
+queries for about 800 seconds and recovered 500 files from `vless pages.dev`
+and 200 from `"proxyip" "workers.dev"`; the page pass finally ran in the
+remaining 150 seconds but reached only three of twelve pages, so page 3 of
+`"vless://" "ed=2560"` came back (100 files) while pages 4-5 and the
+`"proxyip"` misses were left.  Total fetched input was 1053 files (900 code +
+304 tree).  The page pass now runs first (`5ee60c6`).
+
+The fresh pool was led by `Argh73/VpnConfigCollector` (46) — normally the
+most productive source — plus `kofukuDESU/IPextract` (18),
+`Supprise0901/fetchNodes` (18), `yafeisun/v2raynode` (14) and
+`coldwater-10/V2ray-Config` (8).  All 46 `Argh73` rows died, so the zero run
+is again candidate quality / deployment churn rather than shard failure.
+This is the second consecutive zero-alive run (`47660009229`,
+`47666023108`).
+
 The `8n9qi6t-owl…workers.dev` deployment shows why the worker-host count is
 the stable metric.  Its nine UUID credentials were all in the active
 inventory, seven of them verified at 13:35Z, but a 14:40Z re-probe through the
