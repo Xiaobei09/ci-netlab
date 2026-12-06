@@ -95,7 +95,7 @@ def wait_port(port: int, timeout: float = 3.0) -> bool:
 
 def curl(port: int, url: str, timeout: float = 12.0, follow: bool = False):
     cmd = ["curl", "--noproxy", "", "-x", f"socks5h://127.0.0.1:{port}",
-           "-sS", "--max-time", str(timeout), "-A", UA]
+           "-sS", "--compressed", "--max-time", str(timeout), "-A", UA]
     if follow:
         cmd.append("-L")
     cmd += ["-o", "/dev/null", "-w", "%{http_code} %{url_effective}"]
@@ -110,7 +110,7 @@ def curl(port: int, url: str, timeout: float = 12.0, follow: bool = False):
 
 def curl_code(port: int, url: str, timeout: float = 12.0, follow: bool = False):
     cmd = ["curl", "--noproxy", "", "-x", f"socks5h://127.0.0.1:{port}",
-           "-sS", "--max-time", str(timeout), "-A", UA]
+           "-sS", "--compressed", "--max-time", str(timeout), "-A", UA]
     if follow:
         cmd.append("-L")
     cmd += ["-o", "/dev/null", "-w", "%{http_code} %{redirect_url}"]
@@ -203,12 +203,15 @@ def probe_one(xray: str, key: str, mode: str, worker_name: str, do_trace: bool):
         if not g_code.isdigit() or g_code in ("000", "0000"):
             rec["ok"] = False
             return rec
-        rec["google204"] = curl_code(port, "https://www.google.com/generate_204", 8)
-        yt = curl_code(port, "https://www.youtube.com/", 10, follow=True)
+        # 0-byte endpoints: the youtube.com landing page alone is 1 MB, and the
+        # full 45k sweep must not burn tens of GB of a volunteer worker's quota.
+        yt = curl_code(port, "https://www.youtube.com/generate_204", 6)
         rec["youtube"] = yt
-        srch = curl_code(port, "https://www.google.com/search?q=weather&gl=US", 10, follow=True)
+        rec["yt_code"] = yt.split(" ", 1)[0]
+        srch = curl_code(port, "https://www.google.com/search?q=weather&gl=US", 8, follow=True)
         rec["search"] = srch
         rec["sorry"] = "/sorry" in srch.lower()
+        rec["blocked"] = srch.split(" ", 1)[0] == "429"
         rec["ok"] = g_code.isdigit() and g_code not in ("000", "0000") or \
                     (yt.split(" ", 1)[0].isdigit() and not yt.startswith("000"))
         if do_trace and rec["ok"]:
