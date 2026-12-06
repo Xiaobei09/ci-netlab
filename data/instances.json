@@ -1,7 +1,140 @@
 {
- "updated_at": "2026-12-06T04:34:55Z",
+ "updated_at": "2026-12-06T12:06:05Z",
  "source": "discovery+subscription",
  "instances": [
+  {
+   "name": "104-5041",
+   "server": "104.20.45.141",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-7e7818beb9aa",
+   "path": "/stream/PANEL_ZEUS/7e7818beb9aafp=unsafe",
+   "sni": "razk50e1uvss.amirhoseyn-meshki.workers.dev",
+   "host": "razk50e1uvss.amirhoseyn-meshki.workers.dev",
+   "src": "github:Hidashimora/free-vpn-anti-rkn",
+   "status": "active",
+   "last_ok": "2026-12-06T12:06:05Z",
+   "last_test": "2026-12-06T12:06:05Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "104.28.160.46",
+    "colo": "SJC",
+    "loc": "FR"
+   }
+  },
+  {
+   "name": "104-5f4e",
+   "server": "104.20.0.89",
+   "port": 2053,
+   "uuid": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
+   "path": "/",
+   "sni": "farsnewsir.pages.dev",
+   "host": "farsnewsir.pages.dev",
+   "src": "aggregator:All_Configs_Sub.txt",
+   "status": "active",
+   "last_ok": "2026-12-06T12:06:05Z",
+   "last_test": "2026-12-06T12:06:05Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "104.28.167.64",
+    "colo": "LAX",
+    "loc": "US"
+   }
+  },
+  {
+   "name": "104-8895",
+   "server": "104.18.40.171",
+   "port": 443,
+   "uuid": "8895be79-9817-4011-b81a-14a35a3d328e",
+   "path": "/",
+   "sni": "wallweb-boi.pages.dev",
+   "host": "wallweb-boi.pages.dev",
+   "src": "github:Hidashimora/free-vpn-anti-rkn",
+   "status": "active",
+   "last_ok": "2026-12-06T12:06:05Z",
+   "last_test": "2026-12-06T12:06:05Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "104.28.155.210",
+    "colo": "SJC",
+    "loc": "US"
+   }
+  },
+  {
+   "name": "116-0bae",
+   "server": "116.204.164.17",
+   "port": 7443,
+   "uuid": "0baed386-770e-4e17-a6ca-24349e60903f",
+   "path": "/@Marisa_kristi",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "src": "github:kort0881/sbornik-vless",
+   "status": "active",
+   "last_ok": "2026-12-06T12:06:05Z",
+   "last_test": "2026-12-06T12:06:05Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "167.179.95.242",
+    "colo": "NRT",
+    "loc": "JP"
+   }
+  },
+  {
+   "name": "188-5f4e",
+   "server": "188.114.98.0",
+   "port": 443,
+   "uuid": "5f4e9bd0-4c9a-416b-92c3-ca43174728de",
+   "path": "/?TELEGRAM--MARAMBASHI--MARAMBASHI--MARAMBASHI--MARAMBASHI?ed=2560",
+   "sni": "farsnewsir.pages.dev",
+   "host": "farsnewsir.pages.dev",
+   "src": "aggregator:All_Configs_Sub.txt",
+   "status": "active",
+   "last_ok": "2026-12-06T12:06:05Z",
+   "last_test": "2026-12-06T12:06:05Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "104.28.160.7",
+    "colo": "LAX",
+    "loc": "US"
+   }
+  },
+  {
+   "name": "193-573b",
+   "server": "193.29.225.249",
+   "port": 4443,
+   "uuid": "573bd634-8fad-46bd-9d76-7828df6dd05f",
+   "path": "/@Marisa_kristi",
+   "sni": "o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev",
+   "host": "o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev",
+   "src": "github:kort0881/sbornik-vless",
+   "status": "active",
+   "last_ok": "2026-12-06T12:06:05Z",
+   "last_test": "2026-12-06T12:06:05Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "64.110.104.30",
+    "colo": "KIX",
+    "loc": "JP"
+   }
+  },
+  {
+   "name": "2-4872",
+   "server": "2.26.91.98",
+   "port": 1443,
+   "uuid": "487273f5-4aeb-4631-b197-2e169dffc285",
+   "path": "/@Marisa_kristi",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "src": "github:kort0881/sbornik-vless",
+   "status": "active",
+   "last_ok": "2026-12-06T12:06:05Z",
+   "last_test": "2026-12-06T12:06:05Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "167.179.95.242",
+    "colo": "NRT",
+    "loc": "JP"
+   }
+  },
   {
    "name": "6izx53eiuuzs-5041",
    "server": "6izx53eiuuzs.sandy-canyon-9143.workers.dev",
