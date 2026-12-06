@@ -8,10 +8,10 @@ relay's egress IP.
 
 ## Usage
 
-Most runs are triggered manually (`workflow_dispatch`); only
-`discover-edgetunnel.yml` has a daily schedule (`21:23Z`).  The daily
-full-pool production sweep lives in PCB's public `cn-e2e.yml`; this repo's
-`cn-e2e.yml` is a manual lab workflow.  Nothing runs on push.
+Every workflow is manual (`workflow_dispatch`); nothing runs on a schedule or
+on push.  The production sweep, instance discovery and subscription
+send-validate pipeline now run together in PCB's public `cn-e2e.yml`.  This
+repo keeps the legacy lab workflows for experiments only.
 
 ```bash
 # 1) probe relays: connectivity + real egress IP (entry -> exit mapping)
@@ -44,12 +44,14 @@ Note: `proxyip` entries are **relay/SNI IPs** (non-CF ASN + Cloudflare edge port
 
 ## Edgetunnel instance inventory (state branch)
 
-Two workflows share one persisted inventory on the `state` branch:
+The lab workflows still share a historical inventory on the `state` branch,
+but production no longer reads it.  PCB's `cn-e2e.yml` owns the live inventory
+under `quality/edgetunnel/` on its own `data` branch.
 
 | workflow | role |
 |---|---|
-| `discover-edgetunnel.yml` | daily: GitHub code/repo search + public subscription aggregators → parallel Xray verify (4 shards) → merge |
-| `cn-e2e.yml` | full CN-pool probe (100% attempted coverage gate measured against the pool file contents; rows outside the pool are ignored; partial sidecars are never published); its subscription job builds/validates the inventory and reuses it |
+| `discover-edgetunnel.yml` | manual: GitHub code/repo search + public subscription aggregators → parallel Xray verify (4 shards) → legacy `state` update |
+| `cn-e2e.yml` | manual: full CN-pool probe + subscription send-validate, legacy `state` update |
 
 State files:
 

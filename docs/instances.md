@@ -6,7 +6,9 @@ the subscription round-trip is the removal authority.
 
 Snapshot: **52 active nodes on 40 distinct workers**
 (plus 7 known-dead).  Built from session history, published
-`vless://` links, public subscriptions and daily GitHub/aggregator discovery.
+`vless://` links, public subscriptions and GitHub/aggregator discovery.
+This is the legacy lab snapshot; production inventory lives in PCB under
+`quality/edgetunnel/`.
 Nine of the 52 rows are different UUID credentials for the same
 `8n9qi6t-owl…workers.dev` deployment; the node count follows the stored
 identity `(endpoint, uuid, path)`, while the worker count is host-based.
@@ -86,7 +88,8 @@ better for coverage.  Such nodes stay `active` but carry a `note` in
 
 ## Discovery scope
 
-`scripts/discover_instances.py` runs daily at `21:23Z` and combines three
+`scripts/discover_instances.py` ran daily at `21:23Z` until 2026-12-06; the
+production copy now runs inside PCB's `cn-e2e.yml`.  It combines three
 sources:
 
 - GitHub code search: 12 fingerprint queries (8 broad + 4 quoted narrow), up to

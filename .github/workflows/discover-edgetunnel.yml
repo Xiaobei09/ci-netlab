@@ -1,10 +1,11 @@
 name: Edgetunnel instance discovery
 
-# Continuously discover public edgetunnel (CF Worker/Pages) deployments,
-# verify them with real Xray VLESS sessions in parallel shards, and persist the
-# result to the ``state`` branch.  The next CN-pool e2e run restores
-# ``data/validated-instances.json`` from that branch, so it never retries dead
-# workers and automatically picks up newly found ones.
+# Manual lab entry for edgetunnel (CF Worker/Pages) discovery experiments.
+#
+# R2283 follow-up: the production discovery/verify/persist pipeline now runs
+# inside PCB's ``cn-e2e.yml`` together with the send-CN probe and the
+# subscription round-trip.  This workflow no longer has a schedule; it stays
+# available for experiments that need the legacy ``state`` branch layout.
 on:
   workflow_dispatch:
     inputs:
@@ -25,8 +26,6 @@ on:
         type: boolean
         required: false
         default: true
-  schedule:
-    - cron: "23 21 * * *"
 
 permissions:
   contents: write
