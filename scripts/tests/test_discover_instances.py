@@ -379,6 +379,18 @@ class TestSearchParsing(unittest.TestCase):
         self.assertEqual(res.missed, [])
         self.assertEqual(m.call_count, 2)
 
+    def test_a_lower_total_on_one_page_does_not_stop_paging(self):
+        rows = "\n".join(f"o/r\tp{i}.txt\t" for i in range(100))
+        with patch.object(D, "gh",
+                          side_effect=[f"#total\t300\n{rows}",
+                                       f"#total\t150\n{rows}",
+                                       f"#total\t300\n{rows}"]) as m, \
+             patch.object(D.time, "sleep"):
+            res = D.code_search("q", 5)
+        self.assertEqual(len(res.items), 300)
+        self.assertEqual(res.total, 300)
+        self.assertEqual(m.call_count, 3)
+
     def test_transient_middle_page_is_returned_as_missed(self):
         rows = "\n".join(f"o/r\tp{i}.txt\t" for i in range(100))
         p1 = f"#total\t300\n{rows}"

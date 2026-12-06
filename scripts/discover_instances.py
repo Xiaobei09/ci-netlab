@@ -207,7 +207,9 @@ def code_search(query: str, pages: int,
         got, total = code_page(query, page, deadline)
         res.items += got
         if total is not None:
-            res.total = total
+            # Keep the largest total seen: a transient low count must not
+            # shorten the query and drop pages that still have results.
+            res.total = total if res.total is None else max(res.total, total)
         if page == 1 and not got and total is None:
             res.missed.append(page)
             break
