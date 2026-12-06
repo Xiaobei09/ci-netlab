@@ -235,7 +235,17 @@ jobs:
             mkdir -p data
             cp "$GITHUB_WORKSPACE/dist/validated-instances.json" data/validated-instances.json
             if [ -f "$GITHUB_WORKSPACE/dist/instances.json" ]; then
-              cp "$GITHUB_WORKSPACE/dist/instances.json" data/instances.json
+              if [ -f data/instances.json ]; then
+                # Discovery may have pushed new rows while this job probed.
+                # Apply only newer per-node statuses onto the freshly fetched
+                # state; copying the snapshot would drop those rows.
+                python3 "$GITHUB_WORKSPACE/scripts/merge_inventory_status.py" \
+                  --fresh data/instances.json \
+                  --snapshot "$GITHUB_WORKSPACE/dist/instances.json" \
+                  --out data/instances.json
+              else
+                cp "$GITHUB_WORKSPACE/dist/instances.json" data/instances.json
+              fi
             fi
             git add data
             if git diff --cached --quiet; then

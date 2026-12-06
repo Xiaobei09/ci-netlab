@@ -296,4 +296,7 @@ seven independent finds; 40 distinct worker hosts is the honest count.
    subset.
 4. `scripts/build_subscription.py` + `scripts/verify_subscription.py` do the
    base64 send -> receive -> probe round-trip and demote nodes that stopped
-   carrying traffic.
+   carrying traffic.  Because the e2e job probes for tens of minutes, its
+   result is applied with `scripts/merge_inventory_status.py`: only statuses
+   newer than the freshly fetched state are written, so rows discovered while
+   the job ran survive.
