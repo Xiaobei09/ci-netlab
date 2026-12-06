@@ -116,7 +116,8 @@ candidates, so flaky search responses cannot consume the whole 45-minute job.
 Queries that still return zero after the first pass get one second pass after
 a 30-second cool-down, because the CI failures are random and often clear.
 The second pass also retries individual pages that came back empty even though
-`total_count` said they existed.  Run `47651116607` exposed that loss mode:
+`total_count` said they existed, including pages missed while re-running a
+zero-yield query.  Run `47651116607` exposed that loss mode:
 three queries stopped at exactly 100 files and one at 300, and a later check of
 the first query's page 4 returned another 100 items (`total_count` 32608).
 Three quoted queries that saw 0 had totals of 55, 1006 and 18048 when checked
