@@ -82,10 +82,14 @@ Three active nodes use custom domains, which the old suffix-only filter could
 not see at all.
 
 The current budget is up to 1000 code-search files plus 700 tree files, three
-pool keys per candidate, and four verification shards.  Identity is
-`(server, uuid)`: the same Worker published on several edge ports is verified
-once, preferring 443.  Candidates present in the inventory or tested within 14
-days are skipped, so each run spends its probe budget on genuinely new nodes.
+pool keys per candidate, and four verification shards.  Identity is the VLESS
+request actually dialled: `(host/sni endpoint, uuid, path)`.  A Worker published
+behind several front IPs or edge ports is verified once, and a direct
+`*.workers.dev` name is preferred over a random front IP.  The same endpoint is
+also used to match the inventory and `seen-candidates.json`, so a front-IP row
+cannot re-test a Worker already stored under its direct name.  Candidates
+present in the inventory or tested within 14 days are skipped, so each run
+spends its probe budget on genuinely new nodes.
 
 ### Source audit (R2283)
 
@@ -97,6 +101,31 @@ days are skipped, so each run spends its probe budget on genuinely new nodes.
 | Aggregators `Epodonios`, `mfuu`, `aiboboxx`, `soroushmirzaei`, `Mahdi0024`, `vveg26` | removed 6 URLs | `0B` response (deleted/renamed repos) | dead, don't retry |
 | Aggregators `barry-far`, `Pawdroid`, `ripaojiedian`, `ALIILAPRO`, `ermaozi`, `ts-sf` | kept 6 URLs | non-zero response; mostly IP entries, few Worker links | keep as cheap breadth check |
 | Custom-domain frontends | added | 3 active nodes use custom domains with a CF `sni`/`host` | keep |
+
+### Measured yield
+
+Run `47644237393` (2026-12-06, the first run with the widened scope) verified
+2524 fresh rows and found **7 alive (0.28%), representing 5 distinct Workers**.
+The run had already started when the endpoint-dedupe fix landed, so it spent
+the old budget; a post-hoc dedupe of the same rows gives 1214 distinct probes,
+and all seven alive rows map to a probe that survives it.  The fix therefore
+halves probe spend without losing a find.
+
+| source | raw links | fresh rows | distinct probes | alive |
+|---|---:|---:|---:|---:|
+| `coldwater-10/V2ray-Config` (tree) | 4473 | 2016 | 837 | 0 |
+| `Hidashimora/free-vpn-anti-rkn` (tree) | 238 | 182 | 158 | 2 |
+| `kort0881/sbornik-vless` (tree) | 45 | 44 | 24 | 3 |
+| `vien97/Hi` (tree) | 86 | 68 | 43 | 0 |
+| `All_Configs_Sub.txt` (aggregator) | 85 | 54 | 37 | 2 |
+| other 15 sources | 287 | 160 | 115 | 0 |
+| **total** | **5214** | **2524** | **1214** | **7** |
+
+The raw-to-fresh gap is duplicate links; the fresh-to-probe gap is the
+endpoint identity (one Worker behind many front IPs).  `coldwater-10` supplied
+69% of the distinct probes for zero finds.  One zero run is not enough to
+retire a source, so it stays; if the next run repeats the pattern, cap it
+rather than drop it.
 
 A single zero-result code-search run is not enough to retire a query: GitHub
 search results vary between runs.  Removal requires repeated zero yield or a

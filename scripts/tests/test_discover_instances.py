@@ -114,6 +114,18 @@ class TestPortCollapse(unittest.TestCase):
         picked = D.one_per_worker(rows)
         self.assertEqual(len(picked), 1)
 
+    def test_mixed_case_cf_suffix_is_one_worker(self):
+        # Public subscriptions publish ``.Workers.Dev`` / ``.PAGES.dev``.
+        rows = [
+            {"server": "104.16.0.1", "port": 443, "uuid": UUID,
+             "host": "Edge.Workers.Dev", "sni": "Edge.Workers.Dev",
+             "path": "/"},
+            {"server": "104.16.0.2", "port": 2053, "uuid": UUID,
+             "host": "edge.workers.dev", "sni": "edge.workers.dev",
+             "path": "/"},
+        ]
+        self.assertEqual(len(D.one_per_worker(rows)), 1)
+
     def test_direct_worker_name_wins_over_front_ip(self):
         rows = [
             {"server": "1.2.3.4", "port": 443, "uuid": UUID,

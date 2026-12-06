@@ -22,9 +22,11 @@ Scope (R2283 audit)
 
 Outputs ``candidates.json``.  Candidates already present in the inventory or in
 ``seen-candidates.json`` (recently tested) are excluded, so every daily run
-spends its probe budget on genuinely new workers.  Identity is
-``(server, uuid)``: public subscriptions list the same Worker on several edge
-ports, and verifying each port again only burns probe budget.
+spends its probe budget on genuinely new workers.  Identity is the VLESS
+request actually dialled: ``(host/sni endpoint, uuid, path)``.  Public
+subscriptions list the same Worker behind many front IPs and edge ports; those
+collapse to one probe, and a direct ``*.workers.dev`` name is preferred over a
+random front IP.
 """
 from __future__ import annotations
 
