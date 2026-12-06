@@ -474,6 +474,12 @@ def interleave(batches: list[list[tuple]]) -> list[tuple]:
     return out
 
 
+def empty_queries(counts: dict[str, int],
+                  queries: list[str]) -> list[str]:
+    """Queries that ran in the first pass but produced no files."""
+    return [q for q in queries if q in counts and counts[q] == 0]
+
+
 def select_files(code_files: list[tuple],
                  tree_files: list[tuple],
                  max_code: int, max_tree: int) -> list[tuple]:
@@ -560,6 +566,21 @@ def main() -> int:
         code_query_files[q] = len(got)
         code_batches.append(got)
         time.sleep(7)
+    retry = empty_queries(code_query_files, CODE_QUERIES)
+    if retry and time.monotonic() + 30 <= search_deadline:
+        print(f"second pass for {len(retry)} empty queries", flush=True)
+        time.sleep(30)
+        for q in retry:
+            if time.monotonic() > search_deadline:
+                print("code-search budget exhausted in second pass",
+                      flush=True)
+                break
+            got = code_search(q, max(1, args.pages), deadline=search_deadline)
+            print(f"code {q!r} second pass: {len(got)} files", flush=True)
+            if got:
+                code_query_files[q] = len(got)
+                code_batches.append(got)
+            time.sleep(7)
     code_files = interleave(code_batches)
 
     repo_meta: dict[str, str] = {}

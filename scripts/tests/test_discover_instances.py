@@ -200,6 +200,16 @@ class TestInterleave(unittest.TestCase):
         self.assertEqual(D.interleave([]), [])
 
 
+class TestEmptyQueries(unittest.TestCase):
+    def test_only_zero_yield_queries_are_retried(self):
+        counts = {"a": 100, "b": 0, "c": 0}
+        self.assertEqual(D.empty_queries(counts, ["a", "b", "c", "d"]),
+                         ["b", "c"])
+
+    def test_nothing_to_retry_when_all_queries_yielded(self):
+        self.assertEqual(D.empty_queries({"a": 10}, ["a"]), [])
+
+
 class TestRepoTree(unittest.TestCase):
     def test_readme_is_kept_alongside_high_score_files(self):
         tree = "\n".join(["README.md", "subs/vless_001.txt",

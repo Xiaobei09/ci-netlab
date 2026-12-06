@@ -97,6 +97,8 @@ and four verification shards.  Per-query hits are round-robined before the
 search has a 25-minute wall-clock budget (`--code-budget`); when it is
 exhausted the remaining queries are skipped and the job still uploads partial
 candidates, so flaky search responses cannot consume the whole 45-minute job.
+Queries that still return zero after the first pass get one second pass after
+a 30-second cool-down, because the CI failures are random and often clear.
 Fresh candidates are ranked before verification
 by direct Worker name, cross-source/front-IP repetition, edgetunnel path hints,
 and repository push age.  Code-search hits carry no push date, so the repos
