@@ -38,3 +38,33 @@ gh run view -R Xiaobei09/ci-netlab <run-id> --log
 
 Note: `proxyip` entries are **relay/SNI IPs** (non-CF ASN + Cloudflare edge ports), so `curl -x`
 (CONNECT) is the wrong test and reports 0 usable — use `--connect-to` or hosts-based force-resolve.
+
+## Edgetunnel instance inventory (state branch)
+
+Two workflows share one persisted inventory on the `state` branch:
+
+| workflow | role |
+|---|---|
+| `discover-edgetunnel.yml` | daily: GitHub code/repo search + public subscription aggregators → parallel Xray verify (4 shards) → merge |
+| `cn-e2e.yml` | full CN-pool probe; its subscription job builds/validates the inventory and reuses it |
+
+State files:
+
+- `data/instances.json` — full inventory (`active` / `dead`), never loses known workers
+- `data/validated-instances.json` — active subset, what probes actually consume
+- `data/seen-candidates.json` — recently tested candidates (dedupe, 30-day TTL)
+
+```bash
+# discover + verify + persist
+gh workflow run discover-edgetunnel.yml -R Xiaobei09/ci-netlab --ref main -f pages=1 -f threads=6 -f keys=2
+
+# full pool e2e (uses state/data/validated-instances.json automatically)
+gh workflow run cn-e2e.yml -R Xiaobei09/ci-netlab --ref main \
+  -f source='https://raw.githubusercontent.com/Xiaobei09/proxyip/c00b4b04a8601f01f27422e5b1a85efeea2c3901/data/valid/all_cn.txt' \
+  -f shards=10 -f threads=6 -f mode=entry -f limit=0 -f trace=1
+```
+
+A worker is `active` only after a real VLESS/WS Xray session reaches Google and
+returns a non-`000` HTTP code. The subscription round-trip (build → base64 →
+decode → probe) is the removal authority: discovery never demotes an active
+worker on a single pool-key failure.
