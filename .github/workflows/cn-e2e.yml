@@ -5,6 +5,11 @@ name: CN edgetunnel e2e + subscription
 # supplies SNI/Host/path/uuid.  In parallel it runs the subscription
 # send -> receive -> verify pipeline and persists the validated instance list
 # to the ``state`` branch so the next send-to-China run reuses proven nodes.
+#
+# R2283: the daily production sweep moved to PCB's public ``cn-e2e.yml``
+# (sidecar written straight to the PCB data branch).  This lab workflow keeps
+# its manual trigger only: use it for probe experiments and subscription
+# verification, not for the daily sidecar refresh.
 on:
   workflow_dispatch:
     inputs:
@@ -40,10 +45,6 @@ on:
         description: "comma-separated instance names; blank = every active instance"
         required: false
         default: ""
-  schedule:
-    # Daily full-pool sweep; the 24h sidecar TTL needs a fresh 100% run.
-    - cron: "23 2 * * *"
-
 permissions:
   contents: read
 
