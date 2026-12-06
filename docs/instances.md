@@ -102,7 +102,11 @@ spends its probe budget on genuinely new nodes.
 | Aggregators `barry-far`, `Pawdroid`, `ripaojiedian`, `ALIILAPRO`, `ermaozi`, `ts-sf` | kept 6 URLs | non-zero response; mostly IP entries, few Worker links | keep as cheap breadth check |
 | Custom-domain frontends | added | 3 active nodes use custom domains with a CF `sni`/`host` | keep |
 
-### Measured yield
+A single zero-result code-search run is not enough to retire a query: GitHub
+search results vary between runs.  Removal requires repeated zero yield or a
+hard failure (dead URL, `0B`, invalid scheme).
+
+#### Measured yield
 
 Run `47644237393` (2026-12-06, the first run with the widened scope) verified
 2524 fresh rows and found **7 alive (0.28%), representing 5 distinct Workers**.
@@ -126,10 +130,6 @@ endpoint identity (one Worker behind many front IPs).  `coldwater-10` supplied
 69% of the distinct probes for zero finds.  One zero run is not enough to
 retire a source, so it stays; if the next run repeats the pattern, cap it
 rather than drop it.
-
-A single zero-result code-search run is not enough to retire a query: GitHub
-search results vary between runs.  Removal requires repeated zero yield or a
-hard failure (dead URL, `0B`, invalid scheme).
 
 ## Pipeline
 
