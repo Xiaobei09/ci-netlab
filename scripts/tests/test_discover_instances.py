@@ -302,19 +302,37 @@ def iso_days_ago(days: int) -> str:
     return ts.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+class TestExpectedPages(unittest.TestCase):
+    def test_zero_results_means_one_page(self):
+        self.assertEqual(D.expected_pages(0, 5), 1)
+
+    def test_partial_page_is_the_last(self):
+        self.assertEqual(D.expected_pages(55, 5), 1)
+        self.assertEqual(D.expected_pages(100, 5), 1)
+
+    def test_a_second_page_is_expected_above_one_hundred(self):
+        self.assertEqual(D.expected_pages(101, 5), 2)
+
+    def test_caller_page_cap_wins(self):
+        self.assertEqual(D.expected_pages(1006, 5), 5)
+
+    def test_github_serves_at_most_ten_pages(self):
+        self.assertEqual(D.expected_pages(5000, 20), 10)
+
+
 class TestSearchParsing(unittest.TestCase):
     def test_code_search_parses_repo_path_and_push_date(self):
         out = ("owner/repo\tsubs/a.txt\t2026-12-01T00:00:00Z\n"
                "owner/repo\tsubs/b.txt\t2026-11-01T00:00:00Z\n")
         with patch.object(D, "gh", return_value=out):
-            rows = D.code_search("q", 1)
+            rows = D.code_search("q", 1).items
         self.assertEqual(rows[0], ("owner/repo", "subs/a.txt",
                                    "2026-12-01T00:00:00Z"))
         self.assertEqual(len(rows), 2)
 
     def test_code_search_survives_a_missing_push_date(self):
         with patch.object(D, "gh", return_value="owner/repo\tsubs/a.txt\n"):
-            rows = D.code_search("q", 1)
+            rows = D.code_search("q", 1).items
         self.assertEqual(rows, [("owner/repo", "subs/a.txt", "")])
 
     def test_repo_search_parses_name_and_push_date(self):
@@ -328,22 +346,57 @@ class TestSearchParsing(unittest.TestCase):
         out = "owner/repo\tsubs/a.txt\t2026-12-01T00:00:00Z\n"
         with patch.object(D, "gh", side_effect=["", out]), \
              patch.object(D.time, "sleep"):
-            rows = D.code_search("q", 1)
+            rows = D.code_search("q", 1).items
         self.assertEqual(len(rows), 1)
 
     def test_three_empty_pages_mean_zero(self):
         with patch.object(D, "gh", return_value="") as m, \
              patch.object(D.time, "sleep"):
-            rows = D.code_search("q", 1)
-        self.assertEqual(rows, [])
+            res = D.code_search("q", 1)
+        self.assertEqual(res.items, [])
+        self.assertEqual(res.missed, [1])
         self.assertEqual(m.call_count, 3)
+
+    def test_total_count_stops_paging_after_one_page(self):
+        out = "#total\t100\n" + "\n".join(f"o/r\tp{i}.txt\t"
+                                          for i in range(100))
+        with patch.object(D, "gh", return_value=out) as m, \
+             patch.object(D.time, "sleep"):
+            res = D.code_search("q", 5)
+        self.assertEqual(len(res.items), 100)
+        self.assertEqual(res.total, 100)
+        self.assertEqual(m.call_count, 1)
+
+    def test_total_count_keeps_paging_to_the_last_page(self):
+        p1 = "#total\t150\n" + "\n".join(f"o/r\tp{i}.txt\t"
+                                         for i in range(100))
+        p2 = "#total\t150\n" + "\n".join(f"o/r\tq{i}.txt\t"
+                                         for i in range(50))
+        with patch.object(D, "gh", side_effect=[p1, p2]) as m, \
+             patch.object(D.time, "sleep"):
+            res = D.code_search("q", 5)
+        self.assertEqual(len(res.items), 150)
+        self.assertEqual(res.missed, [])
+        self.assertEqual(m.call_count, 2)
+
+    def test_transient_middle_page_is_returned_as_missed(self):
+        rows = "\n".join(f"o/r\tp{i}.txt\t" for i in range(100))
+        p1 = f"#total\t300\n{rows}"
+        p3 = f"#total\t300\n{rows}"
+        with patch.object(D, "gh",
+                          side_effect=[p1, "", "", "", p3]) as m, \
+             patch.object(D.time, "sleep"):
+            res = D.code_search("q", 5)
+        self.assertEqual(len(res.items), 200)
+        self.assertEqual(res.missed, [2])
+        self.assertEqual(m.call_count, 5)
 
     def test_expired_deadline_skips_retries(self):
         with patch.object(D, "gh", return_value="") as m, \
              patch.object(D.time, "monotonic", return_value=2000), \
              patch.object(D.time, "sleep"):
-            rows = D.code_search("q", 1, deadline=1000)
-        self.assertEqual(rows, [])
+            res = D.code_search("q", 1, deadline=1000)
+        self.assertEqual(res.items, [])
         self.assertEqual(m.call_count, 1)
 
     def test_deadline_stops_before_the_second_page(self):
@@ -351,8 +404,8 @@ class TestSearchParsing(unittest.TestCase):
         with patch.object(D, "gh", return_value=out) as m, \
              patch.object(D.time, "monotonic", return_value=2000), \
              patch.object(D.time, "sleep"):
-            rows = D.code_search("q", 5, deadline=1000)
-        self.assertEqual(len(rows), 100)
+            res = D.code_search("q", 5, deadline=1000)
+        self.assertEqual(len(res.items), 100)
         self.assertEqual(m.call_count, 1)
 
 

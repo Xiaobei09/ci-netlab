@@ -41,6 +41,7 @@ import time
 import urllib.parse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -123,49 +124,106 @@ def gh(args: list[str], retries: int = 3) -> str:
     return ""
 
 
+#: GitHub code search serves at most 1000 results (10 pages) per query.
+CODE_MAX_RESULTS = 1000
+CODE_MAX_PAGES = 10
+
+
+def expected_pages(total: int, pages: int) -> int:
+    """Number of pages a query can still serve, bounded by ``pages``."""
+    if total <= 0:
+        return 1
+    return max(1, min(pages, CODE_MAX_PAGES,
+                      (min(total, CODE_MAX_RESULTS) + 99) // 100))
+
+
+@dataclass
+class CodeSearch:
+    items: list[tuple[str, str, str]] = field(default_factory=list)
+    total: int | None = None
+    #: Pages that failed after all retries while still inside ``total``.
+    missed: list[int] = field(default_factory=list)
+
+
+def code_page(query: str, page: int,
+              deadline: float | None = None
+              ) -> tuple[list[tuple[str, str, str]], int | None]:
+    """Fetch one page, returning ``(items, total_count)``.
+
+    ``total_count`` comes from GitHub itself, so an empty page inside the
+    reported range is a transient failure rather than the end of the results.
+    ``None`` means the request never succeeded and the page needs a retry.
+    """
+    for attempt in range(3):
+        out = gh(["api", "-X", "GET", "search/code", "-f", f"q={query}",
+                  "-f", "per_page=100", "-f", f"page={page}",
+                  "--jq", '.total_count as $t | "#total\t\\($t)", '
+                          '(.items[]|.repository.full_name+"\t"+.path+"\t"'
+                          '+(.repository.pushed_at // ""))'])
+        got: list[tuple[str, str, str]] = []
+        total: int | None = None
+        for x in out.splitlines():
+            if x.startswith("#total\t"):
+                try:
+                    total = int(x.split("\t", 1)[1])
+                except ValueError:
+                    total = None
+                continue
+            parts = x.split("\t", 2)
+            if len(parts) >= 2 and "/" in parts[0]:
+                got.append((parts[0], parts[1],
+                            parts[2] if len(parts) > 2 else ""))
+        if total is not None or got:
+            return got, total
+        if attempt < 2:
+            if deadline is not None and time.monotonic() > deadline:
+                break
+            wait = 15 * (attempt + 1)
+            print(f"code {query!r} page {page}: empty, retry in {wait}s",
+                  flush=True)
+            time.sleep(wait)
+    return [], None
+
+
 def code_search(query: str, pages: int,
-                deadline: float | None = None
-                ) -> list[tuple[str, str, str]]:
-    """Return ``(repo, path, pushed_at)`` for each code-search hit.
+                deadline: float | None = None) -> CodeSearch:
+    """Collect ``(repo, path, pushed_at)`` hits across the query's pages.
 
     GitHub sometimes answers with an empty page (secondary limit or search
     timeout).  Two retries (15s/30s) tell that apart from a genuinely empty
-    result, so a single flaky run cannot retire a query.  ``deadline`` is a
-    ``time.monotonic()`` value; once passed, paging and retries stop so the job
-    still uploads a partial candidate list instead of timing out.
+    result; ``total_count`` then says whether the page was expected at all.
+    A still-empty page inside the expected range is recorded in ``missed`` so
+    the caller can retry just that page after a cool-down, instead of losing
+    the rest of the query.  ``deadline`` is a ``time.monotonic()`` value; once
+    passed, paging and retries stop so the job still uploads a partial
+    candidate list instead of timing out.
     """
-    items: list[tuple[str, str, str]] = []
+    res = CodeSearch()
     for page in range(1, pages + 1):
         if page > 1 and deadline is not None and time.monotonic() > deadline:
             print(f"code {query!r}: budget exhausted at page {page}",
                   flush=True)
             break
-        got: list[tuple[str, str, str]] = []
-        for attempt in range(3):
-            out = gh(["api", "-X", "GET", "search/code", "-f", f"q={query}",
-                      "-f", "per_page=100", "-f", f"page={page}",
-                      "--jq", '.items[]|.repository.full_name+"\t"+.path+"\t"'
-                              '+(.repository.pushed_at // "")'])
-            got = []
-            for x in out.splitlines():
-                parts = x.split("\t", 2)
-                if len(parts) >= 2 and "/" in parts[0]:
-                    got.append((parts[0], parts[1],
-                                parts[2] if len(parts) > 2 else ""))
-            if got:
-                break
-            if attempt < 2:
-                if deadline is not None and time.monotonic() > deadline:
-                    break
-                wait = 15 * (attempt + 1)
-                print(f"code {query!r} page {page}: empty, retry in {wait}s",
-                      flush=True)
-                time.sleep(wait)
-        items += got
-        if len(got) < 100:
+        got, total = code_page(query, page, deadline)
+        res.items += got
+        if total is not None:
+            res.total = total
+        if page == 1 and not got and total is None:
+            res.missed.append(page)
             break
+        if res.total is not None:
+            if page >= expected_pages(res.total, pages):
+                break
+            if not got:
+                res.missed.append(page)
+        else:
+            if not got:
+                res.missed.append(page)
+                break
+            if len(got) < 100:
+                break
         time.sleep(7)
-    return items
+    return res
 
 
 def repo_search(query: str, limit: int) -> list[tuple[str, str]]:
@@ -518,6 +576,7 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--seen-ttl-days", type=int, default=14)
     ap.add_argument("--code-budget", type=int, default=1500)
+    ap.add_argument("--retry-pages", type=int, default=12)
     ap.add_argument("--custom-frontends", action=argparse.BooleanOptionalAction,
                     default=True,
                     help="accept custom domains whose sni/host is a CF name")
@@ -555,32 +614,67 @@ def main() -> int:
 
     code_batches: list[list[tuple]] = []
     code_query_files: dict[str, int] = {}
+    missed_by_query: dict[str, list[int]] = {}
     search_deadline = time.monotonic() + max(0, args.code_budget)
     for q in CODE_QUERIES:
         if time.monotonic() > search_deadline:
             print("code-search budget exhausted; skipping remaining queries",
                   flush=True)
             break
-        got = code_search(q, max(1, args.pages), deadline=search_deadline)
-        print(f"code {q!r}: {len(got)} files", flush=True)
-        code_query_files[q] = len(got)
-        code_batches.append(got)
+        res = code_search(q, max(1, args.pages), deadline=search_deadline)
+        print(f"code {q!r}: {len(res.items)} files"
+              + (f", missed pages {res.missed}" if res.missed else ""),
+              flush=True)
+        code_query_files[q] = len(res.items)
+        code_batches.append(res.items)
+        if res.missed:
+            missed_by_query[q] = res.missed
         time.sleep(7)
     retry = empty_queries(code_query_files, CODE_QUERIES)
-    if retry and time.monotonic() + 30 <= search_deadline:
-        print(f"second pass for {len(retry)} empty queries", flush=True)
+    missed = {q: p for q, p in missed_by_query.items()
+              if p and q not in retry}
+    missed_count = sum(len(v) for v in missed.values())
+    if (retry or missed_count) and time.monotonic() + 30 <= search_deadline:
+        print(f"second pass: {len(retry)} empty queries, "
+              f"{missed_count} missed pages", flush=True)
         time.sleep(30)
+        # Leave time for the repository-tree census and the file fetches even
+        # when the main search itself finished early.
+        second_deadline = min(search_deadline, time.monotonic() + 480)
         for q in retry:
-            if time.monotonic() > search_deadline:
+            if time.monotonic() > second_deadline:
                 print("code-search budget exhausted in second pass",
                       flush=True)
                 break
-            got = code_search(q, max(1, args.pages), deadline=search_deadline)
-            print(f"code {q!r} second pass: {len(got)} files", flush=True)
-            if got:
-                code_query_files[q] = len(got)
-                code_batches.append(got)
+            res = code_search(q, max(1, args.pages),
+                              deadline=second_deadline)
+            print(f"code {q!r} second pass: {len(res.items)} files"
+                  + (f", missed pages {res.missed}" if res.missed else ""),
+                  flush=True)
+            if res.items:
+                code_query_files[q] = len(res.items)
+                code_batches.append(res.items)
             time.sleep(7)
+        budget = max(0, args.retry_pages)
+        for q, plist in missed.items():
+            if budget <= 0 or time.monotonic() > second_deadline:
+                break
+            recovered: list[tuple] = []
+            for page in plist:
+                if budget <= 0 or time.monotonic() > second_deadline:
+                    break
+                got, _total = code_page(q, page, second_deadline)
+                budget -= 1
+                print(f"code {q!r} page {page} second pass: {len(got)} files",
+                      flush=True)
+                recovered += got
+                time.sleep(7)
+            if recovered:
+                code_query_files[q] += len(recovered)
+                code_batches.append(recovered)
+        if budget <= 0:
+            print(f"page-retry budget used up ({args.retry_pages})",
+                  flush=True)
     code_files = interleave(code_batches)
 
     repo_meta: dict[str, str] = {}

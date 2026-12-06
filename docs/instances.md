@@ -4,20 +4,32 @@ Inventory for the e2e probe and for the subscription send-validate pipeline.
 A node is `active` only after a real Xray VLESS/WS session reached Google;
 the subscription round-trip is the removal authority.
 
-Snapshot: **42 active nodes on 37 distinct workers**
+Snapshot: **52 active nodes on 40 distinct workers**
 (plus 7 known-dead).  Built from session history, published
 `vless://` links, public subscriptions and daily GitHub/aggregator discovery.
+Nine of the 52 rows are different UUID credentials for the same
+`8n9qi6t-owl…workers.dev` deployment; the node count follows the stored
+identity `(endpoint, uuid, path)`, while the worker count is host-based.
 
 | name | server | source | status |
 |---|---|---|---|
+| 103-3930 | `103.201.130.126:443` → `tt-9nz.pages.dev` | github:curzydj8/v2ray-confighub | active |
 | 104-5041 | `104.20.45.141:443` → `razk50e1uvss.amirhoseyn-meshki.workers.dev` | github:Hidashimora/free-vpn-anti-rkn | active |
 | 104-5f4e | `104.20.0.89:2053` → `farsnewsir.pages.dev` | aggregator:All_Configs_Sub.txt | active |
 | 104-8895 | `104.18.40.171:443` → `wallweb-boi.pages.dev` | github:Hidashimora/free-vpn-anti-rkn | active |
+| 116-0027 | `116.204.164.27:7443` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:Argh73/VpnConfigCollector | active |
 | 116-0bae | `116.204.164.17:7443` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:kort0881/sbornik-vless | active |
+| 116-dcd0 | `116.204.164.30:7443` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:Argh73/VpnConfigCollector | active |
+| 128-87e7 | `128.241.25.215:30036` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:Hidashimora/free-vpn-anti-rkn | active |
+| 146-d38f | `146.190.124.36:74` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:hee1310/ZnJlZW5vZGVz | active |
+| 172-4370 | `172.67.157.34:80` → `worker-raspy-brook-56e8.c6fdd365ba5e8d.workers.Dev` | github:w1770946466/Auto_proxy | active |
 | 188-5f4e | `188.114.98.0:443` → `farsnewsir.pages.dev` | aggregator:All_Configs_Sub.txt | active |
 | 193-573b | `193.29.225.249:4443` → `o-85ley6knn8ut.6nvkygqh144t7xtdyvh0y3o4gzo3ujhnk8n.workers.dev` | github:kort0881/sbornik-vless | active |
 | 2-4872 | `2.26.91.98:1443` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:kort0881/sbornik-vless | active |
+| 45-e46a | `45.147.44.110:8082` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:Argh73/VpnConfigCollector | active |
 | 6izx53eiuuzs-5041 | `6izx53eiuuzs.sandy-canyon-9143.workers.dev:443` | github:kort0881/sbornik-vless | active |
+| 79-f346 | `79.137.199.52:21` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:Hidashimora/free-vpn-anti-rkn | active |
+| 84-dc83 | `84.22.150.239:444` → `8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev` | github:Argh73/VpnConfigCollector | active |
 | broad-haze | `broad-haze-ac0b.papeto1615.workers.dev:443` | history+sub | active |
 | c7zq8 | `c7zq8neuuycs.shahincrow05.workers.dev:443` | history | active |
 | ccbduel | `ccbduel.pages.dev:443` | history+sub | active |
@@ -55,6 +67,7 @@ Snapshot: **42 active nodes on 37 distinct workers**
 | web-tomcat | `web-tomcat.pages.dev:443` | github-code-search | active |
 | working-c9db | `working.betti1.workers.dev:2053` | github:kort0881/sbornik-vless | **dead** |
 | woxoda | `woxoda.pages.dev:443` | history+sub | active |
+| www-ec23 | `www.speedtest.net:443` → `wallweb4.pages.dev` | github:Hidashimora/free-vpn-anti-rkn | active |
 | xstack | `xstack.mahanfixe.workers.dev:443` | github-code-search | active |
 | yamali | `yamali.pages.dev:443` | history+sub | active |
 | yongge | `yongge-6io.pages.dev:443` | history | active |
@@ -77,7 +90,10 @@ better for coverage.  Such nodes stay `active` but carry a `note` in
 sources:
 
 - GitHub code search: 12 fingerprint queries (8 broad + 4 quoted narrow), up to
-  5 pages each; an empty page is retried twice (15s/30s).
+  5 pages each; an empty page is retried twice (15s/30s).  `total_count` from
+  the same response says whether the page was expected, so a transient empty
+  page no longer ends the query; the page is retried in a bounded second pass
+  (at most 12 pages).
 - GitHub repository search: 4 queries, first 120 repos; each tree is enumerated
   and the best 20 files per repo are fetched, plus `README.md`.
 - Six live public aggregators (the other six in the old list returned `0B`).
@@ -99,6 +115,13 @@ exhausted the remaining queries are skipped and the job still uploads partial
 candidates, so flaky search responses cannot consume the whole 45-minute job.
 Queries that still return zero after the first pass get one second pass after
 a 30-second cool-down, because the CI failures are random and often clear.
+The second pass also retries individual pages that came back empty even though
+`total_count` said they existed.  Run `47651116607` exposed that loss mode:
+three queries stopped at exactly 100 files and one at 300, and a later check of
+the first query's page 4 returned another 100 items (`total_count` 32608).
+Three quoted queries that saw 0 had totals of 55, 1006 and 18048 when checked
+later, confirming that the empty pages were transient.  Recovery is capped at 12 pages and 480
+seconds so it cannot consume the tree census or the 45-minute job timeout.
 Fresh candidates are ranked before verification
 by direct Worker name, cross-source/front-IP repetition, edgetunnel path hints,
 and repository push age.  Code-search hits carry no push date, so the repos
@@ -171,6 +194,44 @@ endpoint identity (one Worker behind many front IPs).  `coldwater-10` supplied
 69% of the distinct probes for zero finds.  One zero run is not enough to
 retire a source, so it stays; if the next run repeats the pattern, cap it
 rather than drop it.
+
+Run `47651116607` was the first with the seen-TTL fix and did not need the
+600-per-source cap:
+
+```text
+scanned       11921
+unique workers 3335
+skipped_known    36
+skipped_seen   1696   # was 0 before 8ed81c3
+fresh          1603
+deferred          0
+selected       1603
+```
+
+It verified **10 alive routes (0.62%)**, 2.2× the previous run's 0.28%: three
+new Worker hostnames (`tt-9nz.pages.dev`, `wallweb4.pages.dev`,
+`worker-raspy-brook…workers.dev`) plus seven more UUID credentials on the
+already-known `8n9qi6t-owl…workers.dev` deployment.  The merged state is 59
+inventory rows: 52 active / 7 dead, 40 distinct worker hosts, 4318 `seen`
+entries.
+
+| source | fresh rows | alive |
+|---|---:|---:|
+| `Supprise0901/fetchNodes` | 369 | 0 |
+| `Argh73/VpnConfigCollector` | 222 | 4 |
+| `kofukuDESU/IPextract` | 131 | 0 |
+| `vpnineh/v1` | 102 | 0 |
+| `hee1310/ZnJlZW5vZGVz` | 94 | 1 |
+| `Hidashimora/free-vpn-anti-rkn` | 92 | 3 |
+| `pie-with-jam/PulseProxy` | 83 | 0 |
+| other 42 sources | 510 | 2 |
+| **total** | **1603** | **10** |
+
+`Supprise0901/fetchNodes` is the new zero-yield volume source (23% of fresh
+rows); like `coldwater-10`, one zero run does not justify removal, so it stays
+and is capped if the next run repeats.  The broad aggregators that dominate
+row counts are mostly dead configs; the finds again came from smaller, more
+focused repositories.
 
 ## Pipeline
 
