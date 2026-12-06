@@ -1,0 +1,2168 @@
+{
+ "updated_at": "2026-12-06T03:22:59Z",
+ "seen": {
+  "6izx53eiuuzs.sandy-canyon-9143.workers.dev|443|50414e45-4c5f-5a45-5553-17877f908191": {
+   "server": "6izx53eiuuzs.sandy-canyon-9143.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-17877f908191",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "dry-snow-82af.xncncnxnnsnz.workers.dev|8443|70bd7e36-518b-4ff7-a185-9085d220bdda": {
+   "server": "dry-snow-82af.xncncnxnnsnz.workers.dev",
+   "port": 8443,
+   "uuid": "70bd7e36-518b-4ff7-a185-9085d220bdda",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "floral-grass-aa1e.dianawpewpek1.workers.dev|8443|9047219a-470f-4a3f-b319-1178ae1a3c87": {
+   "server": "floral-grass-aa1e.dianawpewpek1.workers.dev",
+   "port": 8443,
+   "uuid": "9047219a-470f-4a3f-b319-1178ae1a3c87",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "floral-grass-aa1e.dianawpewpek1.workers.dev|2083|9047219a-470f-4a3f-b319-1178ae1a3c87": {
+   "server": "floral-grass-aa1e.dianawpewpek1.workers.dev",
+   "port": 2083,
+   "uuid": "9047219a-470f-4a3f-b319-1178ae1a3c87",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "meno-vmrb.mobi-h9b3uq.workers.dev|443|e6de38f0-9355-4a86-ac71-078919253448": {
+   "server": "meno-vmrb.mobi-h9b3uq.workers.dev",
+   "port": 443,
+   "uuid": "e6de38f0-9355-4a86-ac71-078919253448",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "panel-silence.oosadra09.workers.dev|8443|f32fc60c-e3ae-46da-9386-99a77221a72d": {
+   "server": "panel-silence.oosadra09.workers.dev",
+   "port": 8443,
+   "uuid": "f32fc60c-e3ae-46da-9386-99a77221a72d",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "proxy-34l.pages.dev|2087|40af9131-d540-448a-bc56-5bba147a1dc3": {
+   "server": "proxy-34l.pages.dev",
+   "port": 2087,
+   "uuid": "40af9131-d540-448a-bc56-5bba147a1dc3",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "soki-pbvh.gizav-ya55m8.workers.dev|2083|187eea71-1e39-458a-a4c3-a0d2a9b53eea": {
+   "server": "soki-pbvh.gizav-ya55m8.workers.dev",
+   "port": 2083,
+   "uuid": "187eea71-1e39-458a-a4c3-a0d2a9b53eea",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "soki-pbvh.gizav-ya55m8.workers.dev|2087|187eea71-1e39-458a-a4c3-a0d2a9b53eea": {
+   "server": "soki-pbvh.gizav-ya55m8.workers.dev",
+   "port": 2087,
+   "uuid": "187eea71-1e39-458a-a4c3-a0d2a9b53eea",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "working.betti1.workers.dev|2053|c9dbf14a-cf9c-4faf-97ee-52fc460b3edc": {
+   "server": "working.betti1.workers.dev",
+   "port": 2053,
+   "uuid": "c9dbf14a-cf9c-4faf-97ee-52fc460b3edc",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "005.inc-electrocell-001-005-803.workers.dev|443|1ef3cee6-4b96-424b-9b46-fdf01927581d": {
+   "server": "005.inc-electrocell-001-005-803.workers.dev",
+   "port": 443,
+   "uuid": "1ef3cee6-4b96-424b-9b46-fdf01927581d",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "025.electrocellco-cf-025.workers.dev|2053|0b93fd13-de5c-4ca5-8530-435bfa2a0955": {
+   "server": "025.electrocellco-cf-025.workers.dev",
+   "port": 2053,
+   "uuid": "0b93fd13-de5c-4ca5-8530-435bfa2a0955",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "0406.infinityconfig7.workers.dev|443|d682c8f4-e719-577e-cbe9-2e5b00000000": {
+   "server": "0406.infinityconfig7.workers.dev",
+   "port": 443,
+   "uuid": "d682c8f4-e719-577e-cbe9-2e5b00000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "0406.infinityconfig7.workers.dev|2053|d682c8f4-e719-577e-cbe9-2e5b00000001": {
+   "server": "0406.infinityconfig7.workers.dev",
+   "port": 2053,
+   "uuid": "d682c8f4-e719-577e-cbe9-2e5b00000001",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "0wznu8e3ut0s.q2znzkeiurys.workers.dev|8443|50414e45-4c5f-5a45-5553-f277a169a331": {
+   "server": "0wznu8e3ut0s.q2znzkeiurys.workers.dev",
+   "port": 8443,
+   "uuid": "50414e45-4c5f-5a45-5553-f277a169a331",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "1yzgvfefu6qs.mosinp777.workers.dev|2083|50414e45-4c5f-5a45-5553-41d0125eaa85": {
+   "server": "1yzgvfefu6qs.mosinp777.workers.dev",
+   "port": 2083,
+   "uuid": "50414e45-4c5f-5a45-5553-41d0125eaa85",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "1yzgvfefu6qs.mosinp777.workers.dev|2053|50414e45-4c5f-5a45-5553-41d0125eaa85": {
+   "server": "1yzgvfefu6qs.mosinp777.workers.dev",
+   "port": 2053,
+   "uuid": "50414e45-4c5f-5a45-5553-41d0125eaa85",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "1yzgvfefu6qs.mosinp777.workers.dev|443|50414e45-4c5f-5a45-5553-41d0125eaa85": {
+   "server": "1yzgvfefu6qs.mosinp777.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-41d0125eaa85",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "20fb0424.bpb-worker-panel-1xd.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "20fb0424.bpb-worker-panel-1xd.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "23spt.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "23spt.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "7x70yyvt7eqotx-iq9n3rjt1xn1jwkh9.asdfsafdsaf.workers.dev|2053|401d950d-4f5c-45c7-bf44-8b69acf35f6f": {
+   "server": "7x70yyvt7eqotx-iq9n3rjt1xn1jwkh9.asdfsafdsaf.workers.dev",
+   "port": 2053,
+   "uuid": "401d950d-4f5c-45c7-bf44-8b69acf35f6f",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ab-841-vpn.pages.dev|443|cc771b27-27ad-4bf3-bc42-f42cd673edbe": {
+   "server": "ab-841-vpn.pages.dev",
+   "port": 443,
+   "uuid": "cc771b27-27ad-4bf3-bc42-f42cd673edbe",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "app-q0zc4t.user-4gfyh5.workers.dev|443|07f9bc85-613f-4a33-8da1-191973c43c0a": {
+   "server": "app-q0zc4t.user-4gfyh5.workers.dev",
+   "port": 443,
+   "uuid": "07f9bc85-613f-4a33-8da1-191973c43c0a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "astrovpn-official.astrovpn-official.workers.dev|443|ff425c99-4d74-4645-8471-bc3626d7e14d": {
+   "server": "astrovpn-official.astrovpn-official.workers.dev",
+   "port": 443,
+   "uuid": "ff425c99-4d74-4645-8471-bc3626d7e14d",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "berovps.masoodbiranvand-230.workers.dev|2053|266169d9-665f-4fed-b1a8-da29794ee3cd": {
+   "server": "berovps.masoodbiranvand-230.workers.dev",
+   "port": 2053,
+   "uuid": "266169d9-665f-4fed-b1a8-da29794ee3cd",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "berovps.masoodbiranvand-230.workers.dev|2083|266169d9-665f-4fed-b1a8-da29794ee3cd": {
+   "server": "berovps.masoodbiranvand-230.workers.dev",
+   "port": 2083,
+   "uuid": "266169d9-665f-4fed-b1a8-da29794ee3cd",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "billowing-wind-5b29.133-323.workers.dev|8880|c18fd69e-92ba-446e-981b-213dbb551593": {
+   "server": "billowing-wind-5b29.133-323.workers.dev",
+   "port": 8880,
+   "uuid": "c18fd69e-92ba-446e-981b-213dbb551593",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "black-mouse-6c80.tedoxa4182.workers.dev|443|fd8b5a1f-2080-465e-8d70-2dee4183855e": {
+   "server": "black-mouse-6c80.tedoxa4182.workers.dev",
+   "port": 443,
+   "uuid": "fd8b5a1f-2080-465e-8d70-2dee4183855e",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bpb-worker-panel-brh.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "bpb-worker-panel-brh.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bpb-worker-panel-brh.pages.dev|2083|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "bpb-worker-panel-brh.pages.dev",
+   "port": 2083,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bpb-worker-panel-brh.pages.dev|2096|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "bpb-worker-panel-brh.pages.dev",
+   "port": 2096,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "broad-truth-e988.258-217.workers.dev|8880|2f5c68d9-182f-4d8b-ab53-9358a04387b7": {
+   "server": "broad-truth-e988.258-217.workers.dev",
+   "port": 8880,
+   "uuid": "2f5c68d9-182f-4d8b-ab53-9358a04387b7",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "broken-grass-24c4.288-005.workers.dev|8880|472e0fb5-3a6b-48be-8060-cfffc6335624": {
+   "server": "broken-grass-24c4.288-005.workers.dev",
+   "port": 8880,
+   "uuid": "472e0fb5-3a6b-48be-8060-cfffc6335624",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bypassfilter.nuktsv.workers.dev|443|b0e6a2c9-e667-4e42-9cb3-77d7db3e736b": {
+   "server": "bypassfilter.nuktsv.workers.dev",
+   "port": 443,
+   "uuid": "b0e6a2c9-e667-4e42-9cb3-77d7db3e736b",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "c6zorwebux8s.mosinp777.workers.dev|443|50414e45-4c5f-5a45-5553-91140228a6ba": {
+   "server": "c6zorwebux8s.mosinp777.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-91140228a6ba",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "cf-wkrs-pages-vless-aoy.pages.dev|443|884f9b2c-f0c5-44dd-a68e-3e39ce93bb39": {
+   "server": "cf-wkrs-pages-vless-aoy.pages.dev",
+   "port": 443,
+   "uuid": "884f9b2c-f0c5-44dd-a68e-3e39ce93bb39",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "cfoi-2fx16g3-8ry2kdxmcj.wjesv2ila3rxbuhpc2nsugrachgawk.workers.dev|443|513beae3-56e7-4954-a17e-930e06237b27": {
+   "server": "cfoi-2fx16g3-8ry2kdxmcj.wjesv2ila3rxbuhpc2nsugrachgawk.workers.dev",
+   "port": 443,
+   "uuid": "513beae3-56e7-4954-a17e-930e06237b27",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "cgpg-at0.pages.dev|2087|ba50e392-753a-4828-a7b8-d72ce226fa6a": {
+   "server": "cgpg-at0.pages.dev",
+   "port": 2087,
+   "uuid": "ba50e392-753a-4828-a7b8-d72ce226fa6a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "cgpg-at0.pages.dev|2083|ba50e392-753a-4828-a7b8-d72ce226fa6a": {
+   "server": "cgpg-at0.pages.dev",
+   "port": 2083,
+   "uuid": "ba50e392-753a-4828-a7b8-d72ce226fa6a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "cgpg-at0.pages.dev|2053|ba50e392-753a-4828-a7b8-d72ce226fa6a": {
+   "server": "cgpg-at0.pages.dev",
+   "port": 2053,
+   "uuid": "ba50e392-753a-4828-a7b8-d72ce226fa6a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "channel.t-me-sh4dow-vpn.workers.dev|443|9ec16323-954c-4b09-aec9-367e18844fa8": {
+   "server": "channel.t-me-sh4dow-vpn.workers.dev",
+   "port": 443,
+   "uuid": "9ec16323-954c-4b09-aec9-367e18844fa8",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "crimson-wind-71bc.19-5fd.workers.dev|8880|fe467f51-b2cc-4b16-b50b-a78865ed3dd9": {
+   "server": "crimson-wind-71bc.19-5fd.workers.dev",
+   "port": 8880,
+   "uuid": "fe467f51-b2cc-4b16-b50b-a78865ed3dd9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "curly-surf-4401.75-08c.workers.dev|8880|56c673ba-865a-48ec-8dc0-fd7133a7ecfd": {
+   "server": "curly-surf-4401.75-08c.workers.dev",
+   "port": 8880,
+   "uuid": "56c673ba-865a-48ec-8dc0-fd7133a7ecfd",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "cxrolvpnshop.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "cxrolvpnshop.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "cyrus.0bzeloenu7ks.workers.dev|443|b11cc02a-6d06-4721-8ba0-b98373e7f4fe": {
+   "server": "cyrus.0bzeloenu7ks.workers.dev",
+   "port": 443,
+   "uuid": "b11cc02a-6d06-4721-8ba0-b98373e7f4fe",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "damp-sound-f99c.golamirreza19954312.workers.dev|2083|583bfe89-2492-49dc-91f8-4b45e869a1cd": {
+   "server": "damp-sound-f99c.golamirreza19954312.workers.dev",
+   "port": 2083,
+   "uuid": "583bfe89-2492-49dc-91f8-4b45e869a1cd",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "dfgdfgdzfgdfzgdrgdgertd.pages.dev|443|0d9c223d-5dca-49cc-94c5-850ef59a3c8a": {
+   "server": "dfgdfgdzfgdfzgdrgdgertd.pages.dev",
+   "port": 443,
+   "uuid": "0d9c223d-5dca-49cc-94c5-850ef59a3c8a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "env.pythonlib.workers.dev|443|3a936dde-62f0-4275-ad40-66f02571d22c": {
+   "server": "env.pythonlib.workers.dev",
+   "port": 443,
+   "uuid": "3a936dde-62f0-4275-ad40-66f02571d22c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "event-bus-c22219-edg.staging-api-5de174.workers.dev|443|850371e8-bce4-4500-abd7-2a76df3b78da": {
+   "server": "event-bus-c22219-edg.staging-api-5de174.workers.dev",
+   "port": 443,
+   "uuid": "850371e8-bce4-4500-abd7-2a76df3b78da",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-07fe63.ezaccess1cf3741.workers.dev|443|0bdd75cf-a065-cf09-71b9-230500000000": {
+   "server": "ez-07fe63.ezaccess1cf3741.workers.dev",
+   "port": 443,
+   "uuid": "0bdd75cf-a065-cf09-71b9-230500000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-1707bf.codeine956.workers.dev|2083|c1d27188-4e98-4d20-b85e-dc1aa5f8c453": {
+   "server": "ez-1707bf.codeine956.workers.dev",
+   "port": 2083,
+   "uuid": "c1d27188-4e98-4d20-b85e-dc1aa5f8c453",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-1bc8ab.sekiro-c18.workers.dev|443|7da33b25-cdd6-e481-afcf-c5d532361a70": {
+   "server": "ez-1bc8ab.sekiro-c18.workers.dev",
+   "port": 443,
+   "uuid": "7da33b25-cdd6-e481-afcf-c5d532361a70",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-30c541.aliminaie277.workers.dev|443|50414e45-4c5f-5a45-5553-d536262105ae": {
+   "server": "ez-30c541.aliminaie277.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-d536262105ae",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-421a72.mohamadfarajian09144538950.workers.dev|2083|f6a079d6-c46c-49de-a1b4-ae73c11f4347": {
+   "server": "ez-421a72.mohamadfarajian09144538950.workers.dev",
+   "port": 2083,
+   "uuid": "f6a079d6-c46c-49de-a1b4-ae73c11f4347",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-4b5fd4.appelidmymat.workers.dev|443|566c0473-382e-aabb-c62a-f5bb00000000": {
+   "server": "ez-4b5fd4.appelidmymat.workers.dev",
+   "port": 443,
+   "uuid": "566c0473-382e-aabb-c62a-f5bb00000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-698d9e.ezaccess1630ddd.workers.dev|2087|50414e45-4c5f-5a45-5553-14a885f8924c": {
+   "server": "ez-698d9e.ezaccess1630ddd.workers.dev",
+   "port": 2087,
+   "uuid": "50414e45-4c5f-5a45-5553-14a885f8924c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ezaccess-project-4c7950.ez-dc9bbb.workers.dev|443|96e341a7-3077-4613-b482-41bd9c90cc4d": {
+   "server": "ezaccess-project-4c7950.ez-dc9bbb.workers.dev",
+   "port": 443,
+   "uuid": "96e341a7-3077-4613-b482-41bd9c90cc4d",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "fancy-wind-799d.cloudneryacc.workers.dev|443|9fa6d846-5961-8e0e-ce27-77de00000000": {
+   "server": "fancy-wind-799d.cloudneryacc.workers.dev",
+   "port": 443,
+   "uuid": "9fa6d846-5961-8e0e-ce27-77de00000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "fast-route-279ca1-gw.staging-api-c694f6.workers.dev|443|4911ec85-501b-4841-92d5-fbf9d942faf4": {
+   "server": "fast-route-279ca1-gw.staging-api-c694f6.workers.dev",
+   "port": 443,
+   "uuid": "4911ec85-501b-4841-92d5-fbf9d942faf4",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "fb5f3e4a.newmakhzan2.pages.dev|443|a9b64c6a-5b51-4e9b-ac7d-2f0288dcce09": {
+   "server": "fb5f3e4a.newmakhzan2.pages.dev",
+   "port": 443,
+   "uuid": "a9b64c6a-5b51-4e9b-ac7d-2f0288dcce09",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "flat-night-edd0.hosein9saleazhuongooyeh87.workers.dev|443|49c0ae46-767c-47d1-9703-8740e0c4b15a": {
+   "server": "flat-night-edd0.hosein9saleazhuongooyeh87.workers.dev",
+   "port": 443,
+   "uuid": "49c0ae46-767c-47d1-9703-8740e0c4b15a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "free.server14peekconfig.workers.dev|443|1c9daf90-3950-44ac-b06f-4cf9aec63170": {
+   "server": "free.server14peekconfig.workers.dev",
+   "port": 443,
+   "uuid": "1c9daf90-3950-44ac-b06f-4cf9aec63170",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "free.server7peekconfig.workers.dev|443|682d30e4-3dfc-49f2-a017-9049119e3497": {
+   "server": "free.server7peekconfig.workers.dev",
+   "port": 443,
+   "uuid": "682d30e4-3dfc-49f2-a017-9049119e3497",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "freedom14.geraxex389.workers.dev|443|3f266d25-21aa-4498-bb1a-ce6d1d327aaf": {
+   "server": "freedom14.geraxex389.workers.dev",
+   "port": 443,
+   "uuid": "3f266d25-21aa-4498-bb1a-ce6d1d327aaf",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "green-credit-7e7b.vpnfreev2rayconfig-sale1.workers.dev|2087|5a0028f9-c656-cec9-4b61-54678477a408": {
+   "server": "green-credit-7e7b.vpnfreev2rayconfig-sale1.workers.dev",
+   "port": 2087,
+   "uuid": "5a0028f9-c656-cec9-4b61-54678477a408",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "gxb.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "gxb.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "hagh.pages.dev|443|d3a12e79-ef42-4268-b367-42eeb3494e60": {
+   "server": "hagh.pages.dev",
+   "port": 443,
+   "uuid": "d3a12e79-ef42-4268-b367-42eeb3494e60",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ibrahim.local-host.workers.dev|2053|9d68258a-453b-418a-8b90-27b7d1637a33": {
+   "server": "ibrahim.local-host.workers.dev",
+   "port": 2053,
+   "uuid": "9d68258a-453b-418a-8b90-27b7d1637a33",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ikzx7ue5uf7s.idzhwle1uhts.workers.dev|443|50414e45-4c5f-5a45-5553-7ec7ce24ee3e": {
+   "server": "ikzx7ue5uf7s.idzhwle1uhts.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-7ec7ce24ee3e",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ios-azadnet.pages.dev|2053|8545c44f-b1b4-4295-ae98-f0b6301a537f": {
+   "server": "ios-azadnet.pages.dev",
+   "port": 2053,
+   "uuid": "8545c44f-b1b4-4295-ae98-f0b6301a537f",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ipcfpanellll.7c9e1b501d.workers.dev|2096|fa619565-b60a-4c7a-a019-02f43f9f34cf": {
+   "server": "ipcfpanellll.7c9e1b501d.workers.dev",
+   "port": 2096,
+   "uuid": "fa619565-b60a-4c7a-a019-02f43f9f34cf",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ipcfpanellll.7c9e1b501d.workers.dev|2083|fa619565-b60a-4c7a-a019-02f43f9f34cf": {
+   "server": "ipcfpanellll.7c9e1b501d.workers.dev",
+   "port": 2083,
+   "uuid": "fa619565-b60a-4c7a-a019-02f43f9f34cf",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinmahdiserver-2n0.pages.dev|8443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinmahdiserver-2n0.pages.dev",
+   "port": 8443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinmahdiserver-2n0.pages.dev|2053|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinmahdiserver-2n0.pages.dev",
+   "port": 2053,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinmahdiserver-340.pages.dev|2053|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinmahdiserver-340.pages.dev",
+   "port": 2053,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinmahdiserver-857.pages.dev|2053|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinmahdiserver-857.pages.dev",
+   "port": 2053,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinmahdiserver-az7.pages.dev|8443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinmahdiserver-az7.pages.dev",
+   "port": 8443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinmahdiserver-bg3.pages.dev|8443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinmahdiserver-bg3.pages.dev",
+   "port": 8443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinmahdiserver-dk3.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinmahdiserver-dk3.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "lczoox-b5gygc-24w8tc.rozhaghadri.workers.dev|443|26086552-5b79-d167-dd18-1ea000000000": {
+   "server": "lczoox-b5gygc-24w8tc.rozhaghadri.workers.dev",
+   "port": 443,
+   "uuid": "26086552-5b79-d167-dd18-1ea000000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "lhns3ww2-cxq-gj1vvobkepig4nopkc.hqu4v38hi9iftcp6mzfmx-3bmx.workers.dev|443|38d6b629-64c2-4c31-a10d-26eb3a2a053d": {
+   "server": "lhns3ww2-cxq-gj1vvobkepig4nopkc.hqu4v38hi9iftcp6mzfmx-3bmx.workers.dev",
+   "port": 443,
+   "uuid": "38d6b629-64c2-4c31-a10d-26eb3a2a053d",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "little-fog-1c2f.vpnetwork3567.workers.dev|443|963A4918-A630-29DA-A873-093CDF8AD784": {
+   "server": "little-fog-1c2f.vpnetwork3567.workers.dev",
+   "port": 443,
+   "uuid": "963A4918-A630-29DA-A873-093CDF8AD784",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "mahdiserver-8kq.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "mahdiserver-8kq.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "mahdiserver-a73.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "mahdiserver-a73.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "mamadtatardo442.my442vpn442.workers.dev|443|1ea40d23-e223-4be9-a830-036c9740b830": {
+   "server": "mamadtatardo442.my442vpn442.workers.dev",
+   "port": 443,
+   "uuid": "1ea40d23-e223-4be9-a830-036c9740b830",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "masterserver1-masterserver1-masterserver1-masterserver1.hecajab800.workers.dev|443|5b3e6dd2-856f-4de0-8ec6-1cadecfe4088": {
+   "server": "masterserver1-masterserver1-masterserver1-masterserver1.hecajab800.workers.dev",
+   "port": 443,
+   "uuid": "5b3e6dd2-856f-4de0-8ec6-1cadecfe4088",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "masterserver1-masterserver1-masterserver1-masterserver1.qipjcqt.workers.dev|443|5445402f-5e27-4284-a594-6978a3888f07": {
+   "server": "masterserver1-masterserver1-masterserver1-masterserver1.qipjcqt.workers.dev",
+   "port": 443,
+   "uuid": "5445402f-5e27-4284-a594-6978a3888f07",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "masterserver1-masterserver1-masterserver1-masterserver1.werone3887.workers.dev|443|2642f6bb-78e3-4163-afdd-7eaa11f5775c": {
+   "server": "masterserver1-masterserver1-masterserver1-masterserver1.werone3887.workers.dev",
+   "port": 443,
+   "uuid": "2642f6bb-78e3-4163-afdd-7eaa11f5775c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "meti-u9d.pages.dev|443|1187ba87-8ebc-4a07-aa89-b331ed2cb356": {
+   "server": "meti-u9d.pages.dev",
+   "port": 443,
+   "uuid": "1187ba87-8ebc-4a07-aa89-b331ed2cb356",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "muddy-queen-cdda.181-cf9.workers.dev|8880|8995976a-1c81-4b44-a414-d3bc71058a21": {
+   "server": "muddy-queen-cdda.181-cf9.workers.dev",
+   "port": 8880,
+   "uuid": "8995976a-1c81-4b44-a414-d3bc71058a21",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "music.mp3tarane.workers.dev|443|9ccd06a2-5616-47e3-9763-f9696959d7ad": {
+   "server": "music.mp3tarane.workers.dev",
+   "port": 443,
+   "uuid": "9ccd06a2-5616-47e3-9763-f9696959d7ad",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "mute-dust-f0c4.456-8ae.workers.dev|8880|bf380279-cbd5-4e55-96d1-f5a652aaf6b3": {
+   "server": "mute-dust-f0c4.456-8ae.workers.dev",
+   "port": 8880,
+   "uuid": "bf380279-cbd5-4e55-96d1-f5a652aaf6b3",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "mute-surf-0003.209.workers.dev|8880|70c16ec7-13f7-473b-b97d-06399f1481e3": {
+   "server": "mute-surf-0003.209.workers.dev",
+   "port": 8880,
+   "uuid": "70c16ec7-13f7-473b-b97d-06399f1481e3",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "mute-violet-0186.farhan-poco-x-6.workers.dev|2096|690a33df-2f3b-c260-b8d1-e64000000004": {
+   "server": "mute-violet-0186.farhan-poco-x-6.workers.dev",
+   "port": 2096,
+   "uuid": "690a33df-2f3b-c260-b8d1-e64000000004",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "nameless-moon-7c4d.shafmrhjlos23.workers.dev|443|89c5493f-9485-85e5-c43f-df0600000000": {
+   "server": "nameless-moon-7c4d.shafmrhjlos23.workers.dev",
+   "port": 443,
+   "uuid": "89c5493f-9485-85e5-c43f-df0600000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "netlivpn5505.ffffdsaaa.workers.dev|443|f6b5a6a3-f3e1-63ca-bb68-bdc400000000": {
+   "server": "netlivpn5505.ffffdsaaa.workers.dev",
+   "port": 443,
+   "uuid": "f6b5a6a3-f3e1-63ca-bb68-bdc400000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "netra-85a0ca.shoameni19.workers.dev|443|20836693-ea23-4f40-a1e7-48a6da897917": {
+   "server": "netra-85a0ca.shoameni19.workers.dev",
+   "port": 443,
+   "uuid": "20836693-ea23-4f40-a1e7-48a6da897917",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "nova-mango-vault-2e63.wolf-fbi-red.workers.dev|443|fdb12587-1c15-4883-8d7a-9894641e183c": {
+   "server": "nova-mango-vault-2e63.wolf-fbi-red.workers.dev",
+   "port": 443,
+   "uuid": "fdb12587-1c15-4883-8d7a-9894641e183c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "nova-river-vault-be97.nova-a0cc78.workers.dev|443|fe7a63ba-fe21-4f22-87b4-ce4021f18b66": {
+   "server": "nova-river-vault-be97.nova-a0cc78.workers.dev",
+   "port": 443,
+   "uuid": "fe7a63ba-fe21-4f22-87b4-ce4021f18b66",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "o.server2peekconfig.workers.dev|443|ca185ddd-de24-4bc0-b907-232fe947b538": {
+   "server": "o.server2peekconfig.workers.dev",
+   "port": 443,
+   "uuid": "ca185ddd-de24-4bc0-b907-232fe947b538",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "o.server3peekconfig.workers.dev|443|78abbe41-95dd-4f6f-a500-1450913fb933": {
+   "server": "o.server3peekconfig.workers.dev",
+   "port": 443,
+   "uuid": "78abbe41-95dd-4f6f-a500-1450913fb933",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "panel.frojbrpibj124.workers.dev|443|230ca1c7-75ab-4837-8bdd-c8d935b31753": {
+   "server": "panel.frojbrpibj124.workers.dev",
+   "port": 443,
+   "uuid": "230ca1c7-75ab-4837-8bdd-c8d935b31753",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "pardazeshvpn-tg20.pages.dev|443|826e43d2-dbe9-41a6-bbf8-3aed2f93f5d4": {
+   "server": "pardazeshvpn-tg20.pages.dev",
+   "port": 443,
+   "uuid": "826e43d2-dbe9-41a6-bbf8-3aed2f93f5d4",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "pardazeshvpn-tg7.pages.dev|443|0ac0df1b-cfce-47b1-a286-91a0ec2fc7ef": {
+   "server": "pardazeshvpn-tg7.pages.dev",
+   "port": 443,
+   "uuid": "0ac0df1b-cfce-47b1-a286-91a0ec2fc7ef",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "parmo.koyohi9973.workers.dev|2096|0e5ee689-d40e-594e-9555-8ae7159c7bf7": {
+   "server": "parmo.koyohi9973.workers.dev",
+   "port": 2096,
+   "uuid": "0e5ee689-d40e-594e-9555-8ae7159c7bf7",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "parmo.todafe9347.workers.dev|443|0a653827-ede2-4407-b731-6e321f9ce740": {
+   "server": "parmo.todafe9347.workers.dev",
+   "port": 443,
+   "uuid": "0a653827-ede2-4407-b731-6e321f9ce740",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "patient-moon-c61f.ggfsa55.workers.dev|443|737678dc-cc15-4643-85a4-ca9359df1aa4": {
+   "server": "patient-moon-c61f.ggfsa55.workers.dev",
+   "port": 443,
+   "uuid": "737678dc-cc15-4643-85a4-ca9359df1aa4",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "peekconfig.hamrahfree1.workers.dev|2096|c49a0981-6d37-4ec0-9a01-1b63ccc07e4f": {
+   "server": "peekconfig.hamrahfree1.workers.dev",
+   "port": 2096,
+   "uuid": "c49a0981-6d37-4ec0-9a01-1b63ccc07e4f",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "peekconfig.peekconf1.workers.dev|2096|8d82944e-17b9-473f-a456-dec9a6e21471": {
+   "server": "peekconfig.peekconf1.workers.dev",
+   "port": 2096,
+   "uuid": "8d82944e-17b9-473f-a456-dec9a6e21471",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "peekconfigg.vipserver1-39d.workers.dev|443|7c6a566b-4c4a-b8f2-1719-a3096b424141": {
+   "server": "peekconfigg.vipserver1-39d.workers.dev",
+   "port": 443,
+   "uuid": "7c6a566b-4c4a-b8f2-1719-a3096b424141",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "purple-butterfly-8496.erfannull36.workers.dev|443|29fb68bb-ff05-4fd4-8393-cc6c05d81a79": {
+   "server": "purple-butterfly-8496.erfannull36.workers.dev",
+   "port": 443,
+   "uuid": "29fb68bb-ff05-4fd4-8393-cc6c05d81a79",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "pwzzo9ebucas.vjzuekegudfs.workers.dev|443|50414e45-4c5f-5a45-5553-987577764079": {
+   "server": "pwzzo9ebucas.vjzuekegudfs.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-987577764079",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "requests.pythonlib.workers.dev|443|3a936dde-62f0-4275-ad40-66f02571d22c": {
+   "server": "requests.pythonlib.workers.dev",
+   "port": 443,
+   "uuid": "3a936dde-62f0-4275-ad40-66f02571d22c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "restless-boat-ebf2.moha102030.workers.dev|2053|95de071f-747c-dc07-36ac-5c0854a9e50e": {
+   "server": "restless-boat-ebf2.moha102030.workers.dev",
+   "port": 2053,
+   "uuid": "95de071f-747c-dc07-36ac-5c0854a9e50e",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "restless-moon-dd68ridam-too-in-mamlekat.hgtghff67tdfhut3.workers.dev|2053|dc1e9f00-c064-4870-9bfc-463db50257d7": {
+   "server": "restless-moon-dd68ridam-too-in-mamlekat.hgtghff67tdfhut3.workers.dev",
+   "port": 2053,
+   "uuid": "dc1e9f00-c064-4870-9bfc-463db50257d7",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "selinc--2--selinc--2--selinc--2.laafydr.workers.dev|2053|27296b86-e52d-4293-8814-20f041c291a1": {
+   "server": "selinc--2--selinc--2--selinc--2.laafydr.workers.dev",
+   "port": 2053,
+   "uuid": "27296b86-e52d-4293-8814-20f041c291a1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "selinc--5--selinc--5--selinc.muosqv.workers.dev|2083|d480372f-6596-4177-ae85-28af07adf1cb": {
+   "server": "selinc--5--selinc--5--selinc.muosqv.workers.dev",
+   "port": 2083,
+   "uuid": "d480372f-6596-4177-ae85-28af07adf1cb",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "server15.peekconf1-741.workers.dev|443|78b9ac78-ebdf-4e51-8114-f6b0cd6d2169": {
+   "server": "server15.peekconf1-741.workers.dev",
+   "port": 443,
+   "uuid": "78b9ac78-ebdf-4e51-8114-f6b0cd6d2169",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "server16.peekconfig.workers.dev|443|419b7a2c-9fa2-4870-b58a-0498ccc7d6c4": {
+   "server": "server16.peekconfig.workers.dev",
+   "port": 443,
+   "uuid": "419b7a2c-9fa2-4870-b58a-0498ccc7d6c4",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "server20.peekconfig5.workers.dev|443|36d9003c-7240-40bc-af62-07c39f7a0b94": {
+   "server": "server20.peekconfig5.workers.dev",
+   "port": 443,
+   "uuid": "36d9003c-7240-40bc-af62-07c39f7a0b94",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sflslf0flk0sfk0sf.pages.dev|443|bc953cb6-7112-4d3c-bbf4-eaf8a0d004cb": {
+   "server": "sflslf0flk0sfk0sf.pages.dev",
+   "port": 443,
+   "uuid": "bc953cb6-7112-4d3c-bbf4-eaf8a0d004cb",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sholiii.hossein-f.workers.dev|2053|9686c671-2b7b-55a0-a613-4355659df1e1": {
+   "server": "sholiii.hossein-f.workers.dev",
+   "port": 2053,
+   "uuid": "9686c671-2b7b-55a0-a613-4355659df1e1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sholiii.hossein-f.workers.dev|443|9686c671-2b7b-55a0-a613-4355659df1e1": {
+   "server": "sholiii.hossein-f.workers.dev",
+   "port": 443,
+   "uuid": "9686c671-2b7b-55a0-a613-4355659df1e1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sholiii.hossein-f.workers.dev|2083|9686c671-2b7b-55a0-a613-4355659df1e1": {
+   "server": "sholiii.hossein-f.workers.dev",
+   "port": 2083,
+   "uuid": "9686c671-2b7b-55a0-a613-4355659df1e1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sholiii.hossein-f.workers.dev|8443|9686c671-2b7b-55a0-a613-4355659df1e1": {
+   "server": "sholiii.hossein-f.workers.dev",
+   "port": 8443,
+   "uuid": "9686c671-2b7b-55a0-a613-4355659df1e1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sholiii.hossein-f.workers.dev|2087|9686c671-2b7b-55a0-a613-4355659df1e1": {
+   "server": "sholiii.hossein-f.workers.dev",
+   "port": 2087,
+   "uuid": "9686c671-2b7b-55a0-a613-4355659df1e1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sholpage.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "sholpage.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "shrill-cell-cca7.158-6fa.workers.dev|8880|3e7bb66e-d7c6-4711-aa05-e4ab0ec58c6d": {
+   "server": "shrill-cell-cca7.158-6fa.workers.dev",
+   "port": 8880,
+   "uuid": "3e7bb66e-d7c6-4711-aa05-e4ab0ec58c6d",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "soskeynets-meadow-af5b.woowoorrrkk.workers.dev|443|a8890c1b-3622-3106-c4be-d8671be32d2b": {
+   "server": "soskeynets-meadow-af5b.woowoorrrkk.workers.dev",
+   "port": 443,
+   "uuid": "a8890c1b-3622-3106-c4be-d8671be32d2b",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "soskeynets.hamrahfree1.workers.dev|2096|c49a0981-6d37-4ec0-9a01-1b63ccc07e4f": {
+   "server": "soskeynets.hamrahfree1.workers.dev",
+   "port": 2096,
+   "uuid": "c49a0981-6d37-4ec0-9a01-1b63ccc07e4f",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "soskeynets.server11peekconfig.workers.dev|443|63f1ce15-1a88-4698-8a0e-59b85d75e607": {
+   "server": "soskeynets.server11peekconfig.workers.dev",
+   "port": 443,
+   "uuid": "63f1ce15-1a88-4698-8a0e-59b85d75e607",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ssdsdsdsdf.pages.dev|443|c8e8e02a-462a-4eaf-9cfa-d3d97fdcc891": {
+   "server": "ssdsdsdsdf.pages.dev",
+   "port": 443,
+   "uuid": "c8e8e02a-462a-4eaf-9cfa-d3d97fdcc891",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sub.mojtabamirbaqeri961.workers.dev|2096|b40f1387-52dd-5953-bfcd-e961b6a834f8": {
+   "server": "sub.mojtabamirbaqeri961.workers.dev",
+   "port": 2096,
+   "uuid": "b40f1387-52dd-5953-bfcd-e961b6a834f8",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sub.mojtabamirbaqeri961.workers.dev|2053|b40f1387-52dd-5953-bfcd-e961b6a834f8": {
+   "server": "sub.mojtabamirbaqeri961.workers.dev",
+   "port": 2053,
+   "uuid": "b40f1387-52dd-5953-bfcd-e961b6a834f8",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sub.mojtabamirbaqeri961.workers.dev|8443|b40f1387-52dd-5953-bfcd-e961b6a834f8": {
+   "server": "sub.mojtabamirbaqeri961.workers.dev",
+   "port": 8443,
+   "uuid": "b40f1387-52dd-5953-bfcd-e961b6a834f8",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sub.mojtabamirbaqeri961.workers.dev|443|b40f1387-52dd-5953-bfcd-e961b6a834f8": {
+   "server": "sub.mojtabamirbaqeri961.workers.dev",
+   "port": 443,
+   "uuid": "b40f1387-52dd-5953-bfcd-e961b6a834f8",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sub.mojtabamirbaqeri961.workers.dev|2083|b40f1387-52dd-5953-bfcd-e961b6a834f8": {
+   "server": "sub.mojtabamirbaqeri961.workers.dev",
+   "port": 2083,
+   "uuid": "b40f1387-52dd-5953-bfcd-e961b6a834f8",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "summer-meadow-af5b.woowoorrrkk.workers.dev|443|a8890c1b-3622-3106-c4be-d8671be32d2b": {
+   "server": "summer-meadow-af5b.woowoorrrkk.workers.dev",
+   "port": 443,
+   "uuid": "a8890c1b-3622-3106-c4be-d8671be32d2b",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sys-5ca0e4-545f5d.vigvae-7d6a.workers.dev|443|459986c6-82ea-408a-acab-675be8567048": {
+   "server": "sys-5ca0e4-545f5d.vigvae-7d6a.workers.dev",
+   "port": 443,
+   "uuid": "459986c6-82ea-408a-acab-675be8567048",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "tck-cmhdwom6nlm1k50eelcbh6kum4ob.s90786383.workers.dev|443|90b9fe99-5bd4-4fa8-a290-4987833adb22": {
+   "server": "tck-cmhdwom6nlm1k50eelcbh6kum4ob.s90786383.workers.dev",
+   "port": 443,
+   "uuid": "90b9fe99-5bd4-4fa8-a290-4987833adb22",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "test23.hirore2452.workers.dev|443|9a4760e2-703e-52d4-ae3a-8ed0bddbfb4c": {
+   "server": "test23.hirore2452.workers.dev",
+   "port": 443,
+   "uuid": "9a4760e2-703e-52d4-ae3a-8ed0bddbfb4c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "throbbing-haze-fbde.388-6c4.workers.dev|8880|6f876b28-1b3e-4088-85c0-d299e56bfccd": {
+   "server": "throbbing-haze-fbde.388-6c4.workers.dev",
+   "port": 8880,
+   "uuid": "6f876b28-1b3e-4088-85c0-d299e56bfccd",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "tiny-lake-c7f3.16-1af.workers.dev|8880|ff7390de-ce93-4d7d-b08b-bef8f71a85cf": {
+   "server": "tiny-lake-c7f3.16-1af.workers.dev",
+   "port": 8880,
+   "uuid": "ff7390de-ce93-4d7d-b08b-bef8f71a85cf",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "tiny-leaf-f59f.my-lla-s-a-njo-s-e.workers.dev|443|49d598ee-4dfc-4001-95ca-99a5b6002e3c": {
+   "server": "tiny-leaf-f59f.my-lla-s-a-njo-s-e.workers.dev",
+   "port": 443,
+   "uuid": "49d598ee-4dfc-4001-95ca-99a5b6002e3c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "to6r63-kkchighqm2.vxz0dduq7to7su0cdqf.workers.dev|443|4ccf70f9-7632-4b5a-9557-10d2dd347bb2": {
+   "server": "to6r63-kkchighqm2.vxz0dduq7to7su0cdqf.workers.dev",
+   "port": 443,
+   "uuid": "4ccf70f9-7632-4b5a-9557-10d2dd347bb2",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "v2ngfast-jcr.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "v2ngfast-jcr.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "v2ngfast-v2ngfast-v2ngfast-v2ngfast.honexe3853.workers.dev|443|b19f805e-7c05-40e3-9156-2a282214ec2e": {
+   "server": "v2ngfast-v2ngfast-v2ngfast-v2ngfast.honexe3853.workers.dev",
+   "port": 443,
+   "uuid": "b19f805e-7c05-40e3-9156-2a282214ec2e",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "v2ngfast-v2ngfast-v2ngfast-v2ngfast.sixey18348.workers.dev|443|365edf09-5254-495f-8de2-155e7f6a17bc": {
+   "server": "v2ngfast-v2ngfast-v2ngfast-v2ngfast.sixey18348.workers.dev",
+   "port": 443,
+   "uuid": "365edf09-5254-495f-8de2-155e7f6a17bc",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "vhz1g2exuurs.n5z4sme6ujfs.workers.dev|443|50414e45-4c5f-5a45-5553-e64814fe26c2": {
+   "server": "vhz1g2exuurs.n5z4sme6ujfs.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-e64814fe26c2",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "vmess.a-amr79.workers.dev|8880|abd3678b-f654-404c-adc7-1355865197e1": {
+   "server": "vmess.a-amr79.workers.dev",
+   "port": 8880,
+   "uuid": "abd3678b-f654-404c-adc7-1355865197e1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "vpn442telegram.wucwej.workers.dev|443|d77906a1-59fd-4222-ba9e-3de834bb33e2": {
+   "server": "vpn442telegram.wucwej.workers.dev",
+   "port": 443,
+   "uuid": "d77906a1-59fd-4222-ba9e-3de834bb33e2",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "web-app-1r4mk.app-qzhgjw.workers.dev|443|39e0f771-bef0-4e0e-a8f2-9ba6806d363a": {
+   "server": "web-app-1r4mk.app-qzhgjw.workers.dev",
+   "port": 443,
+   "uuid": "39e0f771-bef0-4e0e-a8f2-9ba6806d363a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "xizi-bo8.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "xizi-bo8.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "your-domain.workers.dev|443|08dad8a6-8a6c-4424-9d63-62f3a9bf7f4f": {
+   "server": "your-domain.workers.dev",
+   "port": 443,
+   "uuid": "08dad8a6-8a6c-4424-9d63-62f3a9bf7f4f",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "z-e-u-s-panel-ogpqo9.z-e-u-s-7mdylr.workers.dev|2096|50414e45-4c5f-5a45-5553-bd98522d0938": {
+   "server": "z-e-u-s-panel-ogpqo9.z-e-u-s-7mdylr.workers.dev",
+   "port": 2096,
+   "uuid": "50414e45-4c5f-5a45-5553-bd98522d0938",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-araf9k.kingworkerwfsf.workers.dev|2053|ff7b0b9c-3dfc-400c-ae98-a833373d89ab": {
+   "server": "zeus-panel-araf9k.kingworkerwfsf.workers.dev",
+   "port": 2053,
+   "uuid": "ff7b0b9c-3dfc-400c-ae98-a833373d89ab",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-araf9k.kingworkerwfsf.workers.dev|2096|ff7b0b9c-3dfc-400c-ae98-a833373d89ab": {
+   "server": "zeus-panel-araf9k.kingworkerwfsf.workers.dev",
+   "port": 2096,
+   "uuid": "ff7b0b9c-3dfc-400c-ae98-a833373d89ab",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-exqnx0.ahmad-7761376.workers.dev|2053|fd8d03ff-2bc1-4d25-8521-264a64f3b790": {
+   "server": "zeus-panel-exqnx0.ahmad-7761376.workers.dev",
+   "port": 2053,
+   "uuid": "fd8d03ff-2bc1-4d25-8521-264a64f3b790",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-exqnx0.ahmad-7761376.workers.dev|2087|fd8d03ff-2bc1-4d25-8521-264a64f3b790": {
+   "server": "zeus-panel-exqnx0.ahmad-7761376.workers.dev",
+   "port": 2087,
+   "uuid": "fd8d03ff-2bc1-4d25-8521-264a64f3b790",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-exqnx0.ahmad-7761376.workers.dev|2096|fd8d03ff-2bc1-4d25-8521-264a64f3b790": {
+   "server": "zeus-panel-exqnx0.ahmad-7761376.workers.dev",
+   "port": 2096,
+   "uuid": "fd8d03ff-2bc1-4d25-8521-264a64f3b790",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-exqnx0.ahmad-7761376.workers.dev|443|fd8d03ff-2bc1-4d25-8521-264a64f3b790": {
+   "server": "zeus-panel-exqnx0.ahmad-7761376.workers.dev",
+   "port": 443,
+   "uuid": "fd8d03ff-2bc1-4d25-8521-264a64f3b790",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev|443|ac532d5e-2b9c-45a2-85df-37b3b74cffde": {
+   "server": "fast-route-4aa49d-gw.staging-api-05a87c.workers.dev",
+   "port": 443,
+   "uuid": "ac532d5e-2b9c-45a2-85df-37b3b74cffde",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "soki-pbvh.gizav-ya55m8.workers.dev|2053|187eea71-1e39-458a-a4c3-a0d2a9b53eea": {
+   "server": "soki-pbvh.gizav-ya55m8.workers.dev",
+   "port": 2053,
+   "uuid": "187eea71-1e39-458a-a4c3-a0d2a9b53eea",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "soki-pbvh.gizav-ya55m8.workers.dev|443|187eea71-1e39-458a-a4c3-a0d2a9b53eea": {
+   "server": "soki-pbvh.gizav-ya55m8.workers.dev",
+   "port": 443,
+   "uuid": "187eea71-1e39-458a-a4c3-a0d2a9b53eea",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "ok"
+  },
+  "002.inc-electrocell-001-002.workers.dev|443|36a857e4-f3d4-43aa-8b90-d7da849da989": {
+   "server": "002.inc-electrocell-001-002.workers.dev",
+   "port": 443,
+   "uuid": "36a857e4-f3d4-43aa-8b90-d7da849da989",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "002.w4wl4v1cptky.workers.dev|443|72fc1188-430f-4a3c-a64e-af9023819899": {
+   "server": "002.w4wl4v1cptky.workers.dev",
+   "port": 443,
+   "uuid": "72fc1188-430f-4a3c-a64e-af9023819899",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "022xw1dmczg0c6165pcla6.tomborn69.workers.dev|443|5d4f5139-6965-42ed-8dba-fe3ef9fed7c1": {
+   "server": "022xw1dmczg0c6165pcla6.tomborn69.workers.dev",
+   "port": 443,
+   "uuid": "5d4f5139-6965-42ed-8dba-fe3ef9fed7c1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "026.electrocellco-cf-026.workers.dev|443|064059ce-23b9-45d3-953d-57d4c5092874": {
+   "server": "026.electrocellco-cf-026.workers.dev",
+   "port": 443,
+   "uuid": "064059ce-23b9-45d3-953d-57d4c5092874",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "029.electrocellco-cf-029.workers.dev|8443|4307e484-6c8b-46d0-9df4-8b3983ab27b4": {
+   "server": "029.electrocellco-cf-029.workers.dev",
+   "port": 8443,
+   "uuid": "4307e484-6c8b-46d0-9df4-8b3983ab27b4",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "05a5f9v5a6cm563ieoye7j-8tnpd.hsysyegegrygvvvdujhh.workers.dev|443|527451fe-ee1f-4e6f-94ca-808f055f7c9b": {
+   "server": "05a5f9v5a6cm563ieoye7j-8tnpd.hsysyegegrygvvvdujhh.workers.dev",
+   "port": 443,
+   "uuid": "527451fe-ee1f-4e6f-94ca-808f055f7c9b",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "15.ez-99e1b4.workers.dev|443|93f3d173-de64-4fcb-86ec-8da055219689": {
+   "server": "15.ez-99e1b4.workers.dev",
+   "port": 443,
+   "uuid": "93f3d173-de64-4fcb-86ec-8da055219689",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "1pzep5e9up1s.b7zk1gewun8s.workers.dev|443|50414e45-4c5f-5a45-5553-647c99716a54": {
+   "server": "1pzep5e9up1s.b7zk1gewun8s.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-647c99716a54",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "4qzsz6e8u00s.tlzw8le6ubhs.workers.dev|443|50414e45-4c5f-5a45-5553-5a26a30b00dc": {
+   "server": "4qzsz6e8u00s.tlzw8le6ubhs.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-5a26a30b00dc",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "5xgovtcyqgoh5tedrlj6sg--sn9pbh.mahsapodcst.workers.dev|443|a4ec0cdd-a71d-4093-b8e1-aa9bfbcd75eb": {
+   "server": "5xgovtcyqgoh5tedrlj6sg--sn9pbh.mahsapodcst.workers.dev",
+   "port": 443,
+   "uuid": "a4ec0cdd-a71d-4093-b8e1-aa9bfbcd75eb",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "9052b030.joinmahdiserver-90p.pages.dev|443|79473718-0451-41c3-a0a2-9f6d21c99f75": {
+   "server": "9052b030.joinmahdiserver-90p.pages.dev",
+   "port": 443,
+   "uuid": "79473718-0451-41c3-a0a2-9f6d21c99f75",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "9e811ef5.ksncks14166.pages.dev|2083|3f308c6c-7e83-4c60-969e-8c52979db206": {
+   "server": "9e811ef5.ksncks14166.pages.dev",
+   "port": 2083,
+   "uuid": "3f308c6c-7e83-4c60-969e-8c52979db206",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "9tg-d0htbrb5e3tp0c-o7ix23cx0f.ftfgblgft6-1h2iv2oo4h0.workers.dev|443|cc08d2d0-8a7a-4469-81d2-c43704451271": {
+   "server": "9tg-d0htbrb5e3tp0c-o7ix23cx0f.ftfgblgft6-1h2iv2oo4h0.workers.dev",
+   "port": 443,
+   "uuid": "cc08d2d0-8a7a-4469-81d2-c43704451271",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "aged-silence-8d7d.tahaggs.workers.dev|2096|b0c94dd5-0c4c-6e1e-7ecf-84c386f7c748": {
+   "server": "aged-silence-8d7d.tahaggs.workers.dev",
+   "port": 2096,
+   "uuid": "b0c94dd5-0c4c-6e1e-7ecf-84c386f7c748",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ali--vpnocean--vpnocean.oljzph.workers.dev|2087|185add2b-e6bd-4924-880c-999350fed666": {
+   "server": "ali--vpnocean--vpnocean.oljzph.workers.dev",
+   "port": 2087,
+   "uuid": "185add2b-e6bd-4924-880c-999350fed666",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "amirvpn.amirhm00100.workers.dev|80|0ca855d9-7c03-40eb-929b-919f934abdc3": {
+   "server": "amirvpn.amirhm00100.workers.dev",
+   "port": 80,
+   "uuid": "0ca855d9-7c03-40eb-929b-919f934abdc3",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ancient-haze-d203.vpnetwork3567.workers.dev|443|963A4918-A630-29DA-A873-093CDF8AD784": {
+   "server": "ancient-haze-d203.vpnetwork3567.workers.dev",
+   "port": 443,
+   "uuid": "963A4918-A630-29DA-A873-093CDF8AD784",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "asdfghjkiuytre.pages.dev|443|faebe115-3327-4176-b0ef-783de13a0076": {
+   "server": "asdfghjkiuytre.pages.dev",
+   "port": 443,
+   "uuid": "faebe115-3327-4176-b0ef-783de13a0076",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "asterixis.helical.workers.dev|443|429f67ae-ae34-4126-84c7-edfec0612cab": {
+   "server": "asterixis.helical.workers.dev",
+   "port": 443,
+   "uuid": "429f67ae-ae34-4126-84c7-edfec0612cab",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "astrovpn-official.astrovpn-official.workers.dev|443|af660c35-b670-4b77-8538-ef38e259bc0c": {
+   "server": "astrovpn-official.astrovpn-official.workers.dev",
+   "port": 443,
+   "uuid": "af660c35-b670-4b77-8538-ef38e259bc0c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "billowing-snowflake-f056.63-f14.workers.dev|8880|59a0424b-d36b-4685-bac5-89d50d8969a8": {
+   "server": "billowing-snowflake-f056.63-f14.workers.dev",
+   "port": 8880,
+   "uuid": "59a0424b-d36b-4685-bac5-89d50d8969a8",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "billowing-sunset-e340.qaraatayi.workers.dev|443|c6ba83a7-c4b5-481f-8f71-0f17deff0bf2": {
+   "server": "billowing-sunset-e340.qaraatayi.workers.dev",
+   "port": 443,
+   "uuid": "c6ba83a7-c4b5-481f-8f71-0f17deff0bf2",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "biyapain.biyapainbache.workers.dev|443|5a5fba4d-6ae8-4975-936d-bb643fb15957": {
+   "server": "biyapain.biyapainbache.workers.dev",
+   "port": 443,
+   "uuid": "5a5fba4d-6ae8-4975-936d-bb643fb15957",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bndmax-pubmobile-gamer-iran-usa-germany.nova-359dc9.workers.dev|443|410cb214-e895-4c2f-8446-7a2c8c66bfc2": {
+   "server": "bndmax-pubmobile-gamer-iran-usa-germany.nova-359dc9.workers.dev",
+   "port": 443,
+   "uuid": "410cb214-e895-4c2f-8446-7a2c8c66bfc2",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bpb-panel-4e2c.sakwra939.workers.dev|443|d713a25e-d96c-4755-94f4-9a0e0cd1ad68": {
+   "server": "bpb-panel-4e2c.sakwra939.workers.dev",
+   "port": 443,
+   "uuid": "d713a25e-d96c-4755-94f4-9a0e0cd1ad68",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bpb-v.pages.dev|2053|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "bpb-v.pages.dev",
+   "port": 2053,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bpb-worker-panel-brh.pages.dev|8443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "bpb-worker-panel-brh.pages.dev",
+   "port": 8443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bpb-worker-panel-brh.pages.dev|2053|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "bpb-worker-panel-brh.pages.dev",
+   "port": 2053,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bpb-worker-panel-brh.pages.dev|2087|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "bpb-worker-panel-brh.pages.dev",
+   "port": 2087,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bpb-worker-panel1-e4p.pages.dev|443|4045e84e-5e3c-4f70-8ff5-c1097882a55a": {
+   "server": "bpb-worker-panel1-e4p.pages.dev",
+   "port": 443,
+   "uuid": "4045e84e-5e3c-4f70-8ff5-c1097882a55a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "broken-glitter-6d2f.408-51c.workers.dev|8880|70853635-5b3e-4561-bd3f-4354b56194de": {
+   "server": "broken-glitter-6d2f.408-51c.workers.dev",
+   "port": 8880,
+   "uuid": "70853635-5b3e-4561-bd3f-4354b56194de",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bypassfilter.cmyyvat.workers.dev|443|b0e6a2c9-e667-4e42-9cb3-77d7db3e736b": {
+   "server": "bypassfilter.cmyyvat.workers.dev",
+   "port": 443,
+   "uuid": "b0e6a2c9-e667-4e42-9cb3-77d7db3e736b",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bypassfilter.test-fad.workers.dev|443|b0e6a2c9-e667-4e42-9cb3-77d7db3e736b": {
+   "server": "bypassfilter.test-fad.workers.dev",
+   "port": 443,
+   "uuid": "b0e6a2c9-e667-4e42-9cb3-77d7db3e736b",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "bypassfilter.wrevdav.workers.dev|443|b0e6a2c9-e667-4e42-9cb3-77d7db3e736b": {
+   "server": "bypassfilter.wrevdav.workers.dev",
+   "port": 443,
+   "uuid": "b0e6a2c9-e667-4e42-9cb3-77d7db3e736b",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "c6zorwebux8s.mosinp777.workers.dev|8443|50414e45-4c5f-5a45-5553-7c0e5b2f7cd7": {
+   "server": "c6zorwebux8s.mosinp777.workers.dev",
+   "port": 8443,
+   "uuid": "50414e45-4c5f-5a45-5553-7c0e5b2f7cd7",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "cfpage-39t.pages.dev|443|bba5ce00-09e4-4fce-8d26-35db5b4e38d4": {
+   "server": "cfpage-39t.pages.dev",
+   "port": 443,
+   "uuid": "bba5ce00-09e4-4fce-8d26-35db5b4e38d4",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "cgxgqcheiamna-jks01fidlsnqojwf-s.aliama.workers.dev|443|d8c14c5c-a80a-4f6f-a5fb-52071849c443": {
+   "server": "cgxgqcheiamna-jks01fidlsnqojwf-s.aliama.workers.dev",
+   "port": 443,
+   "uuid": "d8c14c5c-a80a-4f6f-a5fb-52071849c443",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "crimson-smoke-7818.397.workers.dev|8880|d6bdda67-168d-4501-a2c1-ef01070cb327": {
+   "server": "crimson-smoke-7818.397.workers.dev",
+   "port": 8880,
+   "uuid": "d6bdda67-168d-4501-a2c1-ef01070cb327",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "curly-night-6928.ggdhchjk.workers.dev|443|4ce7cb8a-f9b1-4bfa-a80d-9e168c61a633": {
+   "server": "curly-night-6928.ggdhchjk.workers.dev",
+   "port": 443,
+   "uuid": "4ce7cb8a-f9b1-4bfa-a80d-9e168c61a633",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "dabf5ca6.de1-1nd.pages.dev|443|9902fc94-31f9-4afe-b37a-82f5790b3d2a": {
+   "server": "dabf5ca6.de1-1nd.pages.dev",
+   "port": 443,
+   "uuid": "9902fc94-31f9-4afe-b37a-82f5790b3d2a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "delicate-cell-a4e1.ir-comx1.workers.dev|80|fcf3f42a-1b88-e1b1-968f-c5ad00000000": {
+   "server": "delicate-cell-a4e1.ir-comx1.workers.dev",
+   "port": 80,
+   "uuid": "fcf3f42a-1b88-e1b1-968f-c5ad00000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-01eeff.ezaccess19f879f.workers.dev|443|3515fab9-6e91-467f-b30a-7c17f0dafae5": {
+   "server": "ez-01eeff.ezaccess19f879f.workers.dev",
+   "port": 443,
+   "uuid": "3515fab9-6e91-467f-b30a-7c17f0dafae5",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-041a82.ezaccess1225a0b.workers.dev|443|5395dc1d-6fdb-46ff-ba67-a3f0b8a0d14d": {
+   "server": "ez-041a82.ezaccess1225a0b.workers.dev",
+   "port": 443,
+   "uuid": "5395dc1d-6fdb-46ff-ba67-a3f0b8a0d14d",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-1707bf.codeine956.workers.dev|2096|c1d27188-4e98-4d20-b85e-dc1aa5f8c453": {
+   "server": "ez-1707bf.codeine956.workers.dev",
+   "port": 2096,
+   "uuid": "c1d27188-4e98-4d20-b85e-dc1aa5f8c453",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-3f629f.ezaccess13e8669.workers.dev|443|15d5b6ed-8a00-c843-fe6d-b6a300000000": {
+   "server": "ez-3f629f.ezaccess13e8669.workers.dev",
+   "port": 443,
+   "uuid": "15d5b6ed-8a00-c843-fe6d-b6a300000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-698d9e.ezaccess1630ddd.workers.dev|2096|50414e45-4c5f-5a45-5553-14a885f8924c": {
+   "server": "ez-698d9e.ezaccess1630ddd.workers.dev",
+   "port": 2096,
+   "uuid": "50414e45-4c5f-5a45-5553-14a885f8924c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-733129.nova-b6ad66.workers.dev|443|756702ad-3df1-fe31-176b-325500000000": {
+   "server": "ez-733129.nova-b6ad66.workers.dev",
+   "port": 443,
+   "uuid": "756702ad-3df1-fe31-176b-325500000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-abcc2c.igunsjgjnfgn.workers.dev|2096|50414e45-4c5f-5a45-5553-9b0ee99e36dd": {
+   "server": "ez-abcc2c.igunsjgjnfgn.workers.dev",
+   "port": 2096,
+   "uuid": "50414e45-4c5f-5a45-5553-9b0ee99e36dd",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ez-ec6550.ez-5f7803.workers.dev|443|a22cec47-f162-4277-9f8b-07af1ae7d755": {
+   "server": "ez-ec6550.ez-5f7803.workers.dev",
+   "port": 443,
+   "uuid": "a22cec47-f162-4277-9f8b-07af1ae7d755",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ezaccess-project-097b32.ez-b75eb6.workers.dev|443|bd74c453-a30e-4069-aed3-bfbdb2fb6757": {
+   "server": "ezaccess-project-097b32.ez-b75eb6.workers.dev",
+   "port": 443,
+   "uuid": "bd74c453-a30e-4069-aed3-bfbdb2fb6757",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "free.server11peekconfig.workers.dev|443|63f1ce15-1a88-4698-8a0e-59b85d75e607": {
+   "server": "free.server11peekconfig.workers.dev",
+   "port": 443,
+   "uuid": "63f1ce15-1a88-4698-8a0e-59b85d75e607",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "free.vispi.workers.dev|443|96a310cc-f14d-458c-b6dc-6584388b53cb": {
+   "server": "free.vispi.workers.dev",
+   "port": 443,
+   "uuid": "96a310cc-f14d-458c-b6dc-6584388b53cb",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "free.vispi.workers.dev|443|cb66a6a1-04de-4063-925f-4824758e382f": {
+   "server": "free.vispi.workers.dev",
+   "port": 443,
+   "uuid": "cb66a6a1-04de-4063-925f-4824758e382f",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "h7-83w.pages.dev|2053|0f4d41cf-0be1-4fcc-ac41-53b843ba0752": {
+   "server": "h7-83w.pages.dev",
+   "port": 2053,
+   "uuid": "0f4d41cf-0be1-4fcc-ac41-53b843ba0752",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "h7-83w.pages.dev|443|0f4d41cf-0be1-4fcc-ac41-53b843ba0752": {
+   "server": "h7-83w.pages.dev",
+   "port": 443,
+   "uuid": "0f4d41cf-0be1-4fcc-ac41-53b843ba0752",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "hi.n2foriran.workers.dev|443|58e78cf6-2b50-40fb-b6bf-ec7eae5b5000": {
+   "server": "hi.n2foriran.workers.dev",
+   "port": 443,
+   "uuid": "58e78cf6-2b50-40fb-b6bf-ec7eae5b5000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "icy-morning-df86.alisooltaniiii2024ali.workers.dev|443|7ba17ba6-8d1d-4968-882b-f5a3b43eb51d": {
+   "server": "icy-morning-df86.alisooltaniiii2024ali.workers.dev",
+   "port": 443,
+   "uuid": "7ba17ba6-8d1d-4968-882b-f5a3b43eb51d",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ipcfpanellll.7c9e1b501d.workers.dev|2053|fa619565-b60a-4c7a-a019-02f43f9f34cf": {
+   "server": "ipcfpanellll.7c9e1b501d.workers.dev",
+   "port": 2053,
+   "uuid": "fa619565-b60a-4c7a-a019-02f43f9f34cf",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ipcfpanellll.7c9e1b501d.workers.dev|42087|fa619565-b60a-4c7a-a019-02f43f9f34cf": {
+   "server": "ipcfpanellll.7c9e1b501d.workers.dev",
+   "port": 42087,
+   "uuid": "fa619565-b60a-4c7a-a019-02f43f9f34cf",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ipcfpanellll.7c9e1b501d.workers.dev|8443|fa619565-b60a-4c7a-a019-02f43f9f34cf": {
+   "server": "ipcfpanellll.7c9e1b501d.workers.dev",
+   "port": 8443,
+   "uuid": "fa619565-b60a-4c7a-a019-02f43f9f34cf",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ipcfpanellll.7c9e1b501d.workers.dev|443|fa619565-b60a-4c7a-a019-02f43f9f34cf": {
+   "server": "ipcfpanellll.7c9e1b501d.workers.dev",
+   "port": 443,
+   "uuid": "fa619565-b60a-4c7a-a019-02f43f9f34cf",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "javascript.nodelib.workers.dev|443|3a936dde-62f0-4275-ad40-66f02571d22c": {
+   "server": "javascript.nodelib.workers.dev",
+   "port": 443,
+   "uuid": "3a936dde-62f0-4275-ad40-66f02571d22c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "join-masterserver.lehefe6790.workers.dev|443|f328ce2e-7410-4202-b99f-5f56c6012df5": {
+   "server": "join-masterserver.lehefe6790.workers.dev",
+   "port": 443,
+   "uuid": "f328ce2e-7410-4202-b99f-5f56c6012df5",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinmahdiserver-340.pages.dev|8443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinmahdiserver-340.pages.dev",
+   "port": 8443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinmahdiserver-857.pages.dev|8443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinmahdiserver-857.pages.dev",
+   "port": 8443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinmahdiserver-9w9.pages.dev|8443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinmahdiserver-9w9.pages.dev",
+   "port": 8443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "joinv2ngfast-49u.pages.dev|2087|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "joinv2ngfast-49u.pages.dev",
+   "port": 2087,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "lucky-lab-ac6d.caveyi8071.workers.dev|443|8a36be1d-7c78-4885-8a1f-bedf5ba7db1c": {
+   "server": "lucky-lab-ac6d.caveyi8071.workers.dev",
+   "port": 443,
+   "uuid": "8a36be1d-7c78-4885-8a1f-bedf5ba7db1c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "mahdiserver-903.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "mahdiserver-903.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "main-thunder-9fe446-spd.dev-team-f6b2e7.workers.dev|443|fe1ece85-a654-4ca4-a58a-88551ab4b8f0": {
+   "server": "main-thunder-9fe446-spd.dev-team-f6b2e7.workers.dev",
+   "port": 443,
+   "uuid": "fe1ece85-a654-4ca4-a58a-88551ab4b8f0",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "masterserver1-masterserver1-masterserver1-masterserver1.nawaji2757.workers.dev|443|4df5cd46-854f-46b8-a6dd-12dc0f22e9c5": {
+   "server": "masterserver1-masterserver1-masterserver1-masterserver1.nawaji2757.workers.dev",
+   "port": 443,
+   "uuid": "4df5cd46-854f-46b8-a6dd-12dc0f22e9c5",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "mohamad.fantomgavi.workers.dev|443|8890bbf7-1da1-4c74-8b01-71d261688a4f": {
+   "server": "mohamad.fantomgavi.workers.dev",
+   "port": 443,
+   "uuid": "8890bbf7-1da1-4c74-8b01-71d261688a4f",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "muddy-math-c1fc.tmpnriqueau89.workers.dev|443|532a9115-aee7-4d39-9638-1e5146de075b": {
+   "server": "muddy-math-c1fc.tmpnriqueau89.workers.dev",
+   "port": 443,
+   "uuid": "532a9115-aee7-4d39-9638-1e5146de075b",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "mxp6jvjacystdp-s4f.kjnnv3i410u6mq-itd.workers.dev|443|c5db14f6-2a21-401c-8160-a8093ff4ffd3": {
+   "server": "mxp6jvjacystdp-s4f.kjnnv3i410u6mq-itd.workers.dev",
+   "port": 443,
+   "uuid": "c5db14f6-2a21-401c-8160-a8093ff4ffd3",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "nahan-core.fatitelegram.workers.dev|443|73796e63-0000-4000-8000-000000000000": {
+   "server": "nahan-core.fatitelegram.workers.dev",
+   "port": 443,
+   "uuid": "73796e63-0000-4000-8000-000000000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "nameless-moon-7c4d.shafmrhjlos23.workers.dev|443|9e65fe63-b771-c63d-5272-fdd700000000": {
+   "server": "nameless-moon-7c4d.shafmrhjlos23.workers.dev",
+   "port": 443,
+   "uuid": "9e65fe63-b771-c63d-5272-fdd700000000",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "node-373268320-e58127.thatsmes-7b13.workers.dev|443|5c163081-d04d-4f43-ade3-e5504743cc93": {
+   "server": "node-373268320-e58127.thatsmes-7b13.workers.dev",
+   "port": 443,
+   "uuid": "5c163081-d04d-4f43-ade3-e5504743cc93",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "nvl-edge-dr-141026.pages.dev|2087|ed0b0682-5734-4a50-8728-db68d44a1b94": {
+   "server": "nvl-edge-dr-141026.pages.dev",
+   "port": 2087,
+   "uuid": "ed0b0682-5734-4a50-8728-db68d44a1b94",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "nvl-edge-dr-141026.pages.dev|2053|ed0b0682-5734-4a50-8728-db68d44a1b94": {
+   "server": "nvl-edge-dr-141026.pages.dev",
+   "port": 2053,
+   "uuid": "ed0b0682-5734-4a50-8728-db68d44a1b94",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "nvl-edge-dr-141026.pages.dev|8443|ed0b0682-5734-4a50-8728-db68d44a1b94": {
+   "server": "nvl-edge-dr-141026.pages.dev",
+   "port": 8443,
+   "uuid": "ed0b0682-5734-4a50-8728-db68d44a1b94",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "odd-violet-5440.asdgrweeee13.workers.dev|443|1443b7a1-7ba9-4ec9-b904-2e867367b5d7": {
+   "server": "odd-violet-5440.asdgrweeee13.workers.dev",
+   "port": 443,
+   "uuid": "1443b7a1-7ba9-4ec9-b904-2e867367b5d7",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "panel-silence.snqko10.workers.dev|2053|f81540ad-60b1-4217-ac84-60489b09d0aa": {
+   "server": "panel-silence.snqko10.workers.dev",
+   "port": 2053,
+   "uuid": "f81540ad-60b1-4217-ac84-60489b09d0aa",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "pardazesh12.pages.dev|443|f22b09c9-5fa6-4ed7-992f-1dcbc4dba3ad": {
+   "server": "pardazesh12.pages.dev",
+   "port": 443,
+   "uuid": "f22b09c9-5fa6-4ed7-992f-1dcbc4dba3ad",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "pardazeshvpn-tg18.pages.dev|443|bf7e1009-1574-44f7-86df-6cbecd338477": {
+   "server": "pardazeshvpn-tg18.pages.dev",
+   "port": 443,
+   "uuid": "bf7e1009-1574-44f7-86df-6cbecd338477",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "parmo.wewosac651.workers.dev|2083|719a68f9-d888-44ec-8ec6-6907ac8ee8d1": {
+   "server": "parmo.wewosac651.workers.dev",
+   "port": 2083,
+   "uuid": "719a68f9-d888-44ec-8ec6-6907ac8ee8d1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "peekconfig.hamrahfree2.workers.dev|2096|c648c6d0-4d3e-4f51-8ee6-4fcdbdddd684": {
+   "server": "peekconfig.hamrahfree2.workers.dev",
+   "port": 2096,
+   "uuid": "c648c6d0-4d3e-4f51-8ee6-4fcdbdddd684",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "peekconfigg.vipserver1-39d.workers.dev|2096|7c6a566b-4c4a-b8f2-1719-a3096b424141": {
+   "server": "peekconfigg.vipserver1-39d.workers.dev",
+   "port": 2096,
+   "uuid": "7c6a566b-4c4a-b8f2-1719-a3096b424141",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "ppal03.khaled-jackie.workers.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "ppal03.khaled-jackie.workers.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "pruritus.patiromer.workers.dev|443|0659eac3-137b-4002-ba2e-88da4d071235": {
+   "server": "pruritus.patiromer.workers.dev",
+   "port": 443,
+   "uuid": "0659eac3-137b-4002-ba2e-88da4d071235",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "q2-phbest7v2a8iuowpr.g0xigfh41wwnv39y-b3rzmht.workers.dev|443|709b1cf4-a386-4cbf-bcf4-46f03c4788a8": {
+   "server": "q2-phbest7v2a8iuowpr.g0xigfh41wwnv39y-b3rzmht.workers.dev",
+   "port": 443,
+   "uuid": "709b1cf4-a386-4cbf-bcf4-46f03c4788a8",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "rammstein.tagnovolta.workers.dev|443|1ad9ac8a-0b4a-4d0a-a3f5-a5d0b0b0f12e": {
+   "server": "rammstein.tagnovolta.workers.dev",
+   "port": 443,
+   "uuid": "1ad9ac8a-0b4a-4d0a-a3f5-a5d0b0b0f12e",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "rapid-lab-95ef.173-74c.workers.dev|8880|30a88c40-581e-4952-aa4c-8af95686ede0": {
+   "server": "rapid-lab-95ef.173-74c.workers.dev",
+   "port": 8880,
+   "uuid": "30a88c40-581e-4952-aa4c-8af95686ede0",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "restless-base-fe24.alirezahabibi20009.workers.dev|443|4908acbe-485f-4e1c-bb11-5dd04b9f7e88": {
+   "server": "restless-base-fe24.alirezahabibi20009.workers.dev",
+   "port": 443,
+   "uuid": "4908acbe-485f-4e1c-bb11-5dd04b9f7e88",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "restless-boat-ebf2.moha102030.workers.dev|443|95de071f-747c-dc07-36ac-5c0854a9e50e": {
+   "server": "restless-boat-ebf2.moha102030.workers.dev",
+   "port": 443,
+   "uuid": "95de071f-747c-dc07-36ac-5c0854a9e50e",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "rmgy.pages.dev|443|b1634f7c-a569-4587-adb0-e1ed8cf27966": {
+   "server": "rmgy.pages.dev",
+   "port": 443,
+   "uuid": "b1634f7c-a569-4587-adb0-e1ed8cf27966",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "selinc-------10-----selinc-----10----selinc.wxupwz.workers.dev|2096|92884c02-8b07-4519-b212-f917a14395c3": {
+   "server": "selinc-------10-----selinc-----10----selinc.wxupwz.workers.dev",
+   "port": 2096,
+   "uuid": "92884c02-8b07-4519-b212-f917a14395c3",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "selinc---selinc---selinc---selinc-8.qqdbfbrx.workers.dev|443|0a3eb1bb-405e-4d36-a9fc-c62bb8a29595": {
+   "server": "selinc---selinc---selinc---selinc-8.qqdbfbrx.workers.dev",
+   "port": 443,
+   "uuid": "0a3eb1bb-405e-4d36-a9fc-c62bb8a29595",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "selinc--3--3--3--selinc.eubda.workers.dev|2096|c57db8e2-555e-4c48-b262-ec20b4ae6a50": {
+   "server": "selinc--3--3--3--selinc.eubda.workers.dev",
+   "port": 2096,
+   "uuid": "c57db8e2-555e-4c48-b262-ec20b4ae6a50",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "selinc--3--3--3--selinc.eubda.workers.dev|2083|c57db8e2-555e-4c48-b262-ec20b4ae6a50": {
+   "server": "selinc--3--3--3--selinc.eubda.workers.dev",
+   "port": 2083,
+   "uuid": "c57db8e2-555e-4c48-b262-ec20b4ae6a50",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "server3.pegibol940.workers.dev|443|5da16620-0386-4da3-a252-12a6380ed1a6": {
+   "server": "server3.pegibol940.workers.dev",
+   "port": 443,
+   "uuid": "5da16620-0386-4da3-a252-12a6380ed1a6",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sholiii.hossein-f.workers.dev|443|3490f22a-f4a3-48af-b073-41e328b30216": {
+   "server": "sholiii.hossein-f.workers.dev",
+   "port": 443,
+   "uuid": "3490f22a-f4a3-48af-b073-41e328b30216",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sholiii.hossein-f.workers.dev|2096|9686c671-2b7b-55a0-a613-4355659df1e1": {
+   "server": "sholiii.hossein-f.workers.dev",
+   "port": 2096,
+   "uuid": "9686c671-2b7b-55a0-a613-4355659df1e1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sholp.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "sholp.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sholworker.hossein-f.workers.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "sholworker.hossein-f.workers.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "silent-cherry-7112.257.workers.dev|8880|e06b6255-1c90-4db0-bd8c-7704df82b27c": {
+   "server": "silent-cherry-7112.257.workers.dev",
+   "port": 8880,
+   "uuid": "e06b6255-1c90-4db0-bd8c-7704df82b27c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "silent-thunder-8469.shsfhhdfh.workers.dev|443|abe50676-d90e-4d13-8344-ee38c21da55a": {
+   "server": "silent-thunder-8469.shsfhhdfh.workers.dev",
+   "port": 443,
+   "uuid": "abe50676-d90e-4d13-8344-ee38c21da55a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sinaazizpor.cozwao.workers.dev|2096|b4f9c540-3911-4826-a274-e8d6d0cf8de1": {
+   "server": "sinaazizpor.cozwao.workers.dev",
+   "port": 2096,
+   "uuid": "b4f9c540-3911-4826-a274-e8d6d0cf8de1",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sisand.waztow.workers.dev|2096|fc1191c8-e724-482f-a492-90d3d386719c": {
+   "server": "sisand.waztow.workers.dev",
+   "port": 2096,
+   "uuid": "fc1191c8-e724-482f-a492-90d3d386719c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "small-scene-f215.amiralizarefast1.workers.dev|443|d9f94532-c4d4-4f94-ba23-6eb6d35bfc7d": {
+   "server": "small-scene-f215.amiralizarefast1.workers.dev",
+   "port": 443,
+   "uuid": "d9f94532-c4d4-4f94-ba23-6eb6d35bfc7d",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "small-tree-9ec0.84-971.workers.dev|8880|8546bcef-8456-41a2-82bc-d2231b42b769": {
+   "server": "small-tree-9ec0.84-971.workers.dev",
+   "port": 8880,
+   "uuid": "8546bcef-8456-41a2-82bc-d2231b42b769",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "snowy-lab-6cab.237-2da.workers.dev|8880|8bcfe782-60c4-4c09-b46c-330f1aa3741c": {
+   "server": "snowy-lab-6cab.237-2da.workers.dev",
+   "port": 8880,
+   "uuid": "8bcfe782-60c4-4c09-b46c-330f1aa3741c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "soskeynets-butterfly-8496.erfannull36.workers.dev|443|29fb68bb-ff05-4fd4-8393-cc6c05d81a79": {
+   "server": "soskeynets-butterfly-8496.erfannull36.workers.dev",
+   "port": 443,
+   "uuid": "29fb68bb-ff05-4fd4-8393-cc6c05d81a79",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "soskeynets-jks01fidlsnqojwf-s.aliama.workers.dev|443|d8c14c5c-a80a-4f6f-a5fb-52071849c443": {
+   "server": "soskeynets-jks01fidlsnqojwf-s.aliama.workers.dev",
+   "port": 443,
+   "uuid": "d8c14c5c-a80a-4f6f-a5fb-52071849c443",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "soskeynets-project-4c7950.ez-dc9bbb.workers.dev|443|96e341a7-3077-4613-b482-41bd9c90cc4d": {
+   "server": "soskeynets-project-4c7950.ez-dc9bbb.workers.dev",
+   "port": 443,
+   "uuid": "96e341a7-3077-4613-b482-41bd9c90cc4d",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sub.mojtabamirbaqeri961.workers.dev|2087|b40f1387-52dd-5953-bfcd-e961b6a834f8": {
+   "server": "sub.mojtabamirbaqeri961.workers.dev",
+   "port": 2087,
+   "uuid": "b40f1387-52dd-5953-bfcd-e961b6a834f8",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "sub.shadowsokstes.workers.dev|2096|70f5d3b8-7d31-4d7d-9467-e43752d66fca": {
+   "server": "sub.shadowsokstes.workers.dev",
+   "port": 2096,
+   "uuid": "70f5d3b8-7d31-4d7d-9467-e43752d66fca",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "tabrizm138.lll.l0l.lll.workers.dev|2086|c6812323-833b-454d-80c0-e1ccc22e9fc5": {
+   "server": "tabrizm138.lll.l0l.lll.workers.dev",
+   "port": 2086,
+   "uuid": "c6812323-833b-454d-80c0-e1ccc22e9fc5",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "test.ghwhdr51.workers.dev|443|b8875d59-7568-4041-829a-cc6c82b70022": {
+   "server": "test.ghwhdr51.workers.dev",
+   "port": 443,
+   "uuid": "b8875d59-7568-4041-829a-cc6c82b70022",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "uciranir-uciranir-uciranir-uciranir-uciranir-uiranir-uciranir4.bopidi6268.workers.dev|443|891d999f-7864-45c5-8db9-3c69f35dcb96": {
+   "server": "uciranir-uciranir-uciranir-uciranir-uciranir-uiranir-uciranir4.bopidi6268.workers.dev",
+   "port": 443,
+   "uuid": "891d999f-7864-45c5-8db9-3c69f35dcb96",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "uezp04e7uv2s.tlzzfveeuqcs.workers.dev|443|50414e45-4c5f-5a45-5553-f8355d1b1c08": {
+   "server": "uezp04e7uv2s.tlzzfveeuqcs.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-f8355d1b1c08",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "uigukjlgbkljguyfkjbk.pages.dev|443|ab6ac91e-2e86-4f6b-99ac-dd1124a023c4": {
+   "server": "uigukjlgbkljguyfkjbk.pages.dev",
+   "port": 443,
+   "uuid": "ab6ac91e-2e86-4f6b-99ac-dd1124a023c4",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "v2ngfast-v2ngfast-v2ngfast-v2ngfast.ftdbcdh.workers.dev|443|57ae96d8-4250-4db4-b11e-c6216acc403a": {
+   "server": "v2ngfast-v2ngfast-v2ngfast-v2ngfast.ftdbcdh.workers.dev",
+   "port": 443,
+   "uuid": "57ae96d8-4250-4db4-b11e-c6216acc403a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "v2ngfast-v2ngfast-v2ngfast-v2ngfast.jovego2551.workers.dev|443|2730487f-0ed5-4f04-92d5-f95f9253d4f4": {
+   "server": "v2ngfast-v2ngfast-v2ngfast-v2ngfast.jovego2551.workers.dev",
+   "port": 443,
+   "uuid": "2730487f-0ed5-4f04-92d5-f95f9253d4f4",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "v2ngfast-v2ngfast-v2ngfast-v2ngfast.rawiji9482.workers.dev|443|40dd4d90-ebb9-46f8-99ba-9ff7b7ea531c": {
+   "server": "v2ngfast-v2ngfast-v2ngfast-v2ngfast.rawiji9482.workers.dev",
+   "port": 443,
+   "uuid": "40dd4d90-ebb9-46f8-99ba-9ff7b7ea531c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "v2ngfast-v2ngfast-v2ngfast-v2ngfast.xohiyok250.workers.dev|443|7fb5fcb6-c8fa-48e4-8757-f8731a3c3030": {
+   "server": "v2ngfast-v2ngfast-v2ngfast-v2ngfast.xohiyok250.workers.dev",
+   "port": 443,
+   "uuid": "7fb5fcb6-c8fa-48e4-8757-f8731a3c3030",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "v2ray-vmess-free.keitldp.workers.dev|443|417ce651-8fd8-4667-b5cd-aa4980aff66a": {
+   "server": "v2ray-vmess-free.keitldp.workers.dev",
+   "port": 443,
+   "uuid": "417ce651-8fd8-4667-b5cd-aa4980aff66a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "vkvd8bpskvxgjwdvcidxgoccr.javanbaghe.workers.dev|80|923e051a-f598-4ea5-9c6c-f7e37c438a60": {
+   "server": "vkvd8bpskvxgjwdvcidxgoccr.javanbaghe.workers.dev",
+   "port": 80,
+   "uuid": "923e051a-f598-4ea5-9c6c-f7e37c438a60",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "w1z2qhevu1ps.7tzwwhemurss.workers.dev|443|50414e45-4c5f-5a45-5553-39a51b68c271": {
+   "server": "w1z2qhevu1ps.7tzwwhemurss.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-39a51b68c271",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "w1z2qhevu1ps.7tzwwhemurss.workers.dev|2096|50414e45-4c5f-5a45-5553-39a51b68c271": {
+   "server": "w1z2qhevu1ps.7tzwwhemurss.workers.dev",
+   "port": 2096,
+   "uuid": "50414e45-4c5f-5a45-5553-39a51b68c271",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "weathered-mode-8f39.83-33c.workers.dev|8880|cc9082e4-9c7c-4cef-a0f5-963363bed638": {
+   "server": "weathered-mode-8f39.83-33c.workers.dev",
+   "port": 8880,
+   "uuid": "cc9082e4-9c7c-4cef-a0f5-963363bed638",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "white-snowflake-e65e.queenmahsan1.workers.dev|443|f2564bb4-9960-4ccb-8017-bc02802f768a": {
+   "server": "white-snowflake-e65e.queenmahsan1.workers.dev",
+   "port": 443,
+   "uuid": "f2564bb4-9960-4ccb-8017-bc02802f768a",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "worker-5n2.pages.dev|443|89b3cbba-e6ac-485a-9481-976a0415eab9": {
+   "server": "worker-5n2.pages.dev",
+   "port": 443,
+   "uuid": "89b3cbba-e6ac-485a-9481-976a0415eab9",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "y5zihgecul4s.x1z361egusys.workers.dev|443|50414e45-4c5f-5a45-5553-8516b0dd5664": {
+   "server": "y5zihgecul4s.x1z361egusys.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-8516b0dd5664",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "yellow-disk-0edf.diyenec996.workers.dev|443|e73d4e2a-ac73-4948-960a-2c2dd57b7ea8": {
+   "server": "yellow-disk-0edf.diyenec996.workers.dev",
+   "port": 443,
+   "uuid": "e73d4e2a-ac73-4948-960a-2c2dd57b7ea8",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "z-e-u-s-panel-ogpqo9.z-e-u-s-7mdylr.workers.dev|443|50414e45-4c5f-5a45-5553-bd98522d0938": {
+   "server": "z-e-u-s-panel-ogpqo9.z-e-u-s-7mdylr.workers.dev",
+   "port": 443,
+   "uuid": "50414e45-4c5f-5a45-5553-bd98522d0938",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "z-e-u-s-panel-ukmpgx.zeus-gh4hm9tv09f1.workers.dev|2096|50414e45-4c5f-5a45-5553-7f7051730076": {
+   "server": "z-e-u-s-panel-ukmpgx.zeus-gh4hm9tv09f1.workers.dev",
+   "port": 2096,
+   "uuid": "50414e45-4c5f-5a45-5553-7f7051730076",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-2x50i7.zeus-z3vu4r.workers.dev|443|2784597c-ef5b-45b2-bdb5-1b046fb9c461": {
+   "server": "zeus-panel-2x50i7.zeus-z3vu4r.workers.dev",
+   "port": 443,
+   "uuid": "2784597c-ef5b-45b2-bdb5-1b046fb9c461",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-araf9k.kingworkerwfsf.workers.dev|443|ff7b0b9c-3dfc-400c-ae98-a833373d89ab": {
+   "server": "zeus-panel-araf9k.kingworkerwfsf.workers.dev",
+   "port": 443,
+   "uuid": "ff7b0b9c-3dfc-400c-ae98-a833373d89ab",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-exqnx0.ahmad-7761376.workers.dev|2083|fd8d03ff-2bc1-4d25-8521-264a64f3b790": {
+   "server": "zeus-panel-exqnx0.ahmad-7761376.workers.dev",
+   "port": 2083,
+   "uuid": "fd8d03ff-2bc1-4d25-8521-264a64f3b790",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-exqnx0.ahmad-7761376.workers.dev|8443|fd8d03ff-2bc1-4d25-8521-264a64f3b790": {
+   "server": "zeus-panel-exqnx0.ahmad-7761376.workers.dev",
+   "port": 8443,
+   "uuid": "fd8d03ff-2bc1-4d25-8521-264a64f3b790",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-g75bgi.zeus-1e8zqa.workers.dev|2053|febc7c0d-1c70-4fb6-9326-51da52efc483": {
+   "server": "zeus-panel-g75bgi.zeus-1e8zqa.workers.dev",
+   "port": 2053,
+   "uuid": "febc7c0d-1c70-4fb6-9326-51da52efc483",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-g75bgi.zeus-1e8zqa.workers.dev|2082|febc7c0d-1c70-4fb6-9326-51da52efc483": {
+   "server": "zeus-panel-g75bgi.zeus-1e8zqa.workers.dev",
+   "port": 2082,
+   "uuid": "febc7c0d-1c70-4fb6-9326-51da52efc483",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-g75bgi.zeus-1e8zqa.workers.dev|443|febc7c0d-1c70-4fb6-9326-51da52efc483": {
+   "server": "zeus-panel-g75bgi.zeus-1e8zqa.workers.dev",
+   "port": 443,
+   "uuid": "febc7c0d-1c70-4fb6-9326-51da52efc483",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-g75bgi.zeus-1e8zqa.workers.dev|8880|febc7c0d-1c70-4fb6-9326-51da52efc483": {
+   "server": "zeus-panel-g75bgi.zeus-1e8zqa.workers.dev",
+   "port": 8880,
+   "uuid": "febc7c0d-1c70-4fb6-9326-51da52efc483",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  },
+  "zeus-panel-n4jlnw.zeus-r00fu6.workers.dev|2053|83103a5a-260e-4109-885b-f5ae73a0920c": {
+   "server": "zeus-panel-n4jlnw.zeus-r00fu6.workers.dev",
+   "port": 2053,
+   "uuid": "83103a5a-260e-4109-885b-f5ae73a0920c",
+   "last_test": "2026-12-06T03:22:59Z",
+   "result": "dead"
+  }
+ }
+}
