@@ -110,6 +110,21 @@ def main() -> int:
                            reverse=True)[: args.seen_cap])
     seen = kept
 
+    # Generated names come from per-shard verification, so the same worker on
+    # two ports can collide across shards.  Keep existing names stable and
+    # uniquify only the newly added entries.
+    used = {c.get("name") for k, c in inventory.items()
+            if k in existing_keys and c.get("name")}
+    for k in sorted(inventory):
+        if k in existing_keys:
+            continue
+        c = inventory[k]
+        name = c.get("name") or "cf"
+        while name in used:
+            name += "x"
+        c["name"] = name
+        used.add(name)
+
     active = [c for c in inventory.values() if c.get("status") == "active"]
     active.sort(key=lambda c: c["name"])
     dead = [c for c in inventory.values() if c.get("status") != "active"]
@@ -133,8 +148,10 @@ def main() -> int:
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(json.dumps(doc, indent=1, ensure_ascii=False), encoding="utf-8")
 
+    hosts = {c["server"] for c in active}
     print(f"verified {refreshed} (new {added}), dead {failed}, "
-          f"active {len(active)}, inventory {len(all_inst)}, seen {len(seen)}")
+          f"active {len(active)} nodes / {len(hosts)} distinct workers, "
+          f"inventory {len(all_inst)}, seen {len(seen)}")
     return 0
 
 

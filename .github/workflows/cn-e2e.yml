@@ -93,7 +93,8 @@ jobs:
         run: |
           if git fetch --depth=1 origin state 2>/dev/null \
              && git show FETCH_HEAD:data/validated-instances.json \
-                > data/validated-instances.json; then
+                > data/validated-instances.json.tmp \
+             && mv data/validated-instances.json.tmp data/validated-instances.json; then
             python3 -c 'import json; d=json.load(open("data/validated-instances.json")); print("state instances:", len(d.get("instances", [])))'
           else
             echo "no state branch yet; using committed inventory"
@@ -170,7 +171,8 @@ jobs:
       - name: Restore state inventory
         run: |
           if git fetch --depth=1 origin state 2>/dev/null \
-             && git show FETCH_HEAD:data/instances.json > data/instances.json; then
+             && git show FETCH_HEAD:data/instances.json > data/instances.json.tmp \
+             && mv data/instances.json.tmp data/instances.json; then
             python3 -c 'import json; d=json.load(open("data/instances.json")); print("state inventory:", len(d.get("instances", [])))'
           else
             echo "using committed inventory"

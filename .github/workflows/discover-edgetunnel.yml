@@ -49,8 +49,11 @@ jobs:
           mkdir -p state/data
           if git fetch --depth=1 origin state 2>/dev/null; then
             for f in instances.json validated-instances.json seen-candidates.json; do
-              git show "FETCH_HEAD:data/$f" > "state/data/$f" 2>/dev/null \
-                || rm -f "state/data/$f"
+              if git show "FETCH_HEAD:data/$f" > "state/data/$f.tmp" 2>/dev/null; then
+                mv "state/data/$f.tmp" "state/data/$f"
+              else
+                rm -f "state/data/$f.tmp" "state/data/$f"
+              fi
             done
           fi
           ls -l state/data || true
@@ -158,8 +161,11 @@ jobs:
           mkdir -p state/data
           if git fetch --depth=1 origin state 2>/dev/null; then
             for f in instances.json validated-instances.json seen-candidates.json; do
-              git show "FETCH_HEAD:data/$f" > "state/data/$f" 2>/dev/null \
-                || rm -f "state/data/$f"
+              if git show "FETCH_HEAD:data/$f" > "state/data/$f.tmp" 2>/dev/null; then
+                mv "state/data/$f.tmp" "state/data/$f"
+              else
+                rm -f "state/data/$f.tmp" "state/data/$f"
+              fi
             done
           fi
           ls -l state/data || true
