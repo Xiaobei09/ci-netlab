@@ -53,6 +53,10 @@ State files:
 - `data/instances.json` — full inventory (`active` / `dead`), never loses known workers
 - `data/validated-instances.json` — active subset, what probes actually consume
 - `data/seen-candidates.json` — recently tested candidates (dedupe, 30-day TTL)
+- `data/quality/google.tunnel.json` — latest e2e tunnel verdict sidecar
+  (`cn-e2e.yml` merge writes it; `scripts/export_google_tunnel.py` rebuilds it
+  from shard JSONL). Import it into PCB with `scripts/import_google_tunnel.py`
+  so `all.json` can join the `tunnel` layer into `send_cn`.
 
 ```bash
 # discover + verify + persist

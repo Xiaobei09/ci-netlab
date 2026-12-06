@@ -258,6 +258,7 @@ def main() -> int:
         "skipped_seen": len([k for k in found if k in skip and k not in known]),
         "candidates": fresh,
     }
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     Path(args.out).write_text(json.dumps(doc, indent=1, ensure_ascii=False),
                               encoding="utf-8")
     print(f"new candidates: {len(fresh)} / scanned {len(found)}")

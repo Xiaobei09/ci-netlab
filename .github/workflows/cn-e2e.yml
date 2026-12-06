@@ -214,25 +214,38 @@ jobs:
         run: |
           set -euo pipefail
           [ -f dist/validated-instances.json ] || exit 0
-          tmp="$(mktemp -d)"
-          cd "$tmp"
-          git init -q
-          git symbolic-ref HEAD refs/heads/state
-          git remote add origin \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
-          if git fetch -q --depth=1 origin state; then
-            git reset -q --hard FETCH_HEAD
-          fi
-          mkdir -p data
-          cp "$GITHUB_WORKSPACE/dist/validated-instances.json" data/validated-instances.json
-          if [ -f "$GITHUB_WORKSPACE/dist/instances.json" ]; then
-            cp "$GITHUB_WORKSPACE/dist/instances.json" data/instances.json
-          fi
-          git add data
-          git -c user.name='github-actions' \
-              -c user.email='actions@users.noreply.github.com' \
-              commit -q -m "state: validated edgetunnel instances $(date -u +%FT%TZ)"
-          git push -q origin HEAD:state
+          for attempt in 1 2 3; do
+            tmp="$(mktemp -d)"
+            cd "$tmp"
+            git init -q
+            git symbolic-ref HEAD refs/heads/state
+            git remote add origin \
+              "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            if git fetch -q --depth=1 origin state; then
+              git reset -q --hard FETCH_HEAD
+            fi
+            mkdir -p data
+            cp "$GITHUB_WORKSPACE/dist/validated-instances.json" data/validated-instances.json
+            if [ -f "$GITHUB_WORKSPACE/dist/instances.json" ]; then
+              cp "$GITHUB_WORKSPACE/dist/instances.json" data/instances.json
+            fi
+            git add data
+            if git diff --cached --quiet; then
+              echo "validated inventory unchanged"
+              exit 0
+            fi
+            git -c user.name='github-actions' \
+                -c user.email='actions@users.noreply.github.com' \
+                commit -q -m "state: validated edgetunnel instances $(date -u +%FT%TZ)"
+            if git push -q origin HEAD:state; then
+              echo "state pushed on attempt $attempt"
+              exit 0
+            fi
+            cd "$GITHUB_WORKSPACE"
+            sleep $((attempt * 3))
+          done
+          echo "state push failed after retries" >&2
+          exit 1
 
       - name: Upload validated subscription result
         uses: actions/upload-artifact@v4
@@ -249,6 +262,8 @@ jobs:
     needs: probe
     if: always()
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -263,6 +278,72 @@ jobs:
       - name: Summarize
         run: |
           python3 scripts/summarize_cn_edgetunnel.py results summary.md
+
+      - name: Fetch pool for coverage
+        env:
+          SOURCE: ${{ inputs.source }}
+        run: |
+          curl -fsSL --retry 3 --max-time 180 "$SOURCE" -o /tmp/all_cn.txt
+          wc -l /tmp/all_cn.txt
+
+      - name: Build tunnel sidecar
+        run: |
+          shopt -s nullglob
+          files=(results/*.jsonl)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "no shard rows; skipping sidecar"
+            exit 0
+          fi
+          python3 scripts/export_google_tunnel.py \
+            --results "${files[@]}" \
+            --pool /tmp/all_cn.txt \
+            --run-id "${{ github.run_id }}" \
+            --mode "${{ inputs.mode }}" \
+            --out dist/google.tunnel.json
+
+      - name: Upload tunnel sidecar
+        if: ${{ hashFiles('dist/google.tunnel.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: cn-edgetunnel-tunnel-sidecar
+          path: dist/google.tunnel.json
+          retention-days: 30
+
+      - name: Save tunnel sidecar to state
+        if: ${{ hashFiles('dist/google.tunnel.json') != '' }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            tmp="$(mktemp -d)"
+            cd "$tmp"
+            git init -q
+            git symbolic-ref HEAD refs/heads/state
+            git remote add origin \
+              "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            if git fetch -q --depth=1 origin state; then
+              git reset -q --hard FETCH_HEAD
+            fi
+            mkdir -p data/quality
+            cp "$GITHUB_WORKSPACE/dist/google.tunnel.json" data/quality/google.tunnel.json
+            git add data
+            if git diff --cached --quiet; then
+              echo "tunnel sidecar unchanged"
+              exit 0
+            fi
+            git -c user.name='github-actions' \
+                -c user.email='actions@users.noreply.github.com' \
+                commit -q -m "state: google tunnel sidecar $(date -u +%FT%TZ)"
+            if git push -q origin HEAD:state; then
+              echo "sidecar pushed on attempt $attempt"
+              exit 0
+            fi
+            cd "$GITHUB_WORKSPACE"
+            sleep $((attempt * 3))
+          done
+          echo "sidecar push failed after retries" >&2
+          exit 1
 
       - name: Upload summary
         uses: actions/upload-artifact@v4

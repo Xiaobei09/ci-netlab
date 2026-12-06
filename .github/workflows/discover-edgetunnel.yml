@@ -179,6 +179,12 @@ jobs:
 
       - name: Merge
         run: |
+          shopt -s nullglob
+          files=(dist/verified-*.json)
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "no verified shards; keeping state inventory unchanged"
+            exit 0
+          fi
           python3 scripts/merge_instances.py \
             --verified 'dist/verified-*.json' \
             --instances state/data/instances.json \
@@ -193,19 +199,35 @@ jobs:
         run: |
           set -euo pipefail
           test -f out/data/instances.json || exit 0
-          tmp="$(mktemp -d)"
-          mkdir -p "$tmp/data"
-          cp out/data/*.json "$tmp/data/"
-          cd "$tmp"
-          git init -q
-          git symbolic-ref HEAD refs/heads/state
-          git add data
-          git -c user.name='github-actions' \
-              -c user.email='actions@users.noreply.github.com' \
-              commit -q -m "state: edgetunnel discovery $(date -u +%FT%TZ)"
-          git push -q -f \
-            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
-            state
+          for attempt in 1 2 3; do
+            tmp="$(mktemp -d)"
+            cd "$tmp"
+            git init -q
+            git symbolic-ref HEAD refs/heads/state
+            git remote add origin \
+              "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+            if git fetch -q --depth=1 origin state; then
+              git reset -q --hard FETCH_HEAD
+            fi
+            mkdir -p data
+            cp "$GITHUB_WORKSPACE"/out/data/*.json data/
+            git add data
+            if git diff --cached --quiet; then
+              echo "state inventory unchanged"
+              exit 0
+            fi
+            git -c user.name='github-actions' \
+                -c user.email='actions@users.noreply.github.com' \
+                commit -q -m "state: edgetunnel discovery $(date -u +%FT%TZ)"
+            if git push -q origin HEAD:state; then
+              echo "state pushed on attempt $attempt"
+              exit 0
+            fi
+            cd "$GITHUB_WORKSPACE"
+            sleep $((attempt * 3))
+          done
+          echo "state push failed after retries" >&2
+          exit 1
 
       - name: Upload inventory snapshot
         uses: actions/upload-artifact@v4
