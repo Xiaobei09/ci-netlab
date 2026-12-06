@@ -136,6 +136,11 @@ queries.  The four are restored, and a zero page is now retried twice before it
 counts.  Removal still requires repeated zero yield or a
 hard failure (dead URL, `0B`, invalid scheme).
 
+Run `47649921354` (discover only, canceled before verify) shows the cost of
+the TTL bug: it selected 1844 rows, and 1158 of them (63%) already had a
+same-day `seen` record.  The next run is the first one that can spend its
+verify budget only on genuinely untested candidates.
+
 #### Measured yield
 
 Run `47644237393` (2026-12-06, the first run with the widened scope) verified
