@@ -190,17 +190,23 @@ def probe_one(xray: str, key: str, mode: str, worker_name: str, do_trace: bool):
         if not wait_port(port, 2.5):
             rec["error"] = "socks_not_ready"
             return rec
-        g = curl_code(port, "https://www.google.com/", 10)
+        # One probe decides whether the tunnel is up at all.  Bailing out on a
+        # dead key here is what keeps the full 45k run inside the CI budget:
+        # a dead entry otherwise costs 4 back-to-back timeouts (~45s).
+        g = curl_code(port, "https://www.google.com/", 8)
         rec["google"] = g
         g_code = g.split(" ", 1)[0]
         g_loc = g.split(" ", 1)[1] if " " in g else ""
         rec["google_code"] = g_code
         rec["google_loc"] = g_loc
         rec["hk"] = ".com.hk" in g_loc.lower() or ".google.com.hk" in g_loc.lower()
-        rec["google204"] = curl_code(port, "https://www.google.com/generate_204", 10)
-        yt = curl_code(port, "https://www.youtube.com/", 12, follow=True)
+        if not g_code.isdigit() or g_code in ("000", "0000"):
+            rec["ok"] = False
+            return rec
+        rec["google204"] = curl_code(port, "https://www.google.com/generate_204", 8)
+        yt = curl_code(port, "https://www.youtube.com/", 10, follow=True)
         rec["youtube"] = yt
-        srch = curl_code(port, "https://www.google.com/search?q=weather&gl=US", 12, follow=True)
+        srch = curl_code(port, "https://www.google.com/search?q=weather&gl=US", 10, follow=True)
         rec["search"] = srch
         rec["sorry"] = "/sorry" in srch.lower()
         rec["ok"] = g_code.isdigit() and g_code not in ("000", "0000") or \
