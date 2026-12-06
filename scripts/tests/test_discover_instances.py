@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Tests for edgetunnel candidate discovery and verification helpers."""
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+import discover_instances as D  # noqa: E402
+import merge_instances as M  # noqa: E402
+import verify_instances as V  # noqa: E402
+
+UUID = "12345678-1234-1234-1234-123456789012"
+
+
+def link(host: str, *, uuid: str = UUID, port: int = 443, **params) -> str:
+    query = {"type": "ws", "security": "tls", "path": "/"}
+    query.update(params)
+    qs = "&".join(f"{k}={v}" for k, v in query.items())
+    return f"vless://{uuid}@{host}:{port}?{qs}#node"
+
+
+class TestParseLinks(unittest.TestCase):
+    def test_workers_dev_ws_tls_accepted(self):
+        rows = D.parse_links(link("a.b.workers.dev"), "test")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["server"], "a.b.workers.dev")
+        self.assertEqual(rows[0]["port"], 443)
+
+    def test_pages_dev_accepted(self):
+        rows = D.parse_links(link("a.pages.dev", port=8443), "test")
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["port"], 8443)
+
+    def test_non_cf_host_rejected_by_default(self):
+        self.assertEqual(D.parse_links(link("proxy.example.com"), "test"), [])
+
+    def test_custom_frontend_needs_cf_sni_or_host(self):
+        text = link("proxy.example.com", sni="edge.workers.dev")
+        self.assertEqual(D.parse_links(text, "test"), [])
+        rows = D.parse_links(text, "test", allow_custom_frontends=True)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["server"], "proxy.example.com")
+        self.assertEqual(rows[0]["sni"], "edge.workers.dev")
+
+    def test_custom_frontend_without_cf_hint_rejected(self):
+        text = link("proxy.example.com", sni="proxy.example.com")
+        self.assertEqual(
+            D.parse_links(text, "test", allow_custom_frontends=True), [])
+
+    def test_non_ws_or_plaintext_rejected(self):
+        self.assertEqual(
+            D.parse_links(link("a.workers.dev", type="grpc"), "test"), [])
+        self.assertEqual(
+            D.parse_links(link("a.workers.dev", security="none"), "test"), [])
+
+    def test_short_uuid_rejected(self):
+        self.assertEqual(
+            D.parse_links(link("a.workers.dev", uuid="short"), "test"), [])
+
+    def test_ed_query_is_folded_into_path(self):
+        rows = D.parse_links(
+            link("a.workers.dev", path="/ws", ed="2560"), "test")
+        self.assertIn("ed=2560", rows[0]["path"])
+
+    def test_uuid_is_normalized_to_lower_case(self):
+        rows = D.parse_links(link("a.workers.dev", uuid=UUID.upper()), "test")
+        self.assertEqual(rows[0]["uuid"], UUID)
+
+
+class TestPortCollapse(unittest.TestCase):
+    def test_prefers_443_per_worker(self):
+        rows = [
+            {"server": "a.workers.dev", "uuid": UUID, "port": 8443},
+            {"server": "a.workers.dev", "uuid": UUID, "port": 443},
+            {"server": "a.workers.dev", "uuid": UUID, "port": 2053},
+        ]
+        picked = D.one_per_worker(rows)
+        self.assertEqual(len(picked), 1)
+        self.assertEqual(picked[0]["port"], 443)
+
+    def test_keeps_same_uuid_on_different_servers(self):
+        rows = [
+            {"server": "a.workers.dev", "uuid": UUID, "port": 443},
+            {"server": "b.workers.dev", "uuid": UUID, "port": 443},
+        ]
+        self.assertEqual(len(D.one_per_worker(rows)), 2)
+
+    def test_unknown_port_sorts_last(self):
+        rows = [
+            {"server": "a.workers.dev", "uuid": UUID, "port": 9999},
+            {"server": "a.workers.dev", "uuid": UUID, "port": 2053},
+        ]
+        self.assertEqual(D.one_per_worker(rows)[0]["port"], 2053)
+
+
+class TestPathScore(unittest.TestCase):
+    def test_vless_subscription_scores_above_readme(self):
+        self.assertGreater(D.path_score("subs/vless_001.txt"),
+                           D.path_score("README.md"))
+
+    def test_tree_candidate_filter_keeps_subscriptions(self):
+        self.assertGreaterEqual(D.path_score("output/all.txt"), 20)
+        self.assertLess(D.path_score("docs/example.md"), 20)
+
+
+class TestSelectFiles(unittest.TestCase):
+    def test_both_sources_keep_a_budget(self):
+        code = [("r", f"code{i}.txt") for i in range(10)]
+        tree = [("r", f"tree{i}.txt") for i in range(10)]
+        picked = D.select_files(code, tree, 3, 4)
+        self.assertEqual(len(picked), 7)
+        self.assertEqual(picked[:3], code[:3])
+        self.assertEqual(picked[3:], tree[:4])
+
+    def test_duplicates_are_removed_within_each_source(self):
+        code = [("r", "a.txt"), ("r", "a.txt")]
+        tree = [("r", "b.txt"), ("r", "b.txt")]
+        self.assertEqual(D.select_files(code, tree, 5, 5),
+                         [("r", "a.txt"), ("r", "b.txt")])
+
+
+class TestRepoTree(unittest.TestCase):
+    def test_readme_is_kept_alongside_high_score_files(self):
+        tree = "\n".join(["README.md", "subs/vless_001.txt",
+                          "docs/example.md", "output/all.txt"])
+        old = D.gh
+        D.gh = lambda *a, **k: tree
+        try:
+            rows = D.repo_tree_files("owner/repo", 2)
+        finally:
+            D.gh = old
+        paths = [p for _, p in rows]
+        self.assertIn("README.md", paths)
+        self.assertIn("subs/vless_001.txt", paths)
+        self.assertNotIn("docs/example.md", paths)
+
+
+class TestMergeKey(unittest.TestCase):
+    def test_identity_is_case_insensitive(self):
+        a = {"server": "A.Workers.dev", "port": "443", "uuid": UUID.upper()}
+        b = {"server": "a.workers.dev", "port": 443, "uuid": UUID}
+        self.assertEqual(M.key_of(a), M.key_of(b))
+
+
+class TestVerifyKeys(unittest.TestCase):
+    def _pool(self) -> str:
+        tmp = tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False)
+        for i in range(10):
+            tmp.write(f"10.0.0.{i}:443\n")
+        tmp.close()
+        return tmp.name
+
+    def test_keys_are_distinct_and_from_pool(self):
+        path = self._pool()
+        try:
+            keys = V.load_keys(path, 3, 0)
+            self.assertEqual(len(keys), 3)
+            self.assertEqual(len(set(keys)), 3)
+            self.assertTrue(all(k.startswith("10.0.0.") for k in keys))
+        finally:
+            Path(path).unlink()
+
+    def test_shard_salt_changes_selection(self):
+        path = self._pool()
+        try:
+            self.assertNotEqual(V.load_keys(path, 3, 0),
+                                V.load_keys(path, 3, 1))
+        finally:
+            Path(path).unlink()
+
+    def test_try_survives_a_probe_exception(self):
+        calls = []
+
+        def boom(c, key):
+            calls.append(key)
+            raise RuntimeError("xray crashed")
+
+        old = V.probe
+        V.probe = boom
+        try:
+            c = {"name": "n", "server": "a.workers.dev", "port": 443,
+                 "uuid": UUID, "path": "/", "sni": "a.workers.dev",
+                 "host": "a.workers.dev"}
+            got, rec, err = V._try(c, ["k1", "k2"])
+            self.assertIs(got, c)
+            self.assertIsNone(rec)
+            self.assertIn("RuntimeError", err)
+            self.assertEqual(calls, ["k1", "k2"])
+        finally:
+            V.probe = old
+
+    def test_try_returns_first_working_key(self):
+        def ok(c, key):
+            return {"g": "200" if key == "good" else "000"}
+
+        old = V.probe
+        V.probe = ok
+        try:
+            c = {"name": "n", "server": "a.workers.dev", "port": 443,
+                 "uuid": UUID, "path": "/", "sni": "a.workers.dev",
+                 "host": "a.workers.dev"}
+            _, rec, err = V._try(c, ["bad", "good"])
+            self.assertEqual(rec["g"], "200")
+            self.assertEqual(err, "")
+        finally:
+            V.probe = old
+
+
+if __name__ == "__main__":
+    unittest.main()

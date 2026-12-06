@@ -37,7 +37,7 @@ def short_name(server: str, uuid: str) -> str:
     return f"{(base or 'cf')[:18]}-{uuid[:4]}"
 
 
-def load_keys(path: str, count: int) -> list[str]:
+def load_keys(path: str, count: int, salt: int = 0) -> list[str]:
     keys, seen = [], set()
     for line in Path(path).read_text(encoding="utf-8", errors="replace").splitlines():
         k = line.split("#", 1)[0].strip()
@@ -46,8 +46,11 @@ def load_keys(path: str, count: int) -> list[str]:
             keys.append(k)
     if not keys:
         raise SystemExit(f"no keys in {path}")
-    random.seed(20261206)
-    return [random.choice(keys) for _ in range(max(1, count))]
+    # R2283: the first run gave every shard the same two entry keys, so one bad
+    # edge pair could fail every candidate in the run.  Salt by shard and
+    # sample without replacement; a live worker still needs only one good key.
+    rng = random.Random(20261206 + salt)
+    return rng.sample(keys, min(max(1, count), len(keys)))
 
 
 def probe(c: dict, key: str) -> dict:
@@ -99,14 +102,14 @@ def main() -> int:
     ap.add_argument("--out", default="dist/verified.json")
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--threads", type=int, default=6)
-    ap.add_argument("--keys", type=int, default=2)
+    ap.add_argument("--keys", type=int, default=3)
     args = ap.parse_args()
 
     idx, cnt = (int(x) for x in args.shard.split("/", 1))
     doc = json.loads(Path(args.candidates).read_text(encoding="utf-8"))
     cands = [c for c in doc.get("candidates", [])
              if stable_shard(c, cnt) == idx]
-    keys = load_keys(args.pool, args.keys)
+    keys = load_keys(args.pool, args.keys, idx)
     used = set()
     for c in cands:
         name = short_name(c["server"], c["uuid"])
@@ -120,7 +123,7 @@ def main() -> int:
     with ThreadPoolExecutor(max_workers=max(1, args.threads)) as ex:
         futures = {ex.submit(_try, c, keys): c for c in cands}
         for fut in futures:
-            c, rec = fut.result()
+            c, rec, err = fut.result()
             if rec:
                 inst = {k: c.get(k) for k in
                         ("name", "server", "port", "uuid", "path", "sni",
@@ -133,10 +136,14 @@ def main() -> int:
                       f"g={rec['g']} loc={rec.get('trace', {}).get('loc', '')}",
                       flush=True)
             else:
-                dead.append({"id": c["id"], "server": c["server"],
-                             "port": c["port"], "uuid": c["uuid"],
-                             "name": c["name"]})
-                print(f"--  {c['name']:22} {c['server']}:{c['port']}", flush=True)
+                row = {"id": c["id"], "server": c["server"],
+                       "port": c["port"], "uuid": c["uuid"],
+                       "name": c["name"]}
+                if err:
+                    row["error"] = err
+                dead.append(row)
+                print(f"--  {c['name']:22} {c['server']}:{c['port']}"
+                      f"{'  ' + err if err else ''}", flush=True)
 
     out = {
         "generated_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -152,14 +159,20 @@ def main() -> int:
     return 0
 
 
-def _try(c: dict, keys: list[str]) -> tuple[dict, dict | None]:
+def _try(c: dict, keys: list[str]) -> tuple[dict, dict | None, str]:
+    last_error = ""
     for key in keys:
-        rec = probe(c, key)
+        try:
+            rec = probe(c, key)
+        except Exception as e:  # noqa: BLE001
+            # One bad candidate/config must not abort a whole shard.
+            last_error = f"{type(e).__name__}: {e}"
+            continue
         g = str(rec.get("g", ""))
         if g.isdigit() and g not in ("000", "0000"):
             rec["g"] = g
-            return c, rec
-    return c, None
+            return c, rec, ""
+    return c, None, last_error
 
 
 if __name__ == "__main__":

@@ -30,7 +30,9 @@ def load(path: str, default):
 
 
 def key_of(c: dict) -> tuple:
-    return (c["server"], int(c["port"]), c["uuid"])
+    # Worker identity is case-insensitive; public links occasionally publish
+    # an upper-case UUID for a node already present in lower case.
+    return (c["server"].lower(), int(c["port"]), c["uuid"].lower())
 
 
 def main() -> int:
@@ -61,6 +63,8 @@ def main() -> int:
     for path in files:
         doc = json.loads(Path(path).read_text(encoding="utf-8"))
         for c in doc.get("ok", []):
+            c["server"] = c["server"].lower()
+            c["uuid"] = c["uuid"].lower()
             k = key_of(c)
             rec = inventory.get(k, {})
             for f in ("name", "server", "port", "uuid", "path", "sni",
@@ -76,21 +80,23 @@ def main() -> int:
             if c.get("trace"):
                 rec["trace"] = c["trace"]
             inventory[k] = rec
-            seen[f"{c['server']}|{int(c['port'])}|{c['uuid']}"] = {
-                "server": c["server"], "port": int(c["port"]),
-                "uuid": c["uuid"], "last_test": now, "result": "ok"}
+            seen[f"{c['server'].lower()}|{int(c['port'])}|{c['uuid'].lower()}"] = {
+                "server": c["server"].lower(), "port": int(c["port"]),
+                "uuid": c["uuid"].lower(), "last_test": now, "result": "ok"}
             added += k not in existing_keys
             refreshed += 1
         for c in doc.get("dead", []):
+            c["server"] = c["server"].lower()
+            c["uuid"] = c["uuid"].lower()
             k = key_of(c)
             if k in inventory and inventory[k].get("status") == "active":
                 # A previously active worker that now failed discovery is not
                 # demoted here: the subscription round-trip is the authority
                 # for removal, and a single pool-key failure is weak evidence.
                 continue
-            seen[f"{c['server']}|{int(c['port'])}|{c['uuid']}"] = {
-                "server": c["server"], "port": int(c["port"]),
-                "uuid": c["uuid"], "last_test": now, "result": "dead"}
+            seen[f"{c['server'].lower()}|{int(c['port'])}|{c['uuid'].lower()}"] = {
+                "server": c["server"].lower(), "port": int(c["port"]),
+                "uuid": c["uuid"].lower(), "last_test": now, "result": "dead"}
             failed += 1
 
     # prune seen

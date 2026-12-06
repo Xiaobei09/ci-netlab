@@ -54,15 +54,15 @@ State files:
 
 - `data/instances.json` — full inventory (`active` / `dead`), never loses known workers
 - `data/validated-instances.json` — active subset, what probes actually consume
-- `data/seen-candidates.json` — recently tested candidates (dedupe, 30-day TTL)
+- `data/seen-candidates.json` — recently tested candidates (discovery skips 14 days; entries retained 30 days)
 - `data/quality/google.tunnel.json` — latest e2e tunnel verdict sidecar
   (`cn-e2e.yml` merge writes it; `scripts/export_google_tunnel.py` rebuilds it
   from shard JSONL). Import it into PCB with `scripts/import_google_tunnel.py`
   so `all.json` can join the `tunnel` layer into `send_cn`.
 
 ```bash
-# discover + verify + persist
-gh workflow run discover-edgetunnel.yml -R Xiaobei09/ci-netlab --ref main -f pages=1 -f threads=6 -f keys=2
+# discover + verify + persist (defaults: 3 search pages, 3 keys, custom domains on)
+gh workflow run discover-edgetunnel.yml -R Xiaobei09/ci-netlab --ref main -f pages=3 -f threads=6 -f keys=3
 
 # full pool e2e (uses state/data/validated-instances.json automatically)
 gh workflow run cn-e2e.yml -R Xiaobei09/ci-netlab --ref main \

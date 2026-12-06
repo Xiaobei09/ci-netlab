@@ -63,6 +63,30 @@ better for coverage.  Such nodes stay `active` but carry a `note` in
 | c7zq8 | send_cn 362/1277 = 28.35%; local recheck 2026-12-06: worker HTTP 429, 4/4 VLESS keys `000` | keep, deprioritize |
 | broad-haze | clean 48.08%, dead 43.30% (553/1277) — highest probe failure in the inventory | keep, deprioritize |
 
+## Discovery scope
+
+`scripts/discover_instances.py` runs daily at `21:23Z` and combines three
+sources:
+
+- GitHub code search: 8 productive fingerprint queries, up to 3 pages each.
+- GitHub repository search: 4 queries, first 60 repos; each tree is enumerated
+  and the best 15 files per repo are fetched, plus `README.md`.
+- Six live public aggregators (the other six in the old list returned `0B`).
+
+The first successful run (`47605492581`) fetched 493 files, produced 222 new
+candidates, and verified **1 alive (0.45%)**.  A scope audit measured what the
+old settings missed: 3-page code search added 91 candidates (80 distinct
+workers), a 91-repo tree census added 196 (176 distinct), and the union of the
+three experiments was 509 rows / 423 distinct workers / 420 not in inventory.
+Three active nodes use custom domains, which the old suffix-only filter could
+not see at all.
+
+The current budget is up to 1000 code-search files plus 700 tree files, three
+pool keys per candidate, and four verification shards.  Identity is
+`(server, uuid)`: the same Worker published on several edge ports is verified
+once, preferring 443.  Candidates present in the inventory or tested within 14
+days are skipped, so each run spends its probe budget on genuinely new nodes.
+
 ## Pipeline
 
 1. `scripts/discover_instances.py` collects Worker/Pages VLESS links, skipping

@@ -11,7 +11,7 @@ on:
       pages:
         description: "GitHub code-search pages per query (1-3)"
         required: false
-        default: "1"
+        default: "3"
       threads:
         description: "concurrent Xray sessions per shard"
         required: false
@@ -19,7 +19,12 @@ on:
       keys:
         description: "pool keys tried per candidate before declaring it dead"
         required: false
-        default: "2"
+        default: "3"
+      custom_frontends:
+        description: "Also accept custom domains whose SNI/host is a workers.dev/pages.dev name"
+        type: boolean
+        required: false
+        default: true
   schedule:
     - cron: "23 21 * * *"
 
@@ -62,12 +67,18 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PAGES: ${{ inputs.pages }}
+          CUSTOM_FRONTENDS: ${{ inputs.custom_frontends }}
         run: |
+          extra=""
+          if [ "${CUSTOM_FRONTENDS:-true}" = "false" ]; then
+            extra="--no-custom-frontends"
+          fi
           python3 scripts/discover_instances.py \
             --out dist/candidates.json \
             --instances state/data/instances.json \
             --seen state/data/seen-candidates.json \
-            --pages "${PAGES:-1}" --repos 30 --workers 8
+            --pages "${PAGES:-3}" --repos 60 --files-per-repo 15 \
+            --max-code-files 1000 --max-tree-files 700 --workers 8 $extra
 
       - name: Upload candidates
         uses: actions/upload-artifact@v4
