@@ -1,7 +1,26 @@
 {
- "updated_at": "2026-12-06T12:19:02Z",
+ "updated_at": "2026-12-06T13:35:53Z",
  "source": "discovery+subscription",
  "instances": [
+  {
+   "name": "103-3930",
+   "server": "103.201.130.126",
+   "port": 443,
+   "uuid": "39303679-4e68-4233-8def-8f4f9e48d611",
+   "path": "/item/favouritesfp=chrome",
+   "sni": "tt-9nz.pages.dev",
+   "host": "tt-9nz.pages.dev",
+   "src": "github:curzydj8/v2ray-confighub",
+   "status": "active",
+   "last_ok": "2026-12-06T13:35:53Z",
+   "last_test": "2026-12-06T13:35:53Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "104.28.163.143",
+    "colo": "SJC",
+    "loc": "US"
+   }
+  },
   {
    "name": "104-5041",
    "server": "104.20.45.141",
@@ -60,6 +79,20 @@
    }
   },
   {
+   "name": "116-0027",
+   "server": "116.204.164.27",
+   "port": 7443,
+   "uuid": "00274dd7-7cee-420d-9942-b24d047611a7",
+   "path": "/@Marisa_kristi",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "src": "github:Argh73/VpnConfigCollector",
+   "status": "active",
+   "last_ok": "2026-12-06T13:35:53Z",
+   "last_test": "2026-12-06T13:35:53Z",
+   "verified_via": "discovery"
+  },
+  {
    "name": "116-0bae",
    "server": "116.204.164.17",
    "port": 7443,
@@ -77,6 +110,77 @@
     "colo": "NRT",
     "loc": "JP"
    }
+  },
+  {
+   "name": "116-dcd0",
+   "server": "116.204.164.30",
+   "port": 7443,
+   "uuid": "dcd08975-739e-44c7-9022-7c7fcb87e74b",
+   "path": "/@Marisa_kristi",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "src": "github:Argh73/VpnConfigCollector",
+   "status": "active",
+   "last_ok": "2026-12-06T13:35:53Z",
+   "last_test": "2026-12-06T13:35:53Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "152.70.85.63",
+    "colo": "KIX",
+    "loc": "JP"
+   }
+  },
+  {
+   "name": "128-87e7",
+   "server": "128.241.25.215",
+   "port": 30036,
+   "uuid": "87e7d0b2-faf6-4644-97ae-ad9bffca2c97",
+   "path": "/@Marisa_kristi",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "src": "github:Hidashimora/free-vpn-anti-rkn",
+   "status": "active",
+   "last_ok": "2026-12-06T13:35:53Z",
+   "last_test": "2026-12-06T13:35:53Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "172.238.19.67",
+    "colo": "NRT",
+    "loc": "JP"
+   }
+  },
+  {
+   "name": "146-d38f",
+   "server": "146.190.124.36",
+   "port": 74,
+   "uuid": "d38f648c-d7f3-4b0a-9ae9-273528846652",
+   "path": "/@Marisa_kristi",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "src": "github:hee1310/ZnJlZW5vZGVz",
+   "status": "active",
+   "last_ok": "2026-12-06T13:35:53Z",
+   "last_test": "2026-12-06T13:35:53Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "54.95.106.234",
+    "colo": "NRT",
+    "loc": "JP"
+   }
+  },
+  {
+   "name": "172-4370",
+   "server": "172.67.157.34",
+   "port": 80,
+   "uuid": "4370b863-8869-4434-8f48-5e7fcf3f6632",
+   "path": "telegram channel : @pandavpntc",
+   "sni": "worker-raspy-brook-56e8.c6fdd365ba5e8d.workers.Dev",
+   "host": "worker-raspy-brook-56e8.c6fdd365ba5e8d.workers.Dev",
+   "src": "github:w1770946466/Auto_proxy",
+   "status": "active",
+   "last_ok": "2026-12-06T13:35:53Z",
+   "last_test": "2026-12-06T13:35:53Z",
+   "verified_via": "discovery"
   },
   {
    "name": "188-5f4e",
@@ -136,6 +240,25 @@
    }
   },
   {
+   "name": "45-e46a",
+   "server": "45.147.44.110",
+   "port": 8082,
+   "uuid": "e46a21d4-b6a7-4d9b-8243-9899bcb07663",
+   "path": "/@Marisa_kristi",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "src": "github:Argh73/VpnConfigCollector",
+   "status": "active",
+   "last_ok": "2026-12-06T13:35:53Z",
+   "last_test": "2026-12-06T13:35:53Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "160.16.109.149",
+    "colo": "NRT",
+    "loc": "JP"
+   }
+  },
+  {
    "name": "6izx53eiuuzs-5041",
    "server": "6izx53eiuuzs.sandy-canyon-9143.workers.dev",
    "port": 443,
@@ -152,6 +275,44 @@
     "ip": "104.28.165.95",
     "colo": "SJC",
     "loc": "DE"
+   }
+  },
+  {
+   "name": "79-f346",
+   "server": "79.137.199.52",
+   "port": 21,
+   "uuid": "f346f223-ebf6-4da3-955e-425de7e9c372",
+   "path": "/@Marisa_kristi",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "src": "github:Hidashimora/free-vpn-anti-rkn",
+   "status": "active",
+   "last_ok": "2026-12-06T13:35:53Z",
+   "last_test": "2026-12-06T13:35:53Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "172.238.19.67",
+    "colo": "NRT",
+    "loc": "JP"
+   }
+  },
+  {
+   "name": "84-dc83",
+   "server": "84.22.150.239",
+   "port": 444,
+   "uuid": "dc83276f-268a-4b18-9f63-63c73e11ffd8",
+   "path": "/@Marisa_kristi",
+   "sni": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "host": "8n9qi6t-owl.gevc9s4n60cc3wzcmwhjyezydpmbchocxp.workers.dev",
+   "src": "github:Argh73/VpnConfigCollector",
+   "status": "active",
+   "last_ok": "2026-12-06T13:35:53Z",
+   "last_test": "2026-12-06T13:35:53Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "8.221.173.55",
+    "colo": "NRT",
+    "loc": "JP"
    }
   },
   {
@@ -600,6 +761,25 @@
    "last_ok": "2026-12-06T04:11:26Z",
    "verified_via": "subscription",
    "last_test": "2026-12-06T04:11:26Z"
+  },
+  {
+   "name": "www-ec23",
+   "server": "www.speedtest.net",
+   "port": 443,
+   "uuid": "ec23f217-23a1-4f62-b98d-ba56070de89c",
+   "path": "/fp=chrome",
+   "sni": "wallweb4.pages.dev",
+   "host": "wallweb4.pages.dev",
+   "src": "github:Hidashimora/free-vpn-anti-rkn",
+   "status": "active",
+   "last_ok": "2026-12-06T13:35:53Z",
+   "last_test": "2026-12-06T13:35:53Z",
+   "verified_via": "discovery",
+   "trace": {
+    "ip": "104.28.165.116",
+    "colo": "SIN",
+    "loc": "US"
+   }
   },
   {
    "name": "xstack",
