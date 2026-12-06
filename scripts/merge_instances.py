@@ -53,6 +53,15 @@ def parse_seen_time(value) -> float:
         return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(
             tzinfo=timezone.utc).timestamp()
     except (TypeError, ValueError):
+        pass
+    try:
+        # Also accept fractional seconds and numeric offsets, which older
+        # state exports used.
+        dt = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except (TypeError, ValueError):
         return 0.0
 
 

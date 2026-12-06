@@ -538,6 +538,14 @@ class TestMergeHelpers(unittest.TestCase):
         self.assertEqual(M.parse_seen_time(now), now)
         self.assertEqual(M.parse_seen_time("not a date"), 0.0)
 
+    def test_fractional_and_offset_iso_timestamps_are_accepted(self):
+        expected = datetime(2026, 12, 6, 13, 35, 0, 123000,
+                            tzinfo=timezone.utc).timestamp()
+        for value in ("2026-12-06T13:35:00.123Z",
+                      "2026-12-06T13:35:00.123+00:00"):
+            self.assertAlmostEqual(M.parse_seen_time(value), expected,
+                                   places=3)
+
     def test_worker_host_prefers_sni_then_host_then_server(self):
         self.assertEqual(M.worker_host({
             "sni": "A.workers.dev", "host": "b.pages.dev",
