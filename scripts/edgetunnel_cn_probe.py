@@ -71,6 +71,35 @@ WORKERS = [
 ]
 WORKER_MAP = {w[0]: w for w in WORKERS}
 
+#: edgetunnel v1 deployments whose path also accepts the ``/http://host:port``
+#: global-outbound form.  Everything else is a cfnew/panel deployment.
+V1_NAMES = {"yunlw", "free001", "daqianz", "farsnewsir"}
+
+
+def load_instances(path: str) -> None:
+    """Replace the hardcoded worker table with a validated inventory.
+
+    ``data/instances.json`` is written by the subscription-verify pipeline, so
+    the next send-to-China run reuses the nodes proven to carry traffic
+    instead of rediscovering them.
+    """
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    rows = []
+    for c in data.get("instances", []):
+        if c.get("status", "active") != "active" or not c.get("uuid"):
+            continue
+        rows.append((
+            c["name"], c["server"], int(c["port"]), c["uuid"], c["path"],
+            c["sni"], c["host"], c["name"] in V1_NAMES,
+        ))
+    if not rows:
+        raise SystemExit(f"no active instances in {path}")
+    WORKERS[:] = rows
+    WORKER_MAP.clear()
+    WORKER_MAP.update({w[0]: w for w in rows})
+    print(f"instances loaded: {len(rows)}")
+
+
 _lock = threading.Lock()
 
 
@@ -259,6 +288,7 @@ def main() -> int:
     ap.add_argument("--threads", type=int, default=4)
     ap.add_argument("--trace", action="store_true")
     ap.add_argument("--only-workers", default="")
+    ap.add_argument("--instances", default="")
     args = ap.parse_args()
 
     idx, cnt = (int(x) for x in args.shard.split("/", 1))
@@ -266,6 +296,8 @@ def main() -> int:
     if args.limit:
         keys = keys[:args.limit]
     keys = [k for k in keys if shard_of(k, idx, cnt)]
+    if args.instances:
+        load_instances(args.instances)
     only = {x.strip() for x in args.only_workers.split(",") if x.strip()}
     workers = [w for w in WORKERS if not only or w[0] in only]
     if args.mode == "proxyip":

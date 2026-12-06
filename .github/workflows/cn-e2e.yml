@@ -1,0 +1,258 @@
+name: CN edgetunnel e2e + subscription
+
+# Manual-only lab.  Takes the public CN-reachable pool and drives it through
+# real public edgetunnel workers: the pool key is the entry IP, the worker
+# supplies SNI/Host/path/uuid.  In parallel it runs the subscription
+# send -> receive -> verify pipeline and persists the validated instance list
+# to the ``state`` branch so the next send-to-China run reuses proven nodes.
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "raw all_cn.txt URL (pin a commit SHA for reproducibility)"
+        required: false
+        default: "https://raw.githubusercontent.com/Xiaobei09/proxyip/main/data/valid/all_cn.txt"
+      shards:
+        description: "number of parallel shards (1-40)"
+        required: false
+        default: "10"
+      threads:
+        description: "concurrent Xray sessions per shard"
+        required: false
+        default: "6"
+      mode:
+        description: "entry = pool key is the entry IP; proxyip = /http://key (v1 workers only)"
+        required: true
+        default: "entry"
+        type: choice
+        options: [entry, proxyip]
+      limit:
+        description: "0 = full list; N = first N keys before sharding"
+        required: false
+        default: "0"
+      trace:
+        description: "1 = fetch egress trace on successful tunnels"
+        required: true
+        default: "1"
+        type: choice
+        options: ["1", "0"]
+      only_workers:
+        description: "comma-separated instance names; blank = every active instance"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: Plan shards
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.gen.outputs.matrix }}
+    steps:
+      - name: Generate matrix
+        id: gen
+        env:
+          SHARDS: ${{ inputs.shards }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          n = max(1, min(40, int(os.environ.get("SHARDS", "10"))))
+          print("matrix=" + json.dumps({"shard": list(range(n))}))
+          PY
+
+  probe:
+    name: Probe shard ${{ matrix.shard }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Xray 25.3.6
+        run: |
+          mkdir -p /tmp/xray
+          curl -fsSL --retry 3 --max-time 120 \
+            https://github.com/XTLS/Xray-core/releases/download/v25.3.6/Xray-linux-64.zip \
+            -o /tmp/xray.zip
+          python3 -c "import zipfile; zipfile.ZipFile('/tmp/xray.zip').extractall('/tmp/xray')"
+          chmod +x /tmp/xray/xray
+          /tmp/xray/xray version | head -1
+
+      - name: Restore validated instances
+        run: |
+          if git fetch --depth=1 origin state 2>/dev/null \
+             && git show origin/state:data/validated-instances.json \
+                > data/validated-instances.json 2>/dev/null; then
+            python3 - <<'PY'
+            import json
+            d = json.load(open("data/validated-instances.json"))
+            print("state instances:", len(d.get("instances", [])))
+            PY
+          else
+            echo "no state branch yet; using committed inventory"
+          fi
+
+      - name: Fetch pool
+        env:
+          SOURCE: ${{ inputs.source }}
+        run: |
+          curl -fsSL --retry 3 --max-time 180 "$SOURCE" -o /tmp/all_cn.txt
+          wc -l /tmp/all_cn.txt
+
+      - name: Probe shard
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: ${{ inputs.shards }}
+          THREADS: ${{ inputs.threads }}
+          MODE: ${{ inputs.mode }}
+          LIMIT: ${{ inputs.limit }}
+          TRACE: ${{ inputs.trace }}
+          ONLY: ${{ inputs.only_workers }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/out
+          inst=data/instances.json
+          [ -f data/validated-instances.json ] && inst=data/validated-instances.json
+          args=(
+            --source /tmp/all_cn.txt
+            --out "/tmp/out/shard-${SHARD}.jsonl"
+            --xray /tmp/xray/xray
+            --mode "$MODE"
+            --shard "${SHARD}/${SHARDS}"
+            --threads "$THREADS"
+            --limit "$LIMIT"
+            --instances "$inst"
+          )
+          if [ "$TRACE" = "1" ]; then args+=(--trace); fi
+          if [ -n "$ONLY" ]; then args+=(--only-workers "$ONLY"); fi
+          python3 scripts/edgetunnel_cn_probe.py "${args[@]}"
+
+      - name: Upload shard result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cn-edgetunnel-shard-${{ matrix.shard }}
+          path: /tmp/out/*.jsonl
+          if-no-files-found: warn
+          retention-days: 14
+
+  subscription:
+    name: Subscription send-validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Xray 25.3.6
+        run: |
+          mkdir -p /tmp/xray
+          curl -fsSL --retry 3 --max-time 120 \
+            https://github.com/XTLS/Xray-core/releases/download/v25.3.6/Xray-linux-64.zip \
+            -o /tmp/xray.zip
+          python3 -c "import zipfile; zipfile.ZipFile('/tmp/xray.zip').extractall('/tmp/xray')"
+          chmod +x /tmp/xray/xray
+
+      - name: Build subscription
+        run: >-
+          python3 scripts/build_subscription.py
+          --instances data/instances.json --out-dir dist
+
+      - name: Send subscription (outbox)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cn-subscription-outbox
+          path: dist/sub-*.txt
+          retention-days: 30
+
+      - name: Receive subscription (inbox)
+        uses: actions/download-artifact@v4
+        with:
+          name: cn-subscription-outbox
+          path: inbox
+
+      - name: Verify received subscription
+        run: >-
+          python3 scripts/verify_subscription.py
+          --sub inbox/sub-base64.txt
+          --xray /tmp/xray/xray
+          --out dist/validated-instances.json
+          --report dist/subscription-report.md
+          --threads 6
+
+      - name: Save validated instances to state branch
+        if: always()
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          [ -f dist/validated-instances.json ] || exit 0
+          tmp="$(mktemp -d)"
+          mkdir -p "$tmp/data"
+          cp dist/validated-instances.json "$tmp/data/validated-instances.json"
+          cd "$tmp"
+          git init -q
+          git symbolic-ref HEAD refs/heads/state
+          git add data/validated-instances.json
+          git -c user.name='github-actions' \
+              -c user.email='actions@users.noreply.github.com' \
+              commit -q -m "state: validated edgetunnel instances $(date -u +%FT%TZ)"
+          git push -q -f \
+            "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            state
+
+      - name: Upload validated subscription result
+        uses: actions/upload-artifact@v4
+        with:
+          name: cn-subscription-validated
+          path: |
+            dist/validated-instances.json
+            dist/subscription-report.md
+          retention-days: 90
+
+  merge:
+    name: Merge and summarize
+    needs: probe
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download shard results
+        uses: actions/download-artifact@v4
+        with:
+          pattern: cn-edgetunnel-shard-*
+          merge-multiple: true
+          path: results
+
+      - name: Summarize
+        run: |
+          python3 scripts/summarize_cn_edgetunnel.py results summary.md
+
+      - name: Upload summary
+        uses: actions/upload-artifact@v4
+        with:
+          name: cn-edgetunnel-summary
+          path: |
+            summary.md
+            summary.csv
+          retention-days: 14
